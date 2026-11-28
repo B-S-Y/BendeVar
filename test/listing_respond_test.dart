@@ -2,7 +2,11 @@ import 'package:bende_var/data/mock/mock_data.dart';
 import 'package:bende_var/data/mock/mock_repositories.dart';
 import 'package:bende_var/data/models/models.dart';
 import 'package:bende_var/features/messages/viewmodel/messages_view_models.dart';
+import 'package:bende_var/core/widgets/listing_card.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'test_helpers.dart';
 
 void main() {
   group('Karşılık verince sohbet başlar', () {
@@ -50,5 +54,29 @@ void main() {
       expect(initialsOf(''), '');
       expect(toneFor('Mert Y.'), toneFor('Mert Y.'));
     });
+  });
+
+  testWidgets('satılan ilan kartına dokunulamaz, karşılık düğmesi yok', (
+    tester,
+  ) async {
+    final sold = MockListingRepository().byId('l8')!;
+    expect(sold.isSold, isTrue);
+    var taps = 0;
+    await tester.pumpWidget(
+      wrap(
+        Scaffold(
+          body: ListingCard(
+            listing: sold,
+            onTap: () => taps++,
+            onFavorite: () {},
+            onRespond: () => taps++,
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text(sold.title));
+    await tester.pump();
+    expect(taps, 0);
+    expect(find.text('Bende Var'), findsNothing);
   });
 }

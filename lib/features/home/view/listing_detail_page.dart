@@ -239,7 +239,10 @@ class ListingDetailPage extends StatelessWidget {
                               ? l.actionBorrow
                               : l.actionBuy)
                         : l.respondHaveIt,
-                    onPressed: () => respondToListing(context, item),
+                    // Satılan ilana karşılık verilmez.
+                    onPressed: item.isSold
+                        ? null
+                        : () => respondToListing(context, item),
                   ),
                 ),
               ],

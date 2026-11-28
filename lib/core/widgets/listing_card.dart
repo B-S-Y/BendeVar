@@ -15,7 +15,8 @@ import 'small_widgets.dart';
 
 /// Ana sayfa kartı (Emine · Bileşenler v6). İhtiyaç kartında "Bende Var" düğmesi.
 /// Favorilerim'de (2.19) [savedAt] verilir: sahip satırında "Kaydedildi: …".
-/// Satılan ilan soluk, "SATILDI" etiketli ve "artık işlem yapılamaz" bilgili.
+/// Satılan ilan soluk, "SATILDI" etiketli ve "artık işlem yapılamaz" bilgili;
+/// dokunulamaz (detay açılmaz, karşılık düğmesi yok). Yalnız kalp çalışır.
 class ListingCard extends StatelessWidget {
   const ListingCard({
     super.key,
@@ -89,7 +90,7 @@ class ListingCard extends StatelessWidget {
         ),
         child: InkWell(
           borderRadius: AppRadius.cardR,
-          onTap: onTap,
+          onTap: listing.isSold ? null : onTap,
           child: Padding(
             padding: const EdgeInsets.all(AppSpacing.md),
             child: Stack(
@@ -149,7 +150,7 @@ class ListingCard extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(height: AppSpacing.sm),
-                          if (isNeed && onRespond != null)
+                          if (isNeed && onRespond != null && !listing.isSold)
                             Row(
                               children: [
                                 Expanded(child: owner),

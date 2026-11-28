@@ -12,6 +12,7 @@ import '../../messages/viewmodel/messages_view_models.dart';
 /// İhtiyaca "Bende Var", ilana "Ödünç iste" / "Satın al": sahibiyle sohbet
 /// başlatır (ilk mesaj karşılık balonu olarak gider) ve sohbeti açar.
 Future<void> respondToListing(BuildContext context, Listing item) async {
+  if (item.isSold) return;
   final l = AppLocalizations.of(context);
   final me = context.read<AuthViewModel>().user?.shortName;
   final messenger = ScaffoldMessenger.of(context);

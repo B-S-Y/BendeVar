@@ -143,6 +143,15 @@ abstract class ChatRepository {
   Chat? byId(String id);
   Future<void> sendMessage(String chatId, String text);
   Future<void> markRead(String chatId);
+
+  /// İlana ("İhtiyacım var") ya da ihtiyaca ("Bende var") karşılık verince
+  /// sahibiyle sohbet açar; aynı kişi ve ilan için sohbet varsa onu döndürür.
+  Future<Chat> startChat({
+    required String peerName,
+    required String listingTitle,
+    required ListingKind listingKind,
+    required String firstMessage,
+  });
 }
 
 abstract class NotificationRepository {

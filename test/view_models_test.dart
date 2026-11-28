@@ -203,28 +203,13 @@ void main() {
       expect(vm.visible.length, n);
     });
 
-    test('sıralama: ücretsizler önce, en çok favorilenen', () {
+    test('sıralama: yalnız En yeni ve Ücretsizler önce', () {
+      expect(ListingSort.values, [ListingSort.newest, ListingSort.freeFirst]);
       vm.setSort(ListingSort.freeFirst);
-      final free = vm.visible;
-      final firstPaid = free.indexWhere((l) => !l.isFree);
+      final list = vm.visible;
+      final firstPaid = list.indexWhere((l) => !l.isFree);
       expect(firstPaid, greaterThan(0));
-      expect(free.skip(firstPaid).every((l) => !l.isFree), isTrue);
-
-      vm.setSort(ListingSort.mostFavorited);
-      final fav = vm.visible;
-      for (var i = 1; i < fav.length; i++) {
-        expect(
-          fav[i - 1].favoriteCount >= fav[i].favoriteCount,
-          isTrue,
-        );
-      }
-    });
-
-    test('sıralama: tarihi yaklaşanlarda acil ihtiyaç önde', () {
-      vm
-        ..setKind(ListingKind.ihtiyac)
-        ..setSort(ListingSort.dateSoon);
-      expect(vm.visible.first.urgency, Urgency.urgent);
+      expect(list.skip(firstPaid).every((l) => !l.isFree), isTrue);
     });
 
     test('favoriler: en son eklenen en üstte, sekmeye göre ayrılır', () async {

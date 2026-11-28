@@ -77,6 +77,48 @@
   "showAll": "Tümünü göster",
   "favoriteAdd": "Favorilere ekle",
   "favoriteRemove": "Favorilerden çıkar",
+  "voiceListening": "Dinleniyor…",
+  "voiceHint": "Aradığın eşyanın adını söyle.",
+  "voiceNotHeard": "Duyamadım, tekrar dene.",
+  "voiceRetry": "Tekrar dene",
+  "voiceUnavailable": "Sesli arama kullanılamıyor. Mikrofon iznini kontrol et.",
+  "chatOpenHaveIt": "“{title}” bende var, verebilirim.",
+  "@chatOpenHaveIt": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "chatOpenBorrow": "“{title}” ilanını ödünç almak istiyorum.",
+  "@chatOpenBorrow": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "chatOpenBuy": "“{title}” ilanını satın almak istiyorum.",
+  "@chatOpenBuy": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "ownListingNote": "Bu senin paylaşımın.",
+  "shareListingText": "“{title}” · {meta} · Bende Var'da",
+  "@shareListingText": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "meta": {
+        "type": "String"
+      }
+    }
+  },
+  "shareCopied": "Paylaşım metni kopyalandı.",
   "filterCategoryLabel": "KATEGORİ",
   "filterConditionLabel": "ÜRÜN DURUMU",
   "categoryOther": "Diğer",
@@ -130,9 +172,7 @@
   },
   "undo": "Geri al",
   "sortTitle": "Sırala",
-  "sortDateSoon": "Tarihi yaklaşanlar",
   "sortFreeFirst": "Ücretsizler önce",
-  "sortMostFavorited": "En çok favorilenen",
   "filterTitle": "Filtrele",
   "filterClear": "Temizle",
   "filterShowResults": "{n} sonucu göster",

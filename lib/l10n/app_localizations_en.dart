@@ -166,6 +166,47 @@ class AppLocalizationsEn extends AppLocalizations {
   String get favoriteRemove => 'Remove from favorites';
 
   @override
+  String get voiceListening => 'Listening…';
+
+  @override
+  String get voiceHint => 'Say the name of the item you\'re looking for.';
+
+  @override
+  String get voiceNotHeard => 'I didn\'t catch that, try again.';
+
+  @override
+  String get voiceRetry => 'Try again';
+
+  @override
+  String get voiceUnavailable => 'Voice search isn\'t available. Check the microphone permission.';
+
+  @override
+  String chatOpenHaveIt(String title) {
+    return 'I have “$title”, I can give it to you.';
+  }
+
+  @override
+  String chatOpenBorrow(String title) {
+    return 'I’d like to borrow “$title”.';
+  }
+
+  @override
+  String chatOpenBuy(String title) {
+    return 'I’d like to buy “$title”.';
+  }
+
+  @override
+  String get ownListingNote => 'This is your own post.';
+
+  @override
+  String shareListingText(String title, String meta) {
+    return '“$title” · $meta · on Bende Var';
+  }
+
+  @override
+  String get shareCopied => 'Share text copied.';
+
+  @override
   String get filterCategoryLabel => 'CATEGORY';
 
   @override
@@ -229,14 +270,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sortTitle => 'Sort';
 
-  @override
-  String get sortDateSoon => 'Soonest date';
 
   @override
   String get sortFreeFirst => 'Free first';
 
-  @override
-  String get sortMostFavorited => 'Most favorited';
 
   @override
   String get filterTitle => 'Filter';

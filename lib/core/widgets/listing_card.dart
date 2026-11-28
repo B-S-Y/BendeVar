@@ -59,7 +59,12 @@ class ListingCard extends StatelessWidget {
 
     final owner = Row(
       children: [
-        const AppAvatar(size: AppSizes.avatarSm),
+        AppAvatar(
+          size: AppSizes.avatarSm,
+          image: listing.ownerAvatar,
+          initials: initialsOf(listing.ownerName),
+          tone: toneFor(listing.ownerName),
+        ),
         const SizedBox(width: AppSpacing.sm),
         Expanded(
           child: Text(

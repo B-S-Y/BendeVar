@@ -167,6 +167,47 @@ class AppLocalizationsTr extends AppLocalizations {
   String get favoriteRemove => 'Favorilerden çıkar';
 
   @override
+  String get voiceListening => 'Dinleniyor…';
+
+  @override
+  String get voiceHint => 'Aradığın eşyanın adını söyle.';
+
+  @override
+  String get voiceNotHeard => 'Duyamadım, tekrar dene.';
+
+  @override
+  String get voiceRetry => 'Tekrar dene';
+
+  @override
+  String get voiceUnavailable => 'Sesli arama kullanılamıyor. Mikrofon iznini kontrol et.';
+
+  @override
+  String chatOpenHaveIt(String title) {
+    return '“$title” bende var, verebilirim.';
+  }
+
+  @override
+  String chatOpenBorrow(String title) {
+    return '“$title” ilanını ödünç almak istiyorum.';
+  }
+
+  @override
+  String chatOpenBuy(String title) {
+    return '“$title” ilanını satın almak istiyorum.';
+  }
+
+  @override
+  String get ownListingNote => 'Bu senin paylaşımın.';
+
+  @override
+  String shareListingText(String title, String meta) {
+    return '“$title” · $meta · Bende Var\'da';
+  }
+
+  @override
+  String get shareCopied => 'Paylaşım metni kopyalandı.';
+
+  @override
   String get filterCategoryLabel => 'KATEGORİ';
 
   @override
@@ -230,14 +271,10 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get sortTitle => 'Sırala';
 
-  @override
-  String get sortDateSoon => 'Tarihi yaklaşanlar';
 
   @override
   String get sortFreeFirst => 'Ücretsizler önce';
 
-  @override
-  String get sortMostFavorited => 'En çok favorilenen';
 
   @override
   String get filterTitle => 'Filtrele';

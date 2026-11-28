@@ -392,6 +392,72 @@ abstract class AppLocalizations {
   /// **'Favorilerden çıkar'**
   String get favoriteRemove;
 
+  /// No description provided for @voiceListening.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dinleniyor…'**
+  String get voiceListening;
+
+  /// No description provided for @voiceHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aradığın eşyanın adını söyle.'**
+  String get voiceHint;
+
+  /// No description provided for @voiceNotHeard.
+  ///
+  /// In tr, this message translates to:
+  /// **'Duyamadım, tekrar dene.'**
+  String get voiceNotHeard;
+
+  /// No description provided for @voiceRetry.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekrar dene'**
+  String get voiceRetry;
+
+  /// No description provided for @voiceUnavailable.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sesli arama kullanılamıyor. Mikrofon iznini kontrol et.'**
+  String get voiceUnavailable;
+
+  /// No description provided for @chatOpenHaveIt.
+  ///
+  /// In tr, this message translates to:
+  /// **'“{title}” bende var, verebilirim.'**
+  String chatOpenHaveIt(String title);
+
+  /// No description provided for @chatOpenBorrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'“{title}” ilanını ödünç almak istiyorum.'**
+  String chatOpenBorrow(String title);
+
+  /// No description provided for @chatOpenBuy.
+  ///
+  /// In tr, this message translates to:
+  /// **'“{title}” ilanını satın almak istiyorum.'**
+  String chatOpenBuy(String title);
+
+  /// No description provided for @ownListingNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu senin paylaşımın.'**
+  String get ownListingNote;
+
+  /// No description provided for @shareListingText.
+  ///
+  /// In tr, this message translates to:
+  /// **'“{title}” · {meta} · Bende Var'da'**
+  String shareListingText(String title, String meta);
+
+  /// No description provided for @shareCopied.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paylaşım metni kopyalandı.'**
+  String get shareCopied;
+
   /// No description provided for @filterCategoryLabel.
   ///
   /// In tr, this message translates to:
@@ -500,11 +566,6 @@ abstract class AppLocalizations {
   /// **'Sırala'**
   String get sortTitle;
 
-  /// No description provided for @sortDateSoon.
-  ///
-  /// In tr, this message translates to:
-  /// **'Tarihi yaklaşanlar'**
-  String get sortDateSoon;
 
   /// No description provided for @sortFreeFirst.
   ///
@@ -512,11 +573,6 @@ abstract class AppLocalizations {
   /// **'Ücretsizler önce'**
   String get sortFreeFirst;
 
-  /// No description provided for @sortMostFavorited.
-  ///
-  /// In tr, this message translates to:
-  /// **'En çok favorilenen'**
-  String get sortMostFavorited;
 
   /// No description provided for @filterTitle.
   ///

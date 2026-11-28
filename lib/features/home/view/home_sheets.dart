@@ -7,6 +7,7 @@ import '../../../core/theme/app_radius.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/utils/labels.dart';
+import '../../../core/utils/voice_search.dart';
 import '../../../core/widgets/app_buttons.dart';
 import '../../../core/widgets/app_radio.dart';
 import '../../../core/widgets/sheets.dart';
@@ -21,9 +22,7 @@ import '../viewmodel/home_view_model.dart';
 /// Sıralama seçeneğinin etiketi (düğmede ve 2.12 sayfasında).
 String sortLabel(AppLocalizations l, ListingSort s) => switch (s) {
   ListingSort.newest => l.sortNewest,
-  ListingSort.dateSoon => l.sortDateSoon,
   ListingSort.freeFirst => l.sortFreeFirst,
-  ListingSort.mostFavorited => l.sortMostFavorited,
 };
 
 Future<void> _showSheet(BuildContext context, WidgetBuilder builder) {
@@ -72,6 +71,148 @@ class _SheetTitle extends StatelessWidget {
               onPressed: () => Navigator.pop(context),
             ),
           ],
+        ),
+      ],
+    );
+  }
+}
+
+// ---------- 2.05/2.06 · Sesli arama ----------
+
+/// Dinler, duyduğunu canlı gösterir; anlaşılan metni döndürür (vazgeçilirse
+/// null). Mikrofon izni ilk kullanımda Android tarafından sorulur.
+Future<String?> showVoiceSheet(BuildContext context, VoiceSearch voice) async {
+  final l = AppLocalizations.of(context);
+  final messenger = ScaffoldMessenger.of(context);
+  final localeId = Localizations.localeOf(context).languageCode == 'en'
+      ? 'en_US'
+      : 'tr_TR';
+  final ok = await voice.init();
+  if (!ok) {
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(l.voiceUnavailable)));
+    return null;
+  }
+  if (!context.mounted) return null;
+  return showModalBottomSheet<String>(
+    context: context,
+    useRootNavigator: true,
+    isScrollControlled: true,
+    builder: (ctx) => SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.screen,
+          0,
+          AppSpacing.screen,
+          AppSpacing.lg,
+        ),
+        child: _VoiceSheet(voice: voice, localeId: localeId),
+      ),
+    ),
+  );
+}
+
+class _VoiceSheet extends StatefulWidget {
+  const _VoiceSheet({required this.voice, required this.localeId});
+  final VoiceSearch voice;
+  final String localeId;
+
+  @override
+  State<_VoiceSheet> createState() => _VoiceSheetState();
+}
+
+class _VoiceSheetState extends State<_VoiceSheet> {
+  String _text = '';
+  bool _listening = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _start();
+  }
+
+  void _start() {
+    setState(() {
+      _text = '';
+      _listening = true;
+    });
+    widget.voice.listen(
+      localeId: widget.localeId,
+      onText: (t) {
+        if (mounted) setState(() => _text = t);
+      },
+      onDone: (t) {
+        if (!mounted) return;
+        final text = t.trim();
+        if (text.isNotEmpty) {
+          Navigator.pop(context, text);
+        } else {
+          setState(() => _listening = false);
+        }
+      },
+    );
+  }
+
+  @override
+  void dispose() {
+    widget.voice.stop();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final l = AppLocalizations.of(context);
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _SheetTitle(title: l.voiceSearch),
+        const SizedBox(height: AppSpacing.md),
+        Center(
+          child: Container(
+            width: AppSizes.statusCircle,
+            height: AppSizes.statusCircle,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(color: c.infoBg, shape: BoxShape.circle),
+            child: Container(
+              width: AppSizes.avatarLg,
+              height: AppSizes.avatarLg,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: _listening ? c.primary : c.disabledBg,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                LucideIcons.mic,
+                size: AppSizes.navIcon,
+                color: _listening ? c.onPrimary : c.textSecondary,
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: AppSpacing.md),
+        Text(
+          _listening ? l.voiceListening : l.voiceNotHeard,
+          textAlign: TextAlign.center,
+          style: AppTypography.bodyStrong.copyWith(color: c.textSecondary),
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        Text(
+          _text.isEmpty ? l.voiceHint : _text,
+          textAlign: TextAlign.center,
+          style: (_text.isEmpty ? AppTypography.body : AppTypography.title2)
+              .copyWith(color: _text.isEmpty ? c.textSecondary : c.textPrimary),
+        ),
+        const SizedBox(height: AppSpacing.xl),
+        if (!_listening) ...[
+          PrimaryButton(label: l.voiceRetry, onPressed: _start),
+          const SizedBox(height: AppSpacing.md),
+        ],
+        SecondaryButton(
+          label: l.cancel,
+          onPressed: () => Navigator.pop(context),
         ),
       ],
     );

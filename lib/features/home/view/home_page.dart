@@ -9,7 +9,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_buttons.dart';
 import '../../../core/widgets/app_text_field.dart';
-import '../../../core/widgets/coming_soon_page.dart';
+import '../../../core/utils/voice_search.dart';
 import '../../../core/widgets/listing_card.dart';
 import '../../../core/widgets/small_widgets.dart';
 import '../../../data/models/models.dart';
@@ -17,6 +17,7 @@ import '../../../l10n/app_localizations.dart';
 import '../viewmodel/home_view_model.dart';
 import 'home_header.dart';
 import 'home_sheets.dart';
+import 'listing_actions.dart';
 
 /// 2.01 · Ana Sayfa. Kategori çipi yok; kategori yalnız Filtrele'den (2.08).
 class HomePage extends StatelessWidget {
@@ -45,30 +46,7 @@ class HomePage extends StatelessWidget {
                 ),
                 sliver: SliverList.list(
                   children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: AppTextField(
-                            fieldKey: const Key('search-field'),
-                            hint: l.searchHint,
-                            prefixIcon: LucideIcons.search,
-                            onChanged: vm.setQuery,
-                            suffix: AppIconButton(
-                              icon: LucideIcons.mic,
-                              tooltip: l.voiceSearch,
-                              size: AppSizes.iconRow + 2,
-                              onPressed: () => showComingSoonSnack(context),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: AppSpacing.sm),
-                        _FilterButton(
-                          tooltip: l.filters,
-                          count: vm.activeFilterCount,
-                          onTap: () => showFilterSheet(context),
-                        ),
-                      ],
-                    ),
+                    const _SearchRow(),
                     const SizedBox(height: AppSpacing.md),
                     AppSegmented<ListingKind>(
                       value: vm.kind,
@@ -152,7 +130,7 @@ class HomePage extends StatelessWidget {
                         onTap: () => context.push('/listing/${item.id}'),
                         onFavorite: () => vm.toggleFavorite(item.id),
                         onRespond: item.kind == ListingKind.ihtiyac
-                            ? () => showComingSoonSnack(context)
+                            ? () => respondToListing(context, item)
                             : null,
                       );
                     },
@@ -160,6 +138,74 @@ class HomePage extends StatelessWidget {
                 ),
             ],
           ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Arama alanı + mikrofon + filtre. Sesli aramada anlaşılan metin alana
+/// yazılır ve liste ona göre süzülür.
+class _SearchRow extends StatefulWidget {
+  const _SearchRow();
+
+  @override
+  State<_SearchRow> createState() => _SearchRowState();
+}
+
+class _SearchRowState extends State<_SearchRow> {
+  late final TextEditingController _controller;
+  final VoiceSearch _voice = SpeechVoiceSearch();
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController(
+      text: context.read<HomeViewModel>().query,
+    );
+  }
+
+  Future<void> _voiceSearch() async {
+    final vm = context.read<HomeViewModel>();
+    final text = await showVoiceSheet(context, _voice);
+    if (text == null || !mounted) return;
+    _controller.text = text;
+    vm.setQuery(text);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final vm = context.watch<HomeViewModel>();
+    return Row(
+      children: [
+        Expanded(
+          child: AppTextField(
+            fieldKey: const Key('search-field'),
+            controller: _controller,
+            hint: l.searchHint,
+            prefixIcon: LucideIcons.search,
+            onChanged: vm.setQuery,
+            suffix: AppIconButton(
+              key: const Key('voice-search'),
+              icon: LucideIcons.mic,
+              tooltip: l.voiceSearch,
+              size: AppSizes.iconRow + 2,
+              onPressed: _voiceSearch,
+            ),
+          ),
+        ),
+        const SizedBox(width: AppSpacing.sm),
+        _FilterButton(
+          tooltip: l.filters,
+          count: vm.activeFilterCount,
+          onTap: () => showFilterSheet(context),
         ),
       ],
     );

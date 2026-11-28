@@ -8,7 +8,6 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_buttons.dart';
 import '../../../core/widgets/bende_var_bottom_nav.dart';
-import '../../../core/widgets/coming_soon_page.dart';
 import '../../../core/widgets/listing_card.dart';
 import '../../../core/widgets/small_widgets.dart';
 import '../../../data/models/models.dart';
@@ -17,6 +16,7 @@ import '../../create_listing/view/create_sheet.dart';
 import '../../messages/viewmodel/messages_view_models.dart';
 import '../viewmodel/home_view_model.dart';
 import 'home_header.dart';
+import 'listing_actions.dart';
 
 /// 2.19 · Favorilerim. Arama, filtre, kategori ve sıralama yok; en son
 /// favorilenen en üstte. Kalbe dokununca ilan yalnız bu listeden çıkar
@@ -144,7 +144,7 @@ class FavoritesPage extends StatelessWidget {
                           onTap: () => context.push('/listing/${item.id}'),
                           onFavorite: () => _remove(context, item),
                           onRespond: item.kind == ListingKind.ihtiyac
-                              ? () => showComingSoonSnack(context)
+                              ? () => respondToListing(context, item)
                               : null,
                         );
                       },

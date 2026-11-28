@@ -91,6 +91,7 @@ class Listing {
     this.favoritedAt,
     this.favoriteCount = 0,
     this.soldAt,
+    this.ownerAvatar,
   });
 
   final String id;
@@ -128,6 +129,9 @@ class Listing {
 
   bool get isSold => soldAt != null;
 
+  /// İlan sahibinin profil resmi (asset yolu); yoksa baş harfli avatar.
+  final String? ownerAvatar;
+
   bool get isFree => price == null || price == 0;
 
   Listing copyWith({
@@ -135,6 +139,7 @@ class Listing {
     DateTime? favoritedAt,
     bool clearFavoritedAt = false,
     int? favoriteCount,
+    String? ownerAvatar,
   }) => Listing(
     id: id,
     kind: kind,
@@ -155,6 +160,7 @@ class Listing {
     favoritedAt: clearFavoritedAt ? null : (favoritedAt ?? this.favoritedAt),
     favoriteCount: favoriteCount ?? this.favoriteCount,
     soldAt: soldAt,
+    ownerAvatar: ownerAvatar ?? this.ownerAvatar,
   );
 }
 
@@ -236,6 +242,29 @@ class Chat {
 
 /// Avatar zemin rengi; renk eşlemesi UI'da tema üzerinden yapılır.
 enum AvatarTone { info, error, success, warning }
+
+/// "Mert Y." → "MY", "Ayşe" → "A".
+String initialsOf(String name) {
+  final parts = name
+      .replaceAll('.', ' ')
+      .trim()
+      .split(RegExp(r'\s+'))
+      .where((p) => p.isNotEmpty)
+      .toList();
+  if (parts.isEmpty) return '';
+  final a = parts.first.substring(0, 1);
+  final b = parts.length > 1 ? parts.last.substring(0, 1) : '';
+  return (a + b).toUpperCase();
+}
+
+/// Ada göre hep aynı avatar rengi.
+AvatarTone toneFor(String name) {
+  var h = 0;
+  for (final code in name.codeUnits) {
+    h = (h * 31 + code) & 0x7fffffff;
+  }
+  return AvatarTone.values[h % AvatarTone.values.length];
+}
 
 enum NotificationType { overdue, dueSoon, response, message, accepted }
 

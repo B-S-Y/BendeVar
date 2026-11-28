@@ -22,6 +22,22 @@ const AppUser mockUser = AppUser(
   onTimeRate: 96,
 );
 
+/// Örnek kişilerin profil resimleri (DiceBear Notionists, CC0). Listede
+/// olmayan kişide baş harfli renkli avatar gösterilir.
+const Map<String, String> mockAvatars = {
+  'Mert Y.': 'assets/avatars/mert.png',
+  'Zeynep A.': 'assets/avatars/zeynep_a.png',
+  'Zeynep T.': 'assets/avatars/zeynep_t.png',
+  'Oğuz E.': 'assets/avatars/oguz.png',
+  'Selin T.': 'assets/avatars/selin.png',
+  'Burak Ö.': 'assets/avatars/burak.png',
+  'Deniz K.': 'assets/avatars/deniz.png',
+  'Can D.': 'assets/avatars/can.png',
+  'Ali R.': 'assets/avatars/ali.png',
+  'Ayşe K.': 'assets/avatars/ayse.png',
+  'Elif Y.': 'assets/avatars/elif.png',
+};
+
 DateTime _ago({int minutes = 0, int hours = 0, int days = 0}) => DateTime.now()
     .subtract(Duration(minutes: minutes, hours: hours, days: days));
 

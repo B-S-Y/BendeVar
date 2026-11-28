@@ -5,8 +5,8 @@ import 'package:flutter/foundation.dart';
 import '../../../data/models/models.dart';
 import '../../../data/repositories/repositories.dart';
 
-/// 2.12 · Sıralama seçenekleri (Figma'daki dört seçenek).
-enum ListingSort { newest, dateSoon, freeFirst, mostFavorited }
+/// 2.12 · Sıralama seçenekleri: En yeni, Ücretsizler önce.
+enum ListingSort { newest, freeFirst }
 
 /// Ana Sayfa (2.01) ve Favorilerim (2.19) için ortak ViewModel.
 /// Topluluk seçimi ve favori durumu iki ekranda aynıdır.
@@ -109,40 +109,16 @@ class HomeViewModel extends ChangeNotifier {
     return list;
   }
 
-  static int _urgencyRank(Urgency? u) => switch (u) {
-    Urgency.urgent => 0,
-    Urgency.thisWeek => 1,
-    Urgency.flexible => 2,
-    null => 3,
-  };
-
   static int _byNewest(Listing a, Listing b) => b.postedAt.compareTo(a.postedAt);
-
-  static int _byDateSoon(Listing a, Listing b) {
-    final u = _urgencyRank(a.urgency).compareTo(_urgencyRank(b.urgency));
-    if (u != 0) return u;
-    final af = a.availableFrom, bf = b.availableFrom;
-    if (af != null && bf != null && af != bf) return af.compareTo(bf);
-    if (af != null && bf == null) return -1;
-    if (af == null && bf != null) return 1;
-    return _byNewest(a, b);
-  }
 
   static int _byFreeFirst(Listing a, Listing b) {
     if (a.isFree != b.isFree) return a.isFree ? -1 : 1;
     return _byNewest(a, b);
   }
 
-  static int _byMostFavorited(Listing a, Listing b) {
-    final f = b.favoriteCount.compareTo(a.favoriteCount);
-    return f != 0 ? f : _byNewest(a, b);
-  }
-
   int _compare(Listing a, Listing b) => switch (_sort) {
     ListingSort.newest => _byNewest(a, b),
-    ListingSort.dateSoon => _byDateSoon(a, b),
     ListingSort.freeFirst => _byFreeFirst(a, b),
-    ListingSort.mostFavorited => _byMostFavorited(a, b),
   };
 
   /// 2.04 · Topluluk seç: toplulukta yayında olan (satılmamış) ilan + ihtiyaç.

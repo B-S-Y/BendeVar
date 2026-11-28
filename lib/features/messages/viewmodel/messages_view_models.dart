@@ -33,6 +33,18 @@ class MessagesViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// İlan/ihtiyaç sahibiyle sohbet başlatır, sohbet kimliğini döndürür
+  /// (Ana Sayfa "Bende Var", detay "Ödünç iste" / "Satın al").
+  Future<String> startChat(Listing listing, String firstMessage) async {
+    final chat = await _repo.startChat(
+      peerName: listing.ownerName,
+      listingTitle: listing.title,
+      listingKind: listing.kind,
+      firstMessage: firstMessage,
+    );
+    return chat.id;
+  }
+
   @override
   void dispose() {
     _sub?.cancel();

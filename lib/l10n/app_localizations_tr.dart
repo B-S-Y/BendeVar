@@ -167,6 +167,58 @@ class AppLocalizationsTr extends AppLocalizations {
   String get favoriteRemove => 'Favorilerden çıkar';
 
   @override
+  String get favoritesTitle => 'Favorilerim';
+
+  @override
+  String get favoritesBack => 'Ana Sayfa\'ya dön';
+
+  @override
+  String get favoritesEmptyTitle => 'Henüz favori ilanın yok';
+
+  @override
+  String get favoritesEmptyBody => 'İlgini çeken ilanları kaydet, sonra buradan kolayca ulaş.';
+
+  @override
+  String get favoritesExplore => 'İlanları keşfet';
+
+  @override
+  String favoriteRemovedSnack(String title) {
+    return '“$title” favorilerden kaldırıldı';
+  }
+
+  @override
+  String get undo => 'Geri al';
+
+  @override
+  String get sortTitle => 'Sırala';
+
+  @override
+  String get sortDateSoon => 'Tarihi yaklaşanlar';
+
+  @override
+  String get sortFreeFirst => 'Ücretsizler önce';
+
+  @override
+  String get sortMostFavorited => 'En çok favorilenen';
+
+  @override
+  String get filterTitle => 'Filtrele';
+
+  @override
+  String get filterClear => 'Temizle';
+
+  @override
+  String filterShowResults(int n) {
+    return '$n sonucu göster';
+  }
+
+  @override
+  String get communitySelectTitle => 'Topluluk seç';
+
+  @override
+  String get communitySelectBody => 'Ana sayfada yalnızca seçtiğin topluluğun ilanları görünür.';
+
+  @override
   String get respondHaveIt => 'Bende Var';
 
   @override

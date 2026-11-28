@@ -77,6 +77,36 @@
   "showAll": "Tümünü göster",
   "favoriteAdd": "Favorilere ekle",
   "favoriteRemove": "Favorilerden çıkar",
+  "favoritesTitle": "Favorilerim",
+  "favoritesBack": "Ana Sayfa'ya dön",
+  "favoritesEmptyTitle": "Henüz favori ilanın yok",
+  "favoritesEmptyBody": "İlgini çeken ilanları kaydet, sonra buradan kolayca ulaş.",
+  "favoritesExplore": "İlanları keşfet",
+  "favoriteRemovedSnack": "“{title}” favorilerden kaldırıldı",
+  "@favoriteRemovedSnack": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "undo": "Geri al",
+  "sortTitle": "Sırala",
+  "sortDateSoon": "Tarihi yaklaşanlar",
+  "sortFreeFirst": "Ücretsizler önce",
+  "sortMostFavorited": "En çok favorilenen",
+  "filterTitle": "Filtrele",
+  "filterClear": "Temizle",
+  "filterShowResults": "{n} sonucu göster",
+  "@filterShowResults": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "communitySelectTitle": "Topluluk seç",
+  "communitySelectBody": "Ana sayfada yalnızca seçtiğin topluluğun ilanları görünür.",
   "respondHaveIt": "Bende Var",
   "comingSoonTitle": "Yakında",
   "comingSoonBody": "Bu özellik henüz hazır değil.",

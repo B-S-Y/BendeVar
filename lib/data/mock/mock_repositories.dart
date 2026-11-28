@@ -595,7 +595,26 @@ class MockListingRepository implements ListingRepository {
   Future<void> toggleFavorite(String id) async {
     final i = _items.indexWhere((l) => l.id == id);
     if (i < 0) return;
-    _items[i] = _items[i].copyWith(isFavorite: !_items[i].isFavorite);
+    await setFavorite(id, !_items[i].isFavorite);
+  }
+
+  @override
+  Future<void> setFavorite(String id, bool value, {DateTime? at}) async {
+    final i = _items.indexWhere((l) => l.id == id);
+    if (i < 0) return;
+    final old = _items[i];
+    if (old.isFavorite == value) return;
+    _items[i] = value
+        ? old.copyWith(
+            isFavorite: true,
+            favoritedAt: at ?? DateTime.now(),
+            favoriteCount: old.favoriteCount + 1,
+          )
+        : old.copyWith(
+            isFavorite: false,
+            clearFavoritedAt: true,
+            favoriteCount: old.favoriteCount > 0 ? old.favoriteCount - 1 : 0,
+          );
     _emit();
   }
 }

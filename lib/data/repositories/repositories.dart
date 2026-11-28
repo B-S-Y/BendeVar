@@ -130,6 +130,10 @@ abstract class ListingRepository {
   Listing? byId(String id);
   Future<Listing> add(Listing listing);
   Future<void> toggleFavorite(String id);
+
+  /// Favori durumunu doğrudan ayarlar. [at] verilirse eklenme anı o olur
+  /// ("Geri al" ile eski sırasına döner).
+  Future<void> setFavorite(String id, bool value, {DateTime? at});
   Future<String> nextId();
 }
 

@@ -37,6 +37,11 @@ Kurallar: `CLAUDE.md`. Sapmalar: `docs/DEVIATIONS.md`. Ek token'lar: `docs/DESIG
 - Push ve merge'ü kendisi yapar; asistan push etmez.
 - Her iş ayrı commit, test + `flutter analyze` geçmeli; sapmalar `docs/DEVIATIONS.md`'ye.
 
+## Devir notu (Emine · 2.xx modülü)
+- Dal `emine/ana-sayfa-favoriler`. Figma'daki güncel 2.01 Ana Sayfa ve 2.19 Favorilerim tasarımına göre: kategori çipleri kaldırıldı; Filtrele (kategori + ürün durumu), Sırala (4 seçenek), Topluluk seç sayfaları; ayrı Favorilerim sayfası (`lib/features/home/view/favorites_page.dart`, en son eklenen üstte, Geri al).
+- Ayrıntı ve sapmalar: `docs/DEVIATIONS.md` → "Emine · 2.xx".
+- **Bekleyen:** yerelde `flutter analyze` + `flutter test` (bu dal Flutter'sız ortamda yazıldı); sesli arama paketi (ekip kararı); 2.14 detayın güncel Figma'ya uyarlanması.
+
 ## Faz 1: Kaynak kontrolü — [x]
 Tüm dosyalar vardı (zip'ler açıldı). Ek ölçüler ve eksik koyu roller belgelendi.
 

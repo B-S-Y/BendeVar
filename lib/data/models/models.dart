@@ -88,6 +88,8 @@ class Listing {
     this.urgency,
     this.communityShort = 'YTÜ',
     this.isFavorite = false,
+    this.favoritedAt,
+    this.favoriteCount = 0,
   });
 
   final String id;
@@ -113,9 +115,20 @@ class Listing {
   final String communityShort;
   final bool isFavorite;
 
+  /// Favorilere eklenme anı (Favorilerim'de en son eklenen en üstte).
+  final DateTime? favoritedAt;
+
+  /// Toplulukta kaç kişinin favoriledi ("En çok favorilenen" sıralaması).
+  final int favoriteCount;
+
   bool get isFree => price == null || price == 0;
 
-  Listing copyWith({bool? isFavorite}) => Listing(
+  Listing copyWith({
+    bool? isFavorite,
+    DateTime? favoritedAt,
+    bool clearFavoritedAt = false,
+    int? favoriteCount,
+  }) => Listing(
     id: id,
     kind: kind,
     title: title,
@@ -132,6 +145,8 @@ class Listing {
     urgency: urgency,
     communityShort: communityShort,
     isFavorite: isFavorite ?? this.isFavorite,
+    favoritedAt: clearFavoritedAt ? null : (favoritedAt ?? this.favoritedAt),
+    favoriteCount: favoriteCount ?? this.favoriteCount,
   );
 }
 

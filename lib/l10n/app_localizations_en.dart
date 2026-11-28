@@ -166,6 +166,58 @@ class AppLocalizationsEn extends AppLocalizations {
   String get favoriteRemove => 'Remove from favorites';
 
   @override
+  String get favoritesTitle => 'My favorites';
+
+  @override
+  String get favoritesBack => 'Back to home';
+
+  @override
+  String get favoritesEmptyTitle => 'No favorites yet';
+
+  @override
+  String get favoritesEmptyBody => 'Save listings you like and find them here later.';
+
+  @override
+  String get favoritesExplore => 'Explore listings';
+
+  @override
+  String favoriteRemovedSnack(String title) {
+    return '“$title” removed from favorites';
+  }
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get sortTitle => 'Sort';
+
+  @override
+  String get sortDateSoon => 'Soonest date';
+
+  @override
+  String get sortFreeFirst => 'Free first';
+
+  @override
+  String get sortMostFavorited => 'Most favorited';
+
+  @override
+  String get filterTitle => 'Filter';
+
+  @override
+  String get filterClear => 'Clear';
+
+  @override
+  String filterShowResults(int n) {
+    return 'Show results ($n)';
+  }
+
+  @override
+  String get communitySelectTitle => 'Choose community';
+
+  @override
+  String get communitySelectBody => 'Home shows listings only from the community you choose.';
+
+  @override
   String get respondHaveIt => 'I have it';
 
   @override

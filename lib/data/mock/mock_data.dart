@@ -28,6 +28,7 @@ DateTime _ago({int minutes = 0, int hours = 0, int days = 0}) => DateTime.now()
 List<Listing> seedListings() => [
   Listing(
     id: 'l1',
+    favoriteCount: 12,
     kind: ListingKind.ilan,
     title: 'Casio fx-991EX hesap makinesi',
     category: ListingCategory.electronics,
@@ -41,6 +42,7 @@ List<Listing> seedListings() => [
   ),
   Listing(
     id: 'l2',
+    favoriteCount: 7,
     kind: ListingKind.ilan,
     title: 'Calculus ders kitabı',
     category: ListingCategory.book,
@@ -52,6 +54,7 @@ List<Listing> seedListings() => [
   ),
   Listing(
     id: 'l3',
+    favoriteCount: 4,
     kind: ListingKind.ilan,
     title: 'Yoga matı',
     category: ListingCategory.sports,
@@ -62,6 +65,7 @@ List<Listing> seedListings() => [
   ),
   Listing(
     id: 'l4',
+    favoriteCount: 2,
     kind: ListingKind.ilan,
     title: 'Uzatma kablosu',
     category: ListingCategory.dorm,
@@ -72,6 +76,7 @@ List<Listing> seedListings() => [
   ),
   Listing(
     id: 'l5',
+    favoriteCount: 9,
     kind: ListingKind.ilan,
     title: 'Arduino başlangıç seti',
     category: ListingCategory.electronics,
@@ -83,6 +88,7 @@ List<Listing> seedListings() => [
   ),
   Listing(
     id: 'l6',
+    favoriteCount: 3,
     kind: ListingKind.ilan,
     title: 'Kamp sandalyesi',
     category: ListingCategory.sports,
@@ -93,6 +99,7 @@ List<Listing> seedListings() => [
   ),
   Listing(
     id: 'l7',
+    favoriteCount: 1,
     kind: ListingKind.ilan,
     title: 'Basketbol topu',
     category: ListingCategory.sports,
@@ -103,6 +110,7 @@ List<Listing> seedListings() => [
   ),
   Listing(
     id: 'n1',
+    favoriteCount: 5,
     kind: ListingKind.ihtiyac,
     title: 'Thomas Calculus 1. cilt',
     category: ListingCategory.book,
@@ -114,6 +122,7 @@ List<Listing> seedListings() => [
   ),
   Listing(
     id: 'n2',
+    favoriteCount: 8,
     kind: ListingKind.ihtiyac,
     title: 'Lehim istasyonu',
     category: ListingCategory.electronics,
@@ -126,6 +135,7 @@ List<Listing> seedListings() => [
   ),
   Listing(
     id: 'n3',
+    favoriteCount: 2,
     kind: ListingKind.ihtiyac,
     title: 'Su ısıtıcısı',
     category: ListingCategory.dorm,
@@ -136,6 +146,7 @@ List<Listing> seedListings() => [
   ),
   Listing(
     id: 'n4',
+    favoriteCount: 1,
     kind: ListingKind.ihtiyac,
     title: 'Voleybol topu',
     category: ListingCategory.sports,

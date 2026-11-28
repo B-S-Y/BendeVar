@@ -392,6 +392,102 @@ abstract class AppLocalizations {
   /// **'Favorilerden çıkar'**
   String get favoriteRemove;
 
+  /// No description provided for @favoritesTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Favorilerim'**
+  String get favoritesTitle;
+
+  /// No description provided for @favoritesBack.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ana Sayfa'ya dön'**
+  String get favoritesBack;
+
+  /// No description provided for @favoritesEmptyTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz favori ilanın yok'**
+  String get favoritesEmptyTitle;
+
+  /// No description provided for @favoritesEmptyBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlgini çeken ilanları kaydet, sonra buradan kolayca ulaş.'**
+  String get favoritesEmptyBody;
+
+  /// No description provided for @favoritesExplore.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlanları keşfet'**
+  String get favoritesExplore;
+
+  /// No description provided for @favoriteRemovedSnack.
+  ///
+  /// In tr, this message translates to:
+  /// **'“{title}” favorilerden kaldırıldı'**
+  String favoriteRemovedSnack(String title);
+
+  /// No description provided for @undo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geri al'**
+  String get undo;
+
+  /// No description provided for @sortTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sırala'**
+  String get sortTitle;
+
+  /// No description provided for @sortDateSoon.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tarihi yaklaşanlar'**
+  String get sortDateSoon;
+
+  /// No description provided for @sortFreeFirst.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ücretsizler önce'**
+  String get sortFreeFirst;
+
+  /// No description provided for @sortMostFavorited.
+  ///
+  /// In tr, this message translates to:
+  /// **'En çok favorilenen'**
+  String get sortMostFavorited;
+
+  /// No description provided for @filterTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Filtrele'**
+  String get filterTitle;
+
+  /// No description provided for @filterClear.
+  ///
+  /// In tr, this message translates to:
+  /// **'Temizle'**
+  String get filterClear;
+
+  /// No description provided for @filterShowResults.
+  ///
+  /// In tr, this message translates to:
+  /// **'{n} sonucu göster'**
+  String filterShowResults(int n);
+
+  /// No description provided for @communitySelectTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Topluluk seç'**
+  String get communitySelectTitle;
+
+  /// No description provided for @communitySelectBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ana sayfada yalnızca seçtiğin topluluğun ilanları görünür.'**
+  String get communitySelectBody;
+
   /// No description provided for @respondHaveIt.
   ///
   /// In tr, this message translates to:

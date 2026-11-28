@@ -9,6 +9,7 @@ import '../theme/app_spacing.dart';
 import '../theme/app_typography.dart';
 import '../utils/formatters.dart';
 import '../utils/labels.dart';
+import '../utils/listing_icons.dart';
 import 'app_buttons.dart';
 import 'small_widgets.dart';
 
@@ -53,7 +54,7 @@ class ListingCard extends StatelessWidget {
               color: c.disabledBg,
               borderRadius: AppRadius.thumbR,
             ),
-            child: Icon(LucideIcons.package, size: 32, color: c.silver),
+            child: Icon(listingIcon(listing), size: 32, color: c.silver),
           );
 
     final owner = Row(

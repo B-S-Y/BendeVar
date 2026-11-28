@@ -9,6 +9,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../core/utils/labels.dart';
+import '../../../core/utils/listing_icons.dart';
 import '../../../core/widgets/app_buttons.dart';
 import '../../../core/widgets/coming_soon_page.dart';
 import '../../../core/widgets/small_widgets.dart';
@@ -116,7 +117,7 @@ class ListingDetailPage extends StatelessWidget {
                     borderRadius: AppRadius.cardLargeR,
                   ),
                   child: Icon(
-                    isIlan ? LucideIcons.package : LucideIcons.search,
+                    isIlan ? listingIcon(item) : LucideIcons.search,
                     size: AppSizes.avatarLg - AppSpacing.sm,
                     color: c.silver,
                   ),

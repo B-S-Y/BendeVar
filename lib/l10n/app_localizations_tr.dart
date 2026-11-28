@@ -167,6 +167,44 @@ class AppLocalizationsTr extends AppLocalizations {
   String get favoriteRemove => 'Favorilerden çıkar';
 
   @override
+  String get filterCategoryLabel => 'KATEGORİ';
+
+  @override
+  String get filterConditionLabel => 'ÜRÜN DURUMU';
+
+  @override
+  String get categoryOther => 'Diğer';
+
+  @override
+  String favoriteSaved(String when) {
+    return 'Kaydedildi: $when';
+  }
+
+  @override
+  String get savedToday => 'bugün';
+
+  @override
+  String get savedYesterday => 'dün';
+
+  @override
+  String savedWeeksAgo(int n) {
+    return '$n hf';
+  }
+
+  @override
+  String get listingSoldBadge => 'SATILDI';
+
+  @override
+  String listingSoldMeta(String date) {
+    return 'Satıldı · $date · artık işlem yapılamaz';
+  }
+
+  @override
+  String communityActiveListings(int n) {
+    return '$n aktif ilan';
+  }
+
+  @override
   String get favoritesTitle => 'Favorilerim';
 
   @override

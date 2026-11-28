@@ -108,6 +108,22 @@ List<Listing> seedListings() => [
     ownerName: 'Can D.',
     postedAt: _ago(days: 4),
   ),
+  // Satılmış, favorilerde duran ilan (2.19 · Favorilerim).
+  Listing(
+    id: 'l8',
+    favoriteCount: 3,
+    kind: ListingKind.ilan,
+    title: 'Bisiklet kaskı',
+    category: ListingCategory.sports,
+    condition: ListingCondition.used,
+    mode: ListingMode.sell,
+    price: 250,
+    ownerName: 'Ali R.',
+    postedAt: _ago(days: 12),
+    soldAt: DateTime(DateTime.now().year, 11, 6),
+    isFavorite: true,
+    favoritedAt: _ago(days: 7),
+  ),
   Listing(
     id: 'n1',
     favoriteCount: 5,

@@ -166,6 +166,44 @@ class AppLocalizationsEn extends AppLocalizations {
   String get favoriteRemove => 'Remove from favorites';
 
   @override
+  String get filterCategoryLabel => 'CATEGORY';
+
+  @override
+  String get filterConditionLabel => 'CONDITION';
+
+  @override
+  String get categoryOther => 'Other';
+
+  @override
+  String favoriteSaved(String when) {
+    return 'Saved $when';
+  }
+
+  @override
+  String get savedToday => 'today';
+
+  @override
+  String get savedYesterday => 'yesterday';
+
+  @override
+  String savedWeeksAgo(int n) {
+    return '$n wk';
+  }
+
+  @override
+  String get listingSoldBadge => 'SOLD';
+
+  @override
+  String listingSoldMeta(String date) {
+    return 'Sold · $date · no longer available';
+  }
+
+  @override
+  String communityActiveListings(int n) {
+    return '$n active listings';
+  }
+
+  @override
   String get favoritesTitle => 'My favorites';
 
   @override

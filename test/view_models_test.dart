@@ -228,15 +228,20 @@ void main() {
     });
 
     test('favoriler: en son eklenen en üstte, sekmeye göre ayrılır', () async {
-      expect(vm.favorites(ListingKind.ilan), isEmpty);
+      // Örnek veride satılmış "Bisiklet kaskı" (l8) bir hafta önce favorilendi.
+      expect(vm.favorites(ListingKind.ilan).map((l) => l.id), ['l8']);
       await vm.toggleFavorite('l1');
       await Future<void>.delayed(const Duration(milliseconds: 2));
       await vm.toggleFavorite('l2');
       await vm.toggleFavorite('n1');
       await Future<void>.delayed(Duration.zero);
-      expect(vm.favorites(ListingKind.ilan).map((l) => l.id), ['l2', 'l1']);
+      expect(vm.favorites(ListingKind.ilan).map((l) => l.id), [
+        'l2',
+        'l1',
+        'l8',
+      ]);
       expect(vm.favorites(ListingKind.ihtiyac).map((l) => l.id), ['n1']);
-      expect(vm.favoriteCountOf(ListingKind.ilan), 2);
+      expect(vm.favoriteCountOf(ListingKind.ilan), 3);
     });
 
     test('favoriden çıkarma ve "Geri al" eski sırayı korur', () async {
@@ -246,12 +251,23 @@ void main() {
       await Future<void>.delayed(Duration.zero);
       final at = await vm.removeFavorite('l1');
       await Future<void>.delayed(Duration.zero);
-      expect(vm.favorites(ListingKind.ilan).map((l) => l.id), ['l2']);
+      expect(vm.favorites(ListingKind.ilan).map((l) => l.id), ['l2', 'l8']);
       // Ana sayfadan silinmez, yalnız favoriden çıkar.
       expect(vm.visible.any((l) => l.id == 'l1'), isTrue);
       await vm.undoRemoveFavorite('l1', at);
       await Future<void>.delayed(Duration.zero);
-      expect(vm.favorites(ListingKind.ilan).map((l) => l.id), ['l2', 'l1']);
+      expect(vm.favorites(ListingKind.ilan).map((l) => l.id), [
+        'l2',
+        'l1',
+        'l8',
+      ]);
+    });
+
+    test('satılan ilan Ana Sayfa\'da yok, favorilerde var', () {
+      expect(vm.visible.any((l) => l.id == 'l8'), isFalse);
+      expect(vm.favorites(ListingKind.ilan).single.isSold, isTrue);
+      expect(vm.activeCountIn('YTÜ'), vm.countOf(ListingKind.ilan) +
+          vm.countOf(ListingKind.ihtiyac));
     });
 
     test('topluluk seçimi iki ekranda ortak; başka toplulukta ilan yok', () {

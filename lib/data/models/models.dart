@@ -5,7 +5,7 @@ enum ListingKind { ilan, ihtiyac }
 
 enum ListingMode { lend, sell }
 
-enum ListingCategory { book, electronics, dorm, sports }
+enum ListingCategory { book, electronics, dorm, sports, other }
 
 enum ListingCondition { brandNew, lightlyUsed, used }
 
@@ -90,6 +90,7 @@ class Listing {
     this.isFavorite = false,
     this.favoritedAt,
     this.favoriteCount = 0,
+    this.soldAt,
   });
 
   final String id;
@@ -121,6 +122,12 @@ class Listing {
   /// Toplulukta kaç kişinin favoriledi ("En çok favorilenen" sıralaması).
   final int favoriteCount;
 
+  /// Satıldıysa satış tarihi. Satılan ilan Ana Sayfa'da görünmez; favorilerde
+  /// soluk ve "SATILDI" etiketiyle kalır (2.19).
+  final DateTime? soldAt;
+
+  bool get isSold => soldAt != null;
+
   bool get isFree => price == null || price == 0;
 
   Listing copyWith({
@@ -147,6 +154,7 @@ class Listing {
     isFavorite: isFavorite ?? this.isFavorite,
     favoritedAt: clearFavoritedAt ? null : (favoritedAt ?? this.favoritedAt),
     favoriteCount: favoriteCount ?? this.favoriteCount,
+    soldAt: soldAt,
   );
 }
 

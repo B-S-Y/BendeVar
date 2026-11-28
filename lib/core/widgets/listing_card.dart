@@ -13,6 +13,8 @@ import 'app_buttons.dart';
 import 'small_widgets.dart';
 
 /// Ana sayfa kartı (Emine · Bileşenler v6). İhtiyaç kartında "Bende Var" düğmesi.
+/// Favorilerim'de (2.19) [savedAt] verilir: sahip satırında "Kaydedildi: …".
+/// Satılan ilan soluk, "SATILDI" etiketli ve "artık işlem yapılamaz" bilgili.
 class ListingCard extends StatelessWidget {
   const ListingCard({
     super.key,
@@ -20,12 +22,17 @@ class ListingCard extends StatelessWidget {
     required this.onTap,
     required this.onFavorite,
     this.onRespond,
+    this.savedAt,
   });
 
   final Listing listing;
   final VoidCallback onTap;
   final VoidCallback onFavorite;
   final VoidCallback? onRespond;
+  final DateTime? savedAt;
+
+  /// Satılan ilan kartının soluk görünümü (2.19).
+  static const double soldOpacity = 0.6;
 
   @override
   Widget build(BuildContext context) {
@@ -55,7 +62,9 @@ class ListingCard extends StatelessWidget {
         const SizedBox(width: AppSpacing.sm),
         Expanded(
           child: Text(
-            '${listing.ownerName} · ${Formatters.relative(l, listing.postedAt, DateTime.now())}',
+            savedAt != null
+                ? '${listing.ownerName} · ${l.favoriteSaved(Formatters.saved(l, savedAt!, DateTime.now()))}'
+                : '${listing.ownerName} · ${Formatters.relative(l, listing.postedAt, DateTime.now())}',
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: AppTypography.caption.copyWith(color: c.textSecondary),
@@ -64,7 +73,7 @@ class ListingCard extends StatelessWidget {
       ],
     );
 
-    return Semantics(
+    final card = Semantics(
       container: true,
       child: Material(
         color: c.card,
@@ -89,6 +98,25 @@ class ListingCard extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          if (listing.isSold) ...[
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: AppSpacing.sm,
+                                vertical: AppSpacing.xs,
+                              ),
+                              decoration: BoxDecoration(
+                                color: c.disabledBg,
+                                borderRadius: AppRadius.thumbR,
+                              ),
+                              child: Text(
+                                l.listingSoldBadge,
+                                style: AppTypography.captionStrong.copyWith(
+                                  color: c.textSecondary,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(height: AppSpacing.xs),
+                          ],
                           Padding(
                             padding: const EdgeInsets.only(
                               right: AppSpacing.xxxl,
@@ -102,7 +130,14 @@ class ListingCard extends StatelessWidget {
                           ),
                           const SizedBox(height: AppSpacing.xs),
                           Text(
-                            Labels.meta(l, listing, locale),
+                            listing.isSold
+                                ? l.listingSoldMeta(
+                                    Formatters.dayMonth(
+                                      listing.soldAt!,
+                                      locale,
+                                    ),
+                                  )
+                                : Labels.meta(l, listing, locale),
                             style: AppTypography.bodySmall.copyWith(
                               color: c.textSecondary,
                             ),
@@ -153,5 +188,6 @@ class ListingCard extends StatelessWidget {
         ),
       ),
     );
+    return listing.isSold ? Opacity(opacity: soldOpacity, child: card) : card;
   }
 }

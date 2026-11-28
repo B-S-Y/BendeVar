@@ -77,6 +77,44 @@
   "showAll": "Tümünü göster",
   "favoriteAdd": "Favorilere ekle",
   "favoriteRemove": "Favorilerden çıkar",
+  "filterCategoryLabel": "KATEGORİ",
+  "filterConditionLabel": "ÜRÜN DURUMU",
+  "categoryOther": "Diğer",
+  "favoriteSaved": "Kaydedildi: {when}",
+  "@favoriteSaved": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "savedToday": "bugün",
+  "savedYesterday": "dün",
+  "savedWeeksAgo": "{n} hf",
+  "@savedWeeksAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "listingSoldBadge": "SATILDI",
+  "listingSoldMeta": "Satıldı · {date} · artık işlem yapılamaz",
+  "@listingSoldMeta": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "communityActiveListings": "{n} aktif ilan",
+  "@communityActiveListings": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "favoritesTitle": "Favorilerim",
   "favoritesBack": "Ana Sayfa'ya dön",
   "favoritesEmptyTitle": "Henüz favori ilanın yok",

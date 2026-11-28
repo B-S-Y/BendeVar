@@ -392,6 +392,66 @@ abstract class AppLocalizations {
   /// **'Favorilerden çıkar'**
   String get favoriteRemove;
 
+  /// No description provided for @filterCategoryLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'KATEGORİ'**
+  String get filterCategoryLabel;
+
+  /// No description provided for @filterConditionLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'ÜRÜN DURUMU'**
+  String get filterConditionLabel;
+
+  /// No description provided for @categoryOther.
+  ///
+  /// In tr, this message translates to:
+  /// **'Diğer'**
+  String get categoryOther;
+
+  /// No description provided for @favoriteSaved.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydedildi: {when}'**
+  String favoriteSaved(String when);
+
+  /// No description provided for @savedToday.
+  ///
+  /// In tr, this message translates to:
+  /// **'bugün'**
+  String get savedToday;
+
+  /// No description provided for @savedYesterday.
+  ///
+  /// In tr, this message translates to:
+  /// **'dün'**
+  String get savedYesterday;
+
+  /// No description provided for @savedWeeksAgo.
+  ///
+  /// In tr, this message translates to:
+  /// **'{n} hf'**
+  String savedWeeksAgo(int n);
+
+  /// No description provided for @listingSoldBadge.
+  ///
+  /// In tr, this message translates to:
+  /// **'SATILDI'**
+  String get listingSoldBadge;
+
+  /// No description provided for @listingSoldMeta.
+  ///
+  /// In tr, this message translates to:
+  /// **'Satıldı · {date} · artık işlem yapılamaz'**
+  String listingSoldMeta(String date);
+
+  /// No description provided for @communityActiveListings.
+  ///
+  /// In tr, this message translates to:
+  /// **'{n} aktif ilan'**
+  String communityActiveListings(int n);
+
   /// No description provided for @favoritesTitle.
   ///
   /// In tr, this message translates to:

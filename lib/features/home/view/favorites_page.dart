@@ -140,6 +140,7 @@ class FavoritesPage extends StatelessWidget {
                         return ListingCard(
                           key: ValueKey('fav-${item.id}'),
                           listing: item,
+                          savedAt: item.favoritedAt,
                           onTap: () => context.push('/listing/${item.id}'),
                           onFavorite: () => _remove(context, item),
                           onRespond: item.kind == ListingKind.ihtiyac

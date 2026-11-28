@@ -9,7 +9,6 @@ import '../../../core/theme/app_typography.dart';
 import '../../../core/utils/labels.dart';
 import '../../../core/widgets/app_buttons.dart';
 import '../../../core/widgets/app_radio.dart';
-import '../../../core/widgets/community_icon_tile.dart';
 import '../../../core/widgets/sheets.dart';
 import '../../../core/widgets/small_widgets.dart';
 import '../../../data/models/community_models.dart';
@@ -148,7 +147,7 @@ Future<void> showFilterSheet(BuildContext context) {
           children: [
             _SheetTitle(title: l.filterTitle),
             const SizedBox(height: AppSpacing.md),
-            SectionLabel(l.rowCategory),
+            SectionLabel(l.filterCategoryLabel),
             const SizedBox(height: AppSpacing.sm),
             Wrap(
               spacing: AppSpacing.sm,
@@ -165,7 +164,7 @@ Future<void> showFilterSheet(BuildContext context) {
               ],
             ),
             const SizedBox(height: AppSpacing.lg),
-            SectionLabel(l.rowCondition),
+            SectionLabel(l.filterConditionLabel),
             const SizedBox(height: AppSpacing.sm),
             Wrap(
               spacing: AppSpacing.sm,
@@ -233,28 +232,45 @@ class _CommunityList extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final vm = context.watch<HomeViewModel>();
     final mine = context.watch<CommunityViewModel>().mine;
-    final school = context.read<AuthViewModel>().user?.community.name ?? '';
+    final school = context.read<AuthViewModel>().user?.community;
 
+    // Figma 2.04: kısaltma kutusu (seçili: lacivert), ad, "üye · aktif ilan",
+    // seçili satır açık mavi + onay işareti.
     Widget row({
-      required String iconKey,
+      required String short,
       required String name,
-      String? info,
+      required String info,
       required bool selected,
       required VoidCallback onTap,
     }) => Semantics(
       selected: selected,
       button: true,
       child: Material(
-        color: selected ? c.infoBg : c.card,
+        color: selected ? c.infoBg : c.sheet,
         borderRadius: AppRadius.cardR,
         child: InkWell(
           borderRadius: AppRadius.cardR,
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.all(AppSpacing.sm),
+            padding: const EdgeInsets.all(AppSpacing.md),
             child: Row(
               children: [
-                CommunityIconTile(iconKey: iconKey),
+                Container(
+                  width: AppSizes.tapTarget,
+                  height: AppSizes.tapTarget,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: selected ? c.primary : c.disabledBg,
+                    borderRadius: AppRadius.thumbR,
+                  ),
+                  child: Text(
+                    short,
+                    maxLines: 1,
+                    style: AppTypography.captionStrong.copyWith(
+                      color: selected ? c.onPrimary : c.textPrimary,
+                    ),
+                  ),
+                ),
                 const SizedBox(width: AppSpacing.md),
                 Expanded(
                   child: Column(
@@ -266,13 +282,12 @@ class _CommunityList extends StatelessWidget {
                           color: c.textPrimary,
                         ),
                       ),
-                      if (info != null)
-                        Text(
-                          info,
-                          style: AppTypography.bodySmall.copyWith(
-                            color: c.textSecondary,
-                          ),
+                      Text(
+                        info,
+                        style: AppTypography.bodySmall.copyWith(
+                          color: c.textSecondary,
                         ),
+                      ),
                     ],
                   ),
                 ),
@@ -298,20 +313,28 @@ class _CommunityList extends StatelessWidget {
       Navigator.pop(context);
     }
 
+    String infoLine(int members, int active) =>
+        '${l.communityMembers(members)} · ${l.communityActiveListings(active)}';
+
+    final schoolShort = school?.shortName ?? '';
     final rows = <Widget>[
-      if (mine.isEmpty)
+      if (mine.isEmpty && school != null)
         row(
-          iconKey: kDefaultCommunityIcon,
-          name: school,
+          short: schoolShort,
+          name: school.name,
+          info: l.communityActiveListings(vm.activeCountIn(schoolShort)),
           selected: vm.communityId == null,
           onTap: () => choose(null),
         )
       else
         for (final info in mine)
           row(
-            iconKey: info.iconKey,
+            short: info.isSchool ? schoolShort : info.initials,
             name: info.name,
-            info: l.communityMembers(info.memberCount),
+            info: infoLine(
+              info.memberCount,
+              vm.activeCountIn(info.isSchool ? schoolShort : info.id),
+            ),
             selected: info.isSchool
                 ? vm.communityId == null
                 : vm.communityId == info.id,

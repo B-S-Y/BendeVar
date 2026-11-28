@@ -59,6 +59,8 @@ class HomeViewModel extends ChangeNotifier {
     ListingCondition? condition,
   }) {
     if (l.kind != kind) return false;
+    // Satılan ilan Ana Sayfa'da görünmez (favorilerde kalır).
+    if (l.isSold) return false;
     if (!_inCommunity(l)) return false;
     if (category != null && l.category != category) return false;
     // Ürün durumu yalnızca ilanlarda var; ihtiyaçlarda bu filtre uygulanmaz.
@@ -142,6 +144,10 @@ class HomeViewModel extends ChangeNotifier {
     ListingSort.freeFirst => _byFreeFirst(a, b),
     ListingSort.mostFavorited => _byMostFavorited(a, b),
   };
+
+  /// 2.04 · Topluluk seç: toplulukta yayında olan (satılmamış) ilan + ihtiyaç.
+  int activeCountIn(String communityShort) =>
+      _all.where((l) => !l.isSold && l.communityShort == communityShort).length;
 
   // ---------- Favorilerim ----------
 

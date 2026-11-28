@@ -65,9 +65,11 @@ class SpeechVoiceSearch implements VoiceSearch {
     _finished = false;
     _onDone = onDone;
     await _stt.listen(
-      localeId: localeId,
-      listenFor: listenFor,
-      pauseFor: pauseFor,
+      listenOptions: SpeechListenOptions(
+        localeId: localeId,
+        listenFor: listenFor,
+        pauseFor: pauseFor,
+      ),
       onResult: (r) {
         _last = r.recognizedWords;
         onText(_last);

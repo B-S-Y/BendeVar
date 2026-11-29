@@ -373,3 +373,4 @@ Kaynak: Figma "Mockups" sayfası, Kişi 3 bölümü (3.01–3.15c). Katman metin
 - **Yıldızlar:** Lucide'de dolu yıldız yok; `FavoriteIcon` gibi aynı Lucide yolu `fill` ile çizildi (`StarIcon`).
 - **Süzgeç çipleri (5.07, 5.15, 5.17, 5.09, 5.23):** Figma'daki 32 dp açık dolgulu/çerçeveli çip `ProfileFilterChip` olarak profil içinde; dokunma alanı 48 dp.
 - **5.15 "Düzenle":** Sena'nın 3.15a düzenleme formu henüz yok; Yakında.
+- **Güncelleme · QR ve kamera (ekip kararıyla):** `mobile_scanner` (5.18'de kamerayla QR okuma, fener) ve `qr_flutter` (5.21'de gerçek QR) eklendi; manifest'e kamera izni yazıldı (`android.hardware.camera` zorunlu değil). Okunan QR'daki kod "Kodu elle gir" ile aynı doğrulamadan geçer. "Kodu elle gir" ve "İade (örnek)" düğmesi kamerası olmayan emülatör/cihazlar için yedek yol olarak kaldı. Örnek QR deseni yalnızca `qr_flutter` çizemezse gösterilir. Yukarıdaki "5.18 QR okut" ve "5.21 Kodu göster" maddeleri bu güncellemeden öncesini anlatır.

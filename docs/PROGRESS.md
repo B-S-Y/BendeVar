@@ -154,3 +154,4 @@ flutter create (minSdk 23), Inter TTF, logo, açık+koyu tema token'ları, Theme
 - Rotalar `lib/features/profile/profile_routes.dart` (router.dart'ta tek satır `...profileRoutes(deps, rootKey)`); `/loans` oraya taşındı. Yeni: `/profile/edit`, `/profile/reviews`, `/profile/needs`, `/profile/history`, `/profile/agreed/:id`, `/people/:name`, `/deals/:id` (+ `/report`, `/scan`, `/code-entry`, `/code`, `/done`, `/rate`).
 - Profil dışında değişen tek satırlar: `lib/app/di.dart` (profile deposu), `lib/app/app.dart` (`ProfileViewModel(deps.profile)`), `lib/app/router.dart` (rotalar), ARB'lere yalnızca yeni anahtarlar, `test/screens_test.dart` profil testi (tema/dil ve çıkış artık Ayarlar'dan).
 - Testler: `test/profile_test.dart`. Sapmalar: DEVIATIONS.md "Kişi 5" bölümü.
+- [x] QR ve kamera (ekip kararı): `mobile_scanner` + `qr_flutter`, manifest'e kamera izni, CLAUDE.md paket listesi güncellendi. Kamera gerçek telefonda denenmeli; emülatörde "Kodu elle gir" kullanılır.

@@ -4,7 +4,9 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:provider/provider.dart';
+import 'package:qr_flutter/qr_flutter.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_radius.dart';
@@ -12,7 +14,6 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_buttons.dart';
 import '../../../core/widgets/app_text_field.dart';
-import '../../../core/widgets/coming_soon_page.dart';
 import '../../../core/widgets/sheets.dart';
 import '../../../core/widgets/small_widgets.dart';
 import '../../../data/models/profile_models.dart';
@@ -25,8 +26,9 @@ import 'profile_widgets.dart';
 void _goDone(BuildContext context, String id, CodeStep step) =>
     context.pushReplacement('/deals/$id/done?step=${step.name}');
 
-/// 5.18 · QR okut. Kamera paketi eklenmediği için okutma örnekle denenir;
-/// asıl yol "Kodu elle gir" (5.19).
+/// 5.18 · QR okut. Kamera (`mobile_scanner`) karşı tarafın QR'ını okur.
+/// Kamera yoksa ya da izin verilmezse "Kodu elle gir" (5.19) ve örnek
+/// okutma düğmesi yedek yol olarak kalır.
 class ScanCodePage extends StatefulWidget {
   const ScanCodePage({super.key});
 
@@ -36,6 +38,42 @@ class ScanCodePage extends StatefulWidget {
 
 class _ScanCodePageState extends State<ScanCodePage> {
   bool _busy = false;
+
+  /// Yalnızca QR; aynı kod art arda bir kez bildirilir.
+  final MobileScannerController _camera = MobileScannerController(
+    detectionSpeed: DetectionSpeed.noDuplicates,
+    formats: const [BarcodeFormat.qrCode],
+  );
+
+  @override
+  void dispose() {
+    _camera.dispose();
+    super.dispose();
+  }
+
+  /// Kamera bir QR okudu: içindeki kodu doğrular.
+  Future<void> _onDetect(BarcodeCapture capture, DealViewModel vm) async {
+    if (_busy) return;
+    String? code;
+    for (final b in capture.barcodes) {
+      final raw = b.rawValue;
+      if (raw != null && raw.trim().isNotEmpty) {
+        code = raw.trim();
+        break;
+      }
+    }
+    if (code == null) return;
+    setState(() => _busy = true);
+    try {
+      final step = await vm.confirmCode(code);
+      if (!mounted) return;
+      _goDone(context, vm.id, step);
+    } on InvalidCodeException {
+      if (!mounted) return;
+      setState(() => _busy = false);
+      showProfileSnack(context, AppLocalizations.of(context).codeInvalid);
+    }
+  }
 
   /// Örnek okutma: karşı tarafın kodu okunmuş gibi doğrular.
   Future<void> _sample(DealViewModel vm) async {
@@ -71,7 +109,7 @@ class _ScanCodePageState extends State<ScanCodePage> {
                 icon: LucideIcons.flashlight,
                 tooltip: l.scanFlash,
                 color: c.onHero,
-                onPressed: () => showComingSoonSnack(context),
+                onPressed: () => _camera.toggleTorch(),
               ),
             ],
           ),
@@ -86,13 +124,25 @@ class _ScanCodePageState extends State<ScanCodePage> {
                 ),
                 const SizedBox(height: AppSpacing.xl),
                 Center(
-                  child: DashedBox(
-                    size: ProfileSizes.scanFrame,
-                    radius: AppRadius.sheet,
-                    child: Icon(
-                      LucideIcons.qrCode,
-                      size: AppSizes.avatar,
-                      color: c.onHero,
+                  child: SizedBox(
+                    width: ProfileSizes.scanFrame,
+                    height: ProfileSizes.scanFrame,
+                    child: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(AppRadius.sheet),
+                          child: MobileScanner(
+                            controller: _camera,
+                            onDetect: (capture) => _onDetect(capture, vm),
+                          ),
+                        ),
+                        const DashedBox(
+                          size: ProfileSizes.scanFrame,
+                          radius: AppRadius.sheet,
+                          child: SizedBox.shrink(),
+                        ),
+                      ],
                     ),
                   ),
                 ),
@@ -495,10 +545,26 @@ class _ShowCodePageState extends State<ShowCodePage> {
                             ? const ProfileLoading()
                             : Opacity(
                                 opacity: expired ? _expiredOpacity : 1,
-                                child: CustomPaint(
-                                  painter: _SampleQrPainter(
-                                    seed: code,
-                                    color: c.textPrimary,
+                                // Okunabilsin diye koyu temada da açık zemin.
+                                child: QrImageView(
+                                  key: const Key('show-qr'),
+                                  data: code,
+                                  size: ProfileSizes.qrImage,
+                                  padding: const EdgeInsets.all(AppSpacing.sm),
+                                  backgroundColor: AppColors.light.card,
+                                  eyeStyle: QrEyeStyle(
+                                    eyeShape: QrEyeShape.square,
+                                    color: AppColors.light.textPrimary,
+                                  ),
+                                  dataModuleStyle: QrDataModuleStyle(
+                                    dataModuleShape: QrDataModuleShape.square,
+                                    color: AppColors.light.textPrimary,
+                                  ),
+                                  errorStateBuilder: (_, _) => CustomPaint(
+                                    painter: _SampleQrPainter(
+                                      seed: code,
+                                      color: c.textPrimary,
+                                    ),
                                   ),
                                 ),
                               ),
@@ -580,8 +646,8 @@ class _ShowCodePageState extends State<ShowCodePage> {
   }
 }
 
-/// Örnek QR görseli (gerçek QR değildir; QR paketi eklenmedi). Köşe
-/// karelerini çizer, kalan modülleri koda göre sabit rastgele doldurur.
+/// Yedek QR görseli: `qr_flutter` kodu çizemezse gösterilir (gerçek QR
+/// değildir). Köşe karelerini çizer, kalan modülleri koda göre doldurur.
 class _SampleQrPainter extends CustomPainter {
   _SampleQrPainter({required this.seed, required this.color});
 

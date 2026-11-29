@@ -339,3 +339,20 @@ Hepsi `lib/core/theme/app_colors.dart` içinde `// TODO(koyu-tema): belgede yok,
 
 ## Topluluk satırlarında kısaltma kutusu (simge yok)
 - Topluluklarım (1.16) ve kurucu sheet'i başlığında bütün topluluklar Ana Sayfa "Topluluk seç" satırlarındaki gibi kısaltma kutusuyla görünür (`CommunityShortBox`): okul için kullanıcının topluluğunun `shortName`'i (örn. YTÜ), diğerleri için `CommunityInfo.initials` (örn. YV). Okul satırındaki kep simgesi ve seçilen simgeler kalktı. Kutu hep lacivert dolgulu; Ana Sayfa'daki seçili olmayan satırların gri kutusu burada kullanılmaz (Ayarlar'da seçim kavramı yok).
+
+## Sena · 3.xx İlan / İhtiyaç oluşturma (dal: sena/ilan-ihtiyac-olusturma)
+Kaynak: Figma "Mockups" sayfası, Kişi 3 bölümü (3.01–3.15c). Katman metinleri metadata'dan okundu; yalnızca 3.06 görseli alınabildi (Figma MCP kotası doldu), diğer çerçeveler metne ve önceki PNG'lere göre kuruldu.
+- **Kapsam:** 3.01 panel, 3.02/3.02a ilan formu + hata bandı, 3.03 çıkış onayı, 3.04 fotoğraf sheet'i, 3.05 tarih sheet'i, 3.06/3.06a önizleme + yayınlama hatası, 3.07 yayınlandı, 3.11/3.11a, 3.12/3.12a, 3.13 ihtiyaç karşılıkları, 3.14/3.15 sahibin görünümü, 3.14a/3.15a düzenle, 3.14b/3.15b yayından kaldır, 3.14c/3.15c kaydedildi bandı.
+- **Kapsam dışı (yapılmadı):** 3.08–3.10 "İlanlarda ara" (sonuç var / yok / filtreler). Ana Sayfa'nın kendi arama + filtre sheet'i (Emine) var; giriş noktası ve çakışma kararı için ekip görüşü gerekli.
+- **Fotoğraf:** Kamera/galeri için ek paket yok (CLAUDE.md izinli listesi). "Kamerayla çek" ve "Galeriden seç" yer tutucu fotoğraf ekler; sayı `Listing.photoCount`'ta tutulur, en çok 5. İlanda en az 1 fotoğraf zorunlu (3.02a).
+- **Veriliş şekli (Ödünç/Satılık) formdan kalktı:** Figma 3.02'de yok; yeni kayıtlar hep ödünç. Mock'taki satılık ilanlar ve `ListingMode.sell` duruyor.
+- **Ücret birimi:** `PriceUnit.weekly` eklendi (ilanda Günlük/Haftalık/Toplam, ihtiyaçta Günlük/Toplam). Fiyat artık Figma biçiminde: `20 ₺/gün`, `150 ₺` (Türkçede ₺ sonda; EN `₺150`). `Labels.price` ve `Formatters.money` buna göre değişti.
+- **İhtiyaç kartı:** `Lazım: 1–14 Ara · Ödünç · Bütçe: 30 ₺/gün` (3.12). Emine'nin kartı bu metni gösteriyor; `Labels.meta` ihtiyaç için güncellendi.
+- **Paylaşım ve teslim:** "Paylaşılacak topluluklar" üyesi olunan topluluklardan (okul topluluğu varsayılan seçili); `Listing.sharedCommunityIds`. Ana Sayfa süzgeci hâlâ `communityShort` (ilk seçilen) ile eşleşir. "Teslim yeri" isteğe bağlı (`Listing.pickupPlace`), "En uzun ödünç süresi" yalnızca ilanda (`maxLoanDays`).
+- **Önizleme:** Form içinde aynı ViewModel'le adım (ayrı rota yok). Sistem geri tuşu önizlemeden forma döner. Yayın başarısızsa (ağ) `PublishException` → hata bandı + "Tekrar dene". Mock'ta `MockListingRepository(failPublish: n)` ile denenir.
+- **Çıkış onayı (3.03):** Form değiştiyse (ya da önizlemedeyken) kapatma/geri onay sorar: "Vazgeç" (birincil) / "Çık".
+- **Sahibin görünümü:** `/listing/:id` kayıt giriş yapan kullanıcıya aitse `OwnerListingPage` açılır, değilse Emine'nin detayı. Yanıt verenler `ListingRepository.responsesFor` (mock: `own1` "Fizik 1 soru bankası" ve "Calculus ders kitabı" ihtiyacı). Yanıt kartları dokunulamaz (sohbete bağlantı bu turda yok).
+- **Düzenle / yayından kaldır:** Düzenleme `ListingRepository.update`, kaldırma `unpublish` (kayıt Ana Sayfa'dan düşer; geri yayınlama yok). Kaydedince 3.14c bandı, yanıt veren sayısıyla ("… diyen N kişiye bildirildi"); gerçek bildirim gönderilmez.
+- **Yayınlandı (3.13):** İhtiyaçta etiket "Açık", ilanda "Yayında"; ihtiyaç metni Figma'ya göre "seçilen toplulukların".
+- **Tarih seçici (3.05):** Özel aylık takvim; geçmiş gün seçilemez; tek gün de geçerli aralık. Hafta sütunları ARB'den (`weekdaysShort`).
+- **Düzeltmeler:** `SectionLabel` Türkçe büyük harf (i→İ, ı→I) kullanır ("ANA SAYFADAKİ GÖRÜNÜM"); `Listing.copyWith` düzenleme alanlarıyla genişledi (geriye uyumlu).

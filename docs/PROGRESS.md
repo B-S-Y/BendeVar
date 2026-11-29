@@ -125,3 +125,23 @@ flutter create (minSdk 23), Inter TTF, logo, açık+koyu tema token'ları, Theme
 - Topluluk ekranları telefon denemesi düzeltmeleri: kurucu sheet'inde görünürlük taslağı + Kaydet (kod Kaydet'te üretilir/silinir), sheet geçişleri AnimatedSize/AnimatedSwitcher (`AppMotion.sheetContent`), oluşturulan topluluk "Yeni" rozeti alır, tek kart iskeleti, mavi çerçeve yalnızca oluşturma/davet koduyla katılma sonrası (`highlightedId`). Testler: test/community_screens_test.dart.
 - Segment kontrolü yeniden çizildi: ortak `AppSegmentedControl` (tek kap, eşit 48 dp segmentler, tek satır yazı, kayan seçili dolgu); kurucu sheet'inde kullanılıyor. Testler: test/segmented_control_test.dart.
 - Topluluk simgeleri tamamen kaldırıldı: simge seçici, `iconKey`, `community_icons.dart`, `community_icon_tile.dart` ve ilgili ARB metni silindi; her topluluk `CommunityShortBox` ile (okul: shortName, diğerleri: initials) gösterilir.
+
+
+## Sena · 3.xx İlan / İhtiyaç oluşturma (dal: sena/ilan-ihtiyac-olusturma)
+
+**Durum:** Kişi 3 modülünün 3.01–3.07, 3.11–3.15c ekranları Figma'ya göre bitti; 3.08–3.10 (İlanlarda ara) yapılmadı. `flutter analyze` temiz, 284 test geçiyor. Commit/push yapılmadı.
+
+**Bitenler**
+- Form: hata bandı ("N alanı kontrol etmen gerekiyor"), alan hataları, fotoğraf (yer tutucu), özel tarih aralığı sheet'i, en uzun süre, Günlük/Haftalık/Toplam fiyat, paylaşılacak topluluklar (onay kutuları), teslim yeri, çıkış onayı.
+- Önizleme (Ana Sayfa kartı + detay), yayınlama hatası ve "Tekrar dene", yayınlandı (ilan: Yayında, ihtiyaç: Açık).
+- Sahibin görünümü (3.14/3.15): yanıt verenler, Düzenle (aynı form), kaydedildi bandı, yayından kaldır onayı.
+- Testler: `test/create_listing_test.dart` (VM, tarih sheet'i, tam akış, hata, ihtiyaç, çıkış onayı, sahip görünümü).
+
+**Bekleyenler**
+1. 3.08–3.10 İlanlarda ara (Ana Sayfa araması/filtresiyle çakışma; giriş noktası kararı).
+2. Gerçek fotoğraf seçimi (paket onayı gerekir), gerçek bildirim ve yanıt kartından sohbete geçiş.
+3. Firebase: `update/unpublish/responsesFor` metodları da `FirebaseListingRepository`'de yazılmalı.
+
+**Bilinenler**
+- `dart format`, Emine'nin birkaç dosyasında yalnızca biçim farkı bıraktı (favorites_page, home_sheets, home_view_model, listing_icons + 2 test) ve `pubspec.lock` değişti; istenmiyorsa geri alın.
+

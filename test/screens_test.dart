@@ -206,19 +206,17 @@ void main() {
     expect(find.text('Yarın görüşürüz'), findsOneWidget);
   });
 
-  testWidgets('Profil: tema/dil sheet ve çıkış onayı', (tester) async {
+  testWidgets('Profil: tema/dil sheet ve çıkış onayı (Ayarlar üzerinden)', (
+    tester,
+  ) async {
     await pumpApp(tester);
     await signIn(tester);
     await tester.tap(find.byIcon(LucideIcons.user));
     await tester.pumpAndSettle();
     expect(find.text('Elif Yıldırım'), findsOneWidget);
 
-    await tester.scrollUntilVisible(
-      find.text('Tema ve dil'),
-      200,
-      scrollable: find.byType(Scrollable).first,
-    );
-    await tester.drag(find.byType(Scrollable).first, const Offset(0, -150));
+    // 5.01'de tema/dil ve çıkış yok; Ayarlar'da (1.15).
+    await tester.tap(find.byTooltip('Ayarlar'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Tema ve dil'));
     await tester.pumpAndSettle();

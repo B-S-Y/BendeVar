@@ -358,3 +358,18 @@ Kaynak: Figma "Mockups" sayfası, Kişi 3 bölümü (3.01–3.15c). Katman metin
 - **Düzeltmeler:** `SectionLabel` Türkçe büyük harf (i→İ, ı→I) kullanır ("ANA SAYFADAKİ GÖRÜNÜM"); `Listing.copyWith` düzenleme alanlarıyla genişledi (geriye uyumlu).
 - **Kendi ilanlarım Ana Sayfa'da görünmez (kullanıcı isteği):** `HomeViewModel.setCurrentUser` ile giriş yapanın ilan/ihtiyaçları Ana Sayfa listesinden, sayaçlardan ve filtre önizlemesinden çıkarıldı (detay rotası etkilenmez). Kendi kayıtların yeri: Profil → "İhtiyaçlarım ve ilanlarım" (`/my-listings`, `MyListingsPage`): İlanlarım / İhtiyaçlarım sekmeleri, karta dokununca sahibin görünümü. Profil'deki satır artık "Yakında" değil bu sayfaya gider (`profile_page.dart` tek satır, Kişi 5'in dosyası).
 
+
+## Kişi 5 · Profil ve işlem yönetimi (5.01–5.23)
+- **Terminoloji:** Figma'daki "Taleplerim ve teklifler" → "İhtiyaçlarım ve karşılıklar" (5.01 menü, 5.15 başlık "İhtiyaçlarım"); "teklif" → "karşılık"; başka profilin sekmeleri "Eşyaları / Talepleri / Yorumlar" → "İlanları / İhtiyaçları / Yorumlar".
+- **5.01:** "Tema ve dil" ile "Çıkış yap" satırları Figma'da yok; ikisi de Ayarlar'da (1.15) olduğu için profilden kaldırıldı. Menü tek kartta: İhtiyaçlarım ve karşılıklar, İşlem geçmişi, Favorilerim (2.19). "Puan" ve "Zamanında" kartı 5.03'ü, "İşlem" kartı 5.17'yi açar. Avatar 72 dp (Figma); ad/bölüm/biyografi rengi sabit alfa yerine `onHeroMuted`.
+- **ProfileViewModel çıkış hatası:** Profil artık kullanıcıya bağlı (`bindUser`); başka hesapla girince önceki kullanıcının profil verisi kalmaz.
+- **Veri:** Profil/ödünç verisi yeni `ProfileRepository`'den gelir (`MockProfileRepository`, tarihler bugüne göre). Eski `UserRepository` ve `seedLoans` dokunulmadan duruyor; profil artık onları kullanmıyor.
+- **5.02:** Ad/bölüm/biyografi değişikliği profil ekranında görünür; giriş hesabındaki (`AuthViewModel.user`) ad değişmez (Firebase'e geçişte bağlanacak). "Fotoğrafı değiştir" Yakında (görsel seçici paketi yok).
+- **5.07 eşya adları:** Teslim bekleyen eşya Figma'daki "Kamp sandalyesi" yerine "Yoga matı"; çünkü "Kamp sandalyesi" 5.15'te açık ihtiyaç ve karşılık kabul edilince yeni işlem olarak eklenir (aynı eşya iki kez görünmesin).
+- **5.18 QR okut:** Kamera paketi eklenmedi. Kamera alanı yer tutucu; "İade (örnek)" / "Teslim (örnek)" düğmesi okutmayı taklit eder. Asıl yol "Kodu elle gir" (5.19): mock'ta 6 haneli her kod geçerli. Fener Yakında.
+- **5.21 Kodu göster:** QR paketi eklenmedi; kare, koddan üretilen örnek desendir (okunamaz). Mock'ta karşı taraf ~6 sn sonra "okutmuş" sayılır ve 5.20/5.22'ye geçilir. Süre 5 dk, yenile düğmesi yeni kod üretir.
+- **5.20:** Figma'da yalnızca "Teslim alındı" var; ödünç veren tarafta aynı ekran "Teslim edildi" başlığıyla açılır.
+- **Mesaj düğmeleri:** Karşı tarafla sohbet varsa 4.05 açılır; yoksa "Yakında" (sohbet açmak ilk mesajı karşılık balonu olarak gönderdiği için kullanılmadı). Başka profilin ihtiyacındaki "Bende var" Ana Sayfa'daki ile aynı yolu kullanır (`respondToListing`).
+- **Yıldızlar:** Lucide'de dolu yıldız yok; `FavoriteIcon` gibi aynı Lucide yolu `fill` ile çizildi (`StarIcon`).
+- **Süzgeç çipleri (5.07, 5.15, 5.17, 5.09, 5.23):** Figma'daki 32 dp açık dolgulu/çerçeveli çip `ProfileFilterChip` olarak profil içinde; dokunma alanı 48 dp.
+- **5.15 "Düzenle":** Sena'nın 3.15a düzenleme formu henüz yok; Yakında.

@@ -124,11 +124,25 @@ abstract class CommunityRepository {
   Future<void> delete(String id);
 }
 
+/// 3.06a / 3.12a · Yayınlama (ya da kaydetme) başarısız: ağ hatası.
+class PublishException implements Exception {
+  const PublishException();
+}
+
 abstract class ListingRepository {
   Stream<List<Listing>> watchListings();
   List<Listing> get current;
   Listing? byId(String id);
   Future<Listing> add(Listing listing);
+
+  /// 3.14a / 3.15a · Sahibin düzenlemesi; yoksa null döner.
+  Future<Listing?> update(Listing listing);
+
+  /// 3.14b / 3.15b · Yayından kaldırır (Ana Sayfa'dan düşer).
+  Future<void> unpublish(String id);
+
+  /// 3.14 / 3.15 · İlana "İhtiyacım Var", ihtiyaca "Bende Var" diyenler.
+  List<ListingResponse> responsesFor(String id);
   Future<void> toggleFavorite(String id);
 
   /// Favori durumunu doğrudan ayarlar. [at] verilirse eklenme anı o olur

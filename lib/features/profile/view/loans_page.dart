@@ -9,13 +9,15 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../core/widgets/app_buttons.dart';
-import '../../../core/widgets/coming_soon_page.dart';
 import '../../../core/widgets/small_widgets.dart';
 import '../../../data/models/models.dart';
+import '../../../data/models/profile_models.dart';
 import '../../../l10n/app_localizations.dart';
 import '../viewmodel/profile_view_models.dart';
+import 'early_return_sheet.dart';
+import 'profile_widgets.dart';
 
-/// 5.07 · Ödünçlerim · Aldıklarım / Verdiklerim
+/// 5.07 · Ödünçlerim · Aldıklarım / 5.08 · Verdiklerim
 class LoansPage extends StatelessWidget {
   const LoansPage({super.key});
 
@@ -24,43 +26,22 @@ class LoansPage extends StatelessWidget {
     final c = context.colors;
     final l = AppLocalizations.of(context);
     final vm = context.watch<LoansViewModel>();
+    final items = vm.visible;
 
     return Scaffold(
       body: Column(
         children: [
-          Container(
-            color: c.appBar,
-            padding: EdgeInsets.only(
-              top: MediaQuery.paddingOf(context).top,
-              left: AppSpacing.xs,
-              right: AppSpacing.xs,
-            ),
-            height:
-                MediaQuery.paddingOf(context).top +
-                AppSizes.tapTarget +
-                AppSpacing.md,
-            child: Row(
-              children: [
-                AppIconButton(
-                  icon: LucideIcons.arrowLeft,
-                  tooltip: l.back,
-                  color: c.onAppBar,
-                  onPressed: () => context.pop(),
-                ),
-                Expanded(
-                  child: Text(
-                    l.loansTitle,
-                    style: AppTypography.title1.copyWith(color: c.onAppBar),
-                  ),
-                ),
+          ProfileTopBar(
+            title: l.loansTitle,
+            actions: [
+              if (vm.direction == LoanDirection.borrowed)
                 AppIconButton(
                   icon: LucideIcons.qrCode,
-                  tooltip: l.qrScan,
+                  tooltip: l.actionScanQr,
                   color: c.onAppBar,
-                  onPressed: () => showComingSoonSnack(context),
+                  onPressed: () => _scanFirst(context, vm),
                 ),
-              ],
-            ),
+            ],
           ),
           Row(
             children: [
@@ -78,53 +59,68 @@ class LoansPage extends StatelessWidget {
           ),
           Divider(height: 1, color: c.cardBorder),
           Padding(
-            padding: const EdgeInsets.all(AppSpacing.screen),
-            child: Align(
-              alignment: Alignment.centerLeft,
-              child: Wrap(
-                spacing: AppSpacing.sm,
-                children: [
-                  CategoryChip(
-                    label: l.filterAll,
-                    selected: vm.filter == LoanFilter.all,
-                    showCheck: true,
-                    onTap: () => vm.setFilter(LoanFilter.all),
-                  ),
-                  CategoryChip(
-                    label: l.filterActive,
-                    selected: vm.filter == LoanFilter.active,
-                    showCheck: true,
-                    onTap: () => vm.setFilter(LoanFilter.active),
-                  ),
-                  CategoryChip(
-                    label: l.filterPast,
-                    selected: vm.filter == LoanFilter.past,
-                    showCheck: true,
-                    onTap: () => vm.setFilter(LoanFilter.past),
-                  ),
-                ],
-              ),
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.screen),
+            child: Row(
+              children: [
+                ProfileFilterChip(
+                  label: l.filterAll,
+                  selected: vm.filter == LoanFilter.all,
+                  onTap: () => vm.setFilter(LoanFilter.all),
+                ),
+                const SizedBox(width: AppSpacing.sm),
+                ProfileFilterChip(
+                  label: l.filterActive,
+                  selected: vm.filter == LoanFilter.active,
+                  onTap: () => vm.setFilter(LoanFilter.active),
+                ),
+                const SizedBox(width: AppSpacing.sm),
+                ProfileFilterChip(
+                  label: l.filterPast,
+                  selected: vm.filter == LoanFilter.past,
+                  onTap: () => vm.setFilter(LoanFilter.past),
+                ),
+              ],
             ),
           ),
           Expanded(
             child: vm.loading
-                ? const Center(child: CircularProgressIndicator())
+                ? const ProfileLoading()
+                : items.isEmpty
+                ? Center(
+                    child: Text(
+                      l.loansEmpty,
+                      style: AppTypography.body.copyWith(
+                        color: c.textSecondary,
+                      ),
+                    ),
+                  )
                 : ListView.separated(
                     padding: const EdgeInsets.fromLTRB(
                       AppSpacing.screen,
-                      0,
+                      AppSpacing.sm,
                       AppSpacing.screen,
                       AppSpacing.xxl,
                     ),
-                    itemCount: vm.visible.length,
+                    itemCount: items.length,
                     separatorBuilder: (_, _) =>
                         const SizedBox(height: AppSpacing.md),
-                    itemBuilder: (_, i) => _LoanCard(loan: vm.visible[i]),
+                    itemBuilder: (_, i) => _LoanCard(deal: items[i]),
                   ),
           ),
         ],
       ),
     );
+  }
+
+  /// Üst çubuktaki QR: teslim bekleyen ilk eşyanın okutma ekranı.
+  void _scanFirst(BuildContext context, LoansViewModel vm) {
+    for (final d in vm.visible) {
+      if (d.status == DealStatus.awaitingHandover) {
+        context.push('/deals/${d.id}/scan');
+        return;
+      }
+    }
+    showProfileSnack(context, AppLocalizations.of(context).loansNothingToScan);
   }
 }
 
@@ -148,13 +144,14 @@ class _Tab extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           child: Container(
-            height: AppSizes.tapTarget + AppSpacing.xs,
+            height: AppSizes.tapTarget,
             alignment: Alignment.center,
+            margin: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
             decoration: BoxDecoration(
               border: Border(
                 bottom: BorderSide(
                   color: selected ? c.primary : Colors.transparent,
-                  width: AppSpacing.xs,
+                  width: AppSizes.focusRing + 1,
                 ),
               ),
             ),
@@ -162,6 +159,7 @@ class _Tab extends StatelessWidget {
               label,
               style: AppTypography.bodyStrong.copyWith(
                 color: selected ? c.textPrimary : c.textSecondary,
+                fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
               ),
             ),
           ),
@@ -172,81 +170,106 @@ class _Tab extends StatelessWidget {
 }
 
 class _LoanCard extends StatelessWidget {
-  const _LoanCard({required this.loan});
-  final Loan loan;
+  const _LoanCard({required this.deal});
+  final Deal deal;
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     final l = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context).languageCode;
+    final vm = context.read<LoansViewModel>();
+    final now = DateTime.now();
+    final (statusLabel, fg, bg, _) = dealStatusStyle(context, deal);
 
-    final (statusLabel, fg, bg) = switch (loan.status) {
-      LoanStatus.overdue => (l.daysLate(loan.daysLate), c.errorFg, c.errorBg),
-      LoanStatus.onLoan => (l.statusOnLoan, c.successFg, c.successBg),
-      LoanStatus.awaitingHandover => (
-        l.statusAwaiting,
-        c.warningFg,
-        c.warningBg,
+    final dateText = switch (deal.status) {
+      DealStatus.awaitingHandover => ProfileFormat.weekdayTime(
+        deal.handoverAt,
+        locale,
       ),
-      LoanStatus.returned => (l.statusReturned, c.infoFg, c.infoBg),
+      DealStatus.onLoan when deal.isDueToday(now) => Formatters.time(
+        deal.dueAt,
+        locale,
+      ),
+      DealStatus.completed => ProfileFormat.day(
+        deal.returnedAt ?? deal.dueAt,
+        locale,
+      ),
+      _ => ProfileFormat.day(deal.dueAt, locale),
     };
-    final borrowed = loan.direction == LoanDirection.borrowed;
-    final (actionLabel, actionIcon) = switch (loan.status) {
-      LoanStatus.overdue when borrowed => (l.actionReturn, LucideIcons.qrCode),
-      LoanStatus.onLoan when borrowed => (
-        l.actionEarlyReturn,
-        LucideIcons.undo2,
-      ),
-      LoanStatus.awaitingHandover when borrowed => (
-        l.actionScanQr,
-        LucideIcons.qrCode,
-      ),
-      LoanStatus.awaitingHandover => (l.actionShowQr, LucideIcons.qrCode),
-      LoanStatus.returned => (null, null),
-      _ => (l.actionScanQr, LucideIcons.qrCode),
-    };
-    final soft = loan.status == LoanStatus.onLoan && borrowed;
-    final dateText = loan.status == LoanStatus.awaitingHandover
-        ? '${Formatters.weekdayLong(loan.date, locale)} ${Formatters.time(loan.date, locale)}'
-        : Formatters.dayMonth(loan.date, locale);
 
-    return Container(
-      padding: const EdgeInsets.all(AppSpacing.lg),
-      decoration: BoxDecoration(
-        color: c.card,
-        borderRadius: AppRadius.cardLargeR,
-        border: loan.status == LoanStatus.overdue
-            ? Border.all(color: c.errorFg, width: AppSizes.borderWidth)
-            : Border.all(color: c.cardBorder),
-      ),
+    final borrowed = deal.isBorrowed;
+    final request = deal.earlyReturn;
+    Widget? action;
+    switch (deal.status) {
+      case DealStatus.overdue when borrowed:
+        action = PillPrimaryButton(
+          label: l.actionReturn,
+          icon: LucideIcons.qrCode,
+          onTap: () => context.push('/deals/${deal.id}/code'),
+        );
+      case DealStatus.onLoan when borrowed:
+        action = request != null
+            ? null
+            : SoftButton(
+                label: l.actionEarlyReturn,
+                icon: LucideIcons.undo2,
+                small: true,
+                onTap: () => showEarlyReturnSheet(
+                  context,
+                  deal: deal,
+                  points: vm.pointOptions,
+                  onSend: (r) => vm.requestEarlyReturn(deal.id, r),
+                ),
+              );
+      case DealStatus.awaitingHandover when borrowed:
+        action = PillPrimaryButton(
+          label: l.actionScanQr,
+          icon: LucideIcons.qrCode,
+          onTap: () => context.push('/deals/${deal.id}/scan'),
+        );
+      case DealStatus.awaitingHandover:
+        action = PillPrimaryButton(
+          label: l.dealHandover,
+          icon: LucideIcons.qrCode,
+          onTap: () => context.push('/deals/${deal.id}/code'),
+        );
+      case DealStatus.onLoan || DealStatus.overdue:
+        action = request != null
+            ? null
+            : PillPrimaryButton(
+                label: l.dealTakeBack,
+                icon: LucideIcons.qrCode,
+                onTap: () => context.push('/deals/${deal.id}/scan'),
+              );
+      case DealStatus.completed || DealStatus.cancelled:
+        action = null;
+    }
+
+    return ProfileCard(
+      key: Key('loan-${deal.id}'),
+      borderColor: deal.status == DealStatus.overdue ? c.errorFg : null,
+      onTap: () => context.push('/deals/${deal.id}'),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Container(
-                width: AppSizes.avatarLg - AppSpacing.sm,
-                height: AppSizes.avatarLg - AppSpacing.sm,
-                decoration: BoxDecoration(
-                  color: c.disabledBg,
-                  borderRadius: AppRadius.cardLargeR,
-                ),
-              ),
-              const SizedBox(width: AppSpacing.lg),
+              const ItemThumb(),
+              const SizedBox(width: AppSpacing.md),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      loan.title,
-                      style: AppTypography.title2.copyWith(
+                      deal.title,
+                      style: AppTypography.bodyStrong.copyWith(
                         color: c.textPrimary,
                       ),
                     ),
                     Text(
-                      loan.peerName,
-                      style: AppTypography.body.copyWith(
+                      deal.peerName,
+                      style: AppTypography.bodySmall.copyWith(
                         color: c.textSecondary,
                       ),
                     ),
@@ -259,54 +282,68 @@ class _LoanCard extends StatelessWidget {
           Row(
             children: [
               StatusPill(label: statusLabel, fg: fg, bg: bg),
-              const SizedBox(width: AppSpacing.md),
+              const SizedBox(width: AppSpacing.sm),
               Icon(
                 LucideIcons.calendarCheck,
-                size: AppSizes.iconAppBar,
+                size: AppSizes.iconField,
                 color: c.textSecondary,
               ),
               const SizedBox(width: AppSpacing.sm),
-              Text(
-                dateText,
-                style: AppTypography.body.copyWith(color: c.textSecondary),
+              Expanded(
+                child: Text(
+                  dateText,
+                  style: AppTypography.bodySmall.copyWith(
+                    color: c.textSecondary,
+                  ),
+                ),
               ),
             ],
           ),
-          if (actionLabel != null) ...[
+          if (request != null && deal.isActive) ...[
+            const SizedBox(height: AppSpacing.md),
+            _EarlyReturnBox(request: request, mine: borrowed),
+          ],
+          if (deal.isActive) ...[
             const SizedBox(height: AppSpacing.md),
             Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
-                IconButton(
-                  onPressed: () => showComingSoonSnack(context),
+                RoundIconButton(
+                  icon: LucideIcons.messageSquareText,
                   tooltip: l.sendMessage,
-                  style: IconButton.styleFrom(
-                    backgroundColor: c.disabledBg,
-                    fixedSize: const Size(
-                      AppSizes.tapTarget,
-                      AppSizes.tapTarget,
-                    ),
-                  ),
-                  icon: Icon(
-                    LucideIcons.messageSquareText,
-                    size: AppSizes.iconAppBar,
-                    color: c.textPrimary,
-                  ),
+                  onTap: () => openPeerChat(context, deal.peerName, deal.title),
                 ),
-                const SizedBox(width: AppSpacing.sm),
-                soft
-                    ? _SoftButton(
-                        label: actionLabel,
-                        icon: actionIcon!,
-                        onTap: () => showComingSoonSnack(context),
-                      )
-                    : PrimaryButton(
-                        label: actionLabel,
-                        icon: actionIcon,
-                        small: true,
-                        expand: false,
-                        onPressed: () => showComingSoonSnack(context),
-                      ),
+                if (request != null && !borrowed) ...[
+                  const SizedBox(width: AppSpacing.sm),
+                  RoundIconButton(
+                    key: Key('early-reject-${deal.id}'),
+                    icon: LucideIcons.x,
+                    tooltip: l.earlyReturnReject,
+                    onTap: () async {
+                      await vm.answerEarlyReturn(deal.id, accept: false);
+                      if (context.mounted) {
+                        showProfileSnack(context, l.earlyReturnRejected);
+                      }
+                    },
+                  ),
+                  const SizedBox(width: AppSpacing.sm),
+                  RoundIconButton(
+                    key: Key('early-accept-${deal.id}'),
+                    icon: LucideIcons.check,
+                    tooltip: l.earlyReturnAccept,
+                    filled: true,
+                    onTap: () async {
+                      await vm.answerEarlyReturn(deal.id, accept: true);
+                      if (context.mounted) {
+                        showProfileSnack(context, l.earlyReturnAccepted);
+                      }
+                    },
+                  ),
+                ],
+                if (action != null) ...[
+                  const SizedBox(width: AppSpacing.sm),
+                  action,
+                ],
               ],
             ),
           ],
@@ -316,40 +353,55 @@ class _LoanCard extends StatelessWidget {
   }
 }
 
-class _SoftButton extends StatelessWidget {
-  const _SoftButton({
-    required this.label,
-    required this.icon,
-    required this.onTap,
-  });
-  final String label;
-  final IconData icon;
-  final VoidCallback onTap;
+/// Erken iade isteği kutusu (5.08; ödünç alanda "gönderildi" notu).
+class _EarlyReturnBox extends StatelessWidget {
+  const _EarlyReturnBox({required this.request, required this.mine});
+  final EarlyReturnRequest request;
+
+  /// true: isteği ben gönderdim (Aldıklarım).
+  final bool mine;
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    return Material(
-      color: c.disabledBg,
-      shape: const StadiumBorder(),
-      child: InkWell(
-        customBorder: const StadiumBorder(),
-        onTap: onTap,
-        child: Container(
-          height: AppSizes.tapTarget,
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(icon, size: AppSizes.iconRow, color: c.textPrimary),
-              const SizedBox(width: AppSpacing.sm),
-              Text(
-                label,
-                style: AppTypography.buttonSmall.copyWith(color: c.textPrimary),
-              ),
-            ],
+    final l = AppLocalizations.of(context);
+    final locale = Localizations.localeOf(context).languageCode;
+    final when = ProfileFormat.relativeSlot(
+      l,
+      request.at,
+      DateTime.now(),
+      locale,
+    );
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.md,
+        vertical: AppSpacing.compactGap,
+      ),
+      decoration: BoxDecoration(
+        color: c.infoBg,
+        borderRadius: AppRadius.cardR,
+      ),
+      child: Row(
+        children: [
+          Icon(LucideIcons.undo2, size: AppSizes.iconRow + 2, color: c.infoFg),
+          const SizedBox(width: AppSpacing.sm + 2),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  mine ? l.earlyReturnSent : l.earlyReturnRequest,
+                  style: AppTypography.label.copyWith(color: c.infoFg),
+                ),
+                Text(
+                  '$when · ${request.place}',
+                  style: AppTypography.caption.copyWith(color: c.infoFg),
+                ),
+              ],
+            ),
           ),
-        ),
+        ],
       ),
     );
   }

@@ -449,7 +449,7 @@ abstract class AppLocalizations {
   /// No description provided for @shareListingText.
   ///
   /// In tr, this message translates to:
-  /// **'“{title}” · {meta} · Bende Var'da'**
+  /// **'“{title}” · {meta} · Bende Var\'da'**
   String shareListingText(String title, String meta);
 
   /// No description provided for @shareCopied.
@@ -527,7 +527,7 @@ abstract class AppLocalizations {
   /// No description provided for @favoritesBack.
   ///
   /// In tr, this message translates to:
-  /// **'Ana Sayfa'ya dön'**
+  /// **'Ana Sayfa\'ya dön'**
   String get favoritesBack;
 
   /// No description provided for @favoritesEmptyTitle.
@@ -566,13 +566,11 @@ abstract class AppLocalizations {
   /// **'Sırala'**
   String get sortTitle;
 
-
   /// No description provided for @sortFreeFirst.
   ///
   /// In tr, this message translates to:
   /// **'Ücretsizler önce'**
   String get sortFreeFirst;
-
 
   /// No description provided for @filterTitle.
   ///
@@ -1027,7 +1025,7 @@ abstract class AppLocalizations {
   /// No description provided for @publishedBodyNeed.
   ///
   /// In tr, this message translates to:
-  /// **'İhtiyacın, topluluğunun İhtiyaçlar sekmesinde görünür. Biri \"Bende Var\" dediğinde bildirim alırsın.'**
+  /// **'İhtiyacın, seçilen toplulukların İhtiyaçlar sekmesinde görünür. Biri \"Bende Var\" dediğinde bildirim alırsın.'**
   String get publishedBodyNeed;
 
   /// No description provided for @view.
@@ -2355,6 +2353,372 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'destek@bendevar.app'**
   String get helpContactEmail;
+
+  /// No description provided for @formErrorBanner.
+  ///
+  /// In tr, this message translates to:
+  /// **'{n} alanı kontrol etmen gerekiyor. Kırmızı işaretli alanları düzelt.'**
+  String formErrorBanner(int n);
+
+  /// No description provided for @errorPhotoRequired.
+  ///
+  /// In tr, this message translates to:
+  /// **'En az 1 fotoğraf ekle.'**
+  String get errorPhotoRequired;
+
+  /// No description provided for @errorTitleRequired.
+  ///
+  /// In tr, this message translates to:
+  /// **'Eşyanın adını yaz.'**
+  String get errorTitleRequired;
+
+  /// No description provided for @errorCategoryRequired.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir kategori seç.'**
+  String get errorCategoryRequired;
+
+  /// No description provided for @errorConditionRequired.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ürün durumunu seç.'**
+  String get errorConditionRequired;
+
+  /// No description provided for @errorDatesRequired.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir tarih aralığı seç.'**
+  String get errorDatesRequired;
+
+  /// No description provided for @errorDatesOrder.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bitiş tarihi başlangıçtan sonra olmalı.'**
+  String get errorDatesOrder;
+
+  /// No description provided for @errorPriceRequired.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ücreti yaz.'**
+  String get errorPriceRequired;
+
+  /// No description provided for @errorCommunityRequired.
+  ///
+  /// In tr, this message translates to:
+  /// **'En az bir topluluk seç.'**
+  String get errorCommunityRequired;
+
+  /// No description provided for @hintTitleListing.
+  ///
+  /// In tr, this message translates to:
+  /// **'ör. Fizik 1 soru bankası'**
+  String get hintTitleListing;
+
+  /// No description provided for @hintTitleNeed.
+  ///
+  /// In tr, this message translates to:
+  /// **'ör. Calculus ders kitabı'**
+  String get hintTitleNeed;
+
+  /// No description provided for @fieldMaxLoan.
+  ///
+  /// In tr, this message translates to:
+  /// **'En uzun ödünç süresi'**
+  String get fieldMaxLoan;
+
+  /// No description provided for @hintMaxLoan.
+  ///
+  /// In tr, this message translates to:
+  /// **'ör. 7 gün'**
+  String get hintMaxLoan;
+
+  /// No description provided for @priceAmountHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tutar ₺'**
+  String get priceAmountHint;
+
+  /// No description provided for @priceWeekly.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haftalık'**
+  String get priceWeekly;
+
+  /// No description provided for @priceUnitDay.
+  ///
+  /// In tr, this message translates to:
+  /// **'/gün'**
+  String get priceUnitDay;
+
+  /// No description provided for @priceUnitWeek.
+  ///
+  /// In tr, this message translates to:
+  /// **'/hafta'**
+  String get priceUnitWeek;
+
+  /// No description provided for @priceUnitTotal.
+  ///
+  /// In tr, this message translates to:
+  /// **'toplam'**
+  String get priceUnitTotal;
+
+  /// No description provided for @sectionShare.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paylaşım ve teslim'**
+  String get sectionShare;
+
+  /// No description provided for @fieldCommunities.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paylaşılacak topluluklar *'**
+  String get fieldCommunities;
+
+  /// No description provided for @fieldPickup.
+  ///
+  /// In tr, this message translates to:
+  /// **'Teslim yeri'**
+  String get fieldPickup;
+
+  /// No description provided for @hintPickup.
+  ///
+  /// In tr, this message translates to:
+  /// **'ör. Kütüphane girişi'**
+  String get hintPickup;
+
+  /// No description provided for @preview.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önizle'**
+  String get preview;
+
+  /// No description provided for @previewTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önizleme'**
+  String get previewTitle;
+
+  /// No description provided for @previewHomeLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ana sayfadaki görünüm'**
+  String get previewHomeLabel;
+
+  /// No description provided for @previewDetailLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Detay sayfasındaki görünüm'**
+  String get previewDetailLabel;
+
+  /// No description provided for @publishRetry.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekrar dene'**
+  String get publishRetry;
+
+  /// No description provided for @publishFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yayınlanamadı. İnternet bağlantını kontrol edip tekrar dene.'**
+  String get publishFailed;
+
+  /// No description provided for @exitFormTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Formu yarıda bırakmak istiyor musun?'**
+  String get exitFormTitle;
+
+  /// No description provided for @exitFormLeave.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çık'**
+  String get exitFormLeave;
+
+  /// No description provided for @photoSheetTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraf ekle'**
+  String get photoSheetTitle;
+
+  /// No description provided for @photoCamera.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kamerayla çek'**
+  String get photoCamera;
+
+  /// No description provided for @photoGallery.
+  ///
+  /// In tr, this message translates to:
+  /// **'Galeriden seç'**
+  String get photoGallery;
+
+  /// No description provided for @photoRemove.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğrafı kaldır'**
+  String get photoRemove;
+
+  /// No description provided for @dateSheetTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tarih seç'**
+  String get dateSheetTitle;
+
+  /// No description provided for @dateStart.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başlangıç'**
+  String get dateStart;
+
+  /// No description provided for @dateEnd.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bitiş'**
+  String get dateEnd;
+
+  /// No description provided for @dateSave.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tarihleri kaydet'**
+  String get dateSave;
+
+  /// No description provided for @datePrevMonth.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önceki ay'**
+  String get datePrevMonth;
+
+  /// No description provided for @dateNextMonth.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonraki ay'**
+  String get dateNextMonth;
+
+  /// No description provided for @weekdaysShort.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pt,Sa,Ça,Pe,Cu,Ct,Pz'**
+  String get weekdaysShort;
+
+  /// No description provided for @rowNeeded.
+  ///
+  /// In tr, this message translates to:
+  /// **'Lazım'**
+  String get rowNeeded;
+
+  /// No description provided for @rowBudget.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bütçe'**
+  String get rowBudget;
+
+  /// No description provided for @budgetUpTo.
+  ///
+  /// In tr, this message translates to:
+  /// **'En fazla {price}'**
+  String budgetUpTo(String price);
+
+  /// No description provided for @cardNeeded.
+  ///
+  /// In tr, this message translates to:
+  /// **'Lazım: {range}'**
+  String cardNeeded(String range);
+
+  /// No description provided for @cardBudget.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bütçe: {price}'**
+  String cardBudget(String price);
+
+  /// No description provided for @ownerTitleListing.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlanım'**
+  String get ownerTitleListing;
+
+  /// No description provided for @ownerTitleNeed.
+  ///
+  /// In tr, this message translates to:
+  /// **'İhtiyacım'**
+  String get ownerTitleNeed;
+
+  /// No description provided for @respondersListing.
+  ///
+  /// In tr, this message translates to:
+  /// **'İhtiyacım Var diyenler ({n})'**
+  String respondersListing(int n);
+
+  /// No description provided for @respondersNeed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bende Var diyenler ({n})'**
+  String respondersNeed(int n);
+
+  /// No description provided for @responseStatusPending.
+  ///
+  /// In tr, this message translates to:
+  /// **'Beklemede'**
+  String get responseStatusPending;
+
+  /// No description provided for @noResponders.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz kimse yanıt vermedi.'**
+  String get noResponders;
+
+  /// No description provided for @unpublish.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yayından kaldır'**
+  String get unpublish;
+
+  /// No description provided for @unpublishTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yayından kaldırılsın mı?'**
+  String get unpublishTitle;
+
+  /// No description provided for @unpublishedSnack.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yayından kaldırıldı.'**
+  String get unpublishedSnack;
+
+  /// No description provided for @editTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düzenle'**
+  String get editTitle;
+
+  /// No description provided for @saveChanges.
+  ///
+  /// In tr, this message translates to:
+  /// **'Değişiklikleri kaydet'**
+  String get saveChanges;
+
+  /// No description provided for @editSavedListing.
+  ///
+  /// In tr, this message translates to:
+  /// **'Değişiklikler kaydedildi. İhtiyacım Var diyen {n} kişiye bildirildi.'**
+  String editSavedListing(int n);
+
+  /// No description provided for @editSavedNeed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Değişiklikler kaydedildi. Bende Var diyen {n} kişiye bildirildi.'**
+  String editSavedNeed(int n);
+
+  /// No description provided for @editSavedPlain.
+  ///
+  /// In tr, this message translates to:
+  /// **'Değişiklikler kaydedildi.'**
+  String get editSavedPlain;
+
+  /// No description provided for @statusOpen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açık'**
+  String get statusOpen;
 }
 
 class _AppLocalizationsDelegate

@@ -23,7 +23,6 @@ class CommunityInfo {
     this.isFounder = false,
     this.joined = false,
     this.inviteCode,
-    this.iconKey = kDefaultCommunityIcon,
     this.joinedAt,
   });
 
@@ -44,9 +43,6 @@ class CommunityInfo {
   /// Davet kodu: yalnızca gizli topluluklarda (açık: herkes katılır, okula
   /// özel: aynı okulun üyeleri katılır; ikisinde kod yok).
   final String? inviteCode;
-
-  /// Simge anahtarı (1.16d); `core/utils/community_icons.dart` ikona çevirir.
-  final String iconKey;
 
   /// Bu kullanıcının katılma zamanı (1.16 "Yeni" rozeti). Kuran ve okul
   /// topluluğu için boş.
@@ -78,7 +74,6 @@ class CommunityInfo {
     isFounder: isFounder ?? this.isFounder,
     joined: joined ?? this.joined,
     inviteCode: inviteCode,
-    iconKey: iconKey,
     joinedAt: joinedAt ?? this.joinedAt,
   );
 
@@ -99,33 +94,9 @@ class CommunityInfo {
     isFounder: isFounder,
     joined: joined,
     inviteCode: inviteCode,
-    iconKey: iconKey,
     joinedAt: joinedAt,
   );
 }
-
-/// 1.16d simge ızgarası: görseldeki sırayla 12 Lucide simgesinin anahtarı
-/// (6×2).
-const List<String> kCommunityIconKeys = [
-  'book-open',
-  'coffee',
-  'house',
-  'laptop',
-  'gamepad-2',
-  'trophy',
-  'music',
-  'palette',
-  'utensils',
-  'bike',
-  'flask-conical',
-  'users',
-];
-
-/// Okul topluluğunun simgesi; seçim ızgarasında yok.
-const String kSchoolCommunityIcon = 'graduation-cap';
-
-/// Simge seçilmediğinde kullanılan anahtar (1.16d listesinin ilk simgesi).
-const String kDefaultCommunityIcon = 'book-open';
 
 /// "Yeni" rozeti, katılımdan sonra bu süre boyunca görünür (1.16).
 const Duration kNewBadgeDuration = Duration(hours: 24);

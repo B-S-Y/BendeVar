@@ -9,13 +9,11 @@ import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/app_radius.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
-import '../../../core/utils/community_icons.dart';
 import '../../../core/widgets/app_buttons.dart';
 import '../../../core/widgets/app_entrance.dart';
 import '../../../core/widgets/app_radio.dart';
 import '../../../core/widgets/app_segmented_control.dart';
 import '../../../core/widgets/app_text_field.dart';
-import '../../../core/widgets/community_icon_tile.dart';
 import '../../../core/widgets/community_short_box.dart';
 import '../../../core/widgets/sheets.dart';
 import '../../../core/widgets/small_widgets.dart';
@@ -327,10 +325,11 @@ class _CommunityRow extends StatelessWidget {
     ].join(' · ');
     final row = Row(
       children: [
-        if (community.isSchool && (schoolShort ?? '').isNotEmpty)
-          CommunityShortBox(short: schoolShort!)
-        else
-          CommunityIconTile(iconKey: community.iconKey),
+        CommunityShortBox(
+          short: community.isSchool && (schoolShort ?? '').isNotEmpty
+              ? schoolShort!
+              : community.initials,
+        ),
         const SizedBox(width: AppSpacing.md),
         Expanded(
           child: Column(
@@ -567,7 +566,7 @@ class FounderSheetState extends State<FounderSheet> {
             const SheetHandle(),
             Row(
               children: [
-                CommunityIconTile(iconKey: community.iconKey),
+                CommunityShortBox(short: community.initials),
                 const SizedBox(width: AppSpacing.md),
                 Expanded(
                   child: Column(
@@ -872,7 +871,6 @@ class CreateCommunityPage extends StatefulWidget {
 class _CreateCommunityPageState extends State<CreateCommunityPage> {
   final _name = TextEditingController();
   CommunityVisibility _visibility = CommunityVisibility.open;
-  String _iconKey = kDefaultCommunityIcon;
   bool _showErrors = false;
 
   @override
@@ -900,7 +898,6 @@ class _CreateCommunityPageState extends State<CreateCommunityPage> {
       name: _name.text,
       description: '',
       visibility: _visibility,
-      iconKey: _iconKey,
     );
     if (!mounted) return;
     if (created == null) {
@@ -950,16 +947,6 @@ class _CreateCommunityPageState extends State<CreateCommunityPage> {
                 ),
                 const SizedBox(height: AppSpacing.xl),
                 Text(
-                  l.communityIconLabel,
-                  style: AppTypography.label.copyWith(color: c.textPrimary),
-                ),
-                const SizedBox(height: AppSpacing.sm),
-                _IconGrid(
-                  selected: _iconKey,
-                  onSelected: (k) => setState(() => _iconKey = k),
-                ),
-                const SizedBox(height: AppSpacing.xl),
-                Text(
                   l.communityVisibilityLabel,
                   style: AppTypography.label.copyWith(color: c.textPrimary),
                 ),
@@ -997,65 +984,6 @@ class _CreateCommunityPageState extends State<CreateCommunityPage> {
           ),
         ],
       ),
-    );
-  }
-}
-
-/// 6×2 simge ızgarası (1.16d). Seçili: açık mavi dolgu + lacivert çerçeve.
-class _IconGrid extends StatelessWidget {
-  const _IconGrid({required this.selected, required this.onSelected});
-
-  final String selected;
-  final ValueChanged<String> onSelected;
-
-  /// Izgara sütun sayısı (görselde 6×2).
-  static const int columns = 6;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.colors;
-    return GridView.builder(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      itemCount: kCommunityIconKeys.length,
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: columns,
-        mainAxisSpacing: AppSpacing.sm,
-        crossAxisSpacing: AppSpacing.sm,
-        mainAxisExtent: AppSizes.buttonHeight,
-      ),
-      itemBuilder: (_, i) {
-        final key = kCommunityIconKeys[i];
-        final on = key == selected;
-        return Semantics(
-          button: true,
-          selected: on,
-          child: Material(
-            color: on ? c.infoBg : c.card,
-            shape: RoundedRectangleBorder(
-              borderRadius: AppRadius.buttonR,
-              side: BorderSide(
-                color: on ? c.primary : c.cardBorder,
-                width: on ? AppSizes.focusRing : AppSizes.borderWidth,
-              ),
-            ),
-            child: InkWell(
-              key: Key('icon-$key'),
-              customBorder: RoundedRectangleBorder(
-                borderRadius: AppRadius.buttonR,
-              ),
-              onTap: () => onSelected(key),
-              child: Center(
-                child: Icon(
-                  communityIcon(key),
-                  size: AppSizes.iconAppBar,
-                  color: c.primary,
-                ),
-              ),
-            ),
-          ),
-        );
-      },
     );
   }
 }

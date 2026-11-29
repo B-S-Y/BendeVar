@@ -2062,12 +2062,6 @@ abstract class AppLocalizations {
   /// **'Bu ad zaten kullanılıyor.'**
   String get communityNameTaken;
 
-  /// No description provided for @communityIconLabel.
-  ///
-  /// In tr, this message translates to:
-  /// **'Simge'**
-  String get communityIconLabel;
-
   /// No description provided for @communityCreateSubmit.
   ///
   /// In tr, this message translates to:

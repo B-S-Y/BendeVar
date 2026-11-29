@@ -453,7 +453,6 @@
   "communityNameError": "The community name must be at least 3 characters.",
   "communityNameAvailable": "This name is available.",
   "communityNameTaken": "This name is already in use.",
-  "communityIconLabel": "Icon",
   "communityCreateSubmit": "Create",
   "communityVisibilityLabel": "Who can see it?",
   "visibilityOpen": "Open",

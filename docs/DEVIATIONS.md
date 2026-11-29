@@ -301,7 +301,7 @@ Hepsi `lib/core/theme/app_colors.dart` içinde `// TODO(koyu-tema): belgede yok,
 
 
 ## Topluluk ekranları (1.16, 1.16d, 1.16e, 1.18) çerçeveye uyarlandı
-- **Simgeler (1.16d):** 6×2 ızgara, sıra: book-open, coffee, house, laptop, gamepad-2, trophy / music, palette, utensils, bike, flask-conical, users. Hepsi Lucide'de birebir var, değiştirilen yok. Okul topluluğu graduation-cap kullanır, ızgarada yok. Seçim `CommunityInfo.iconKey` olarak mock repository'de saklanır. Simge düğmelerinde ARB'li erişilebilirlik adı yok (12 ek metin gerekirdi); yalnızca seçili durumu okunur.
+- **Simgeler kaldırıldı (1.16d):** Topluluk simge seçici (ızgara, `iconKey`) uygulamadan tamamen kalktı; bu satır önceki simge ızgarası kararının yerine geçer. Oluşturma formunda yalnızca ad ve "Kim görebilir?" var.
 - **Ad kontrolü (1.16d):** "Bu ad kullanılabilir." yalnızca ad en az 3 karakterken ve boş değilken görünür. Aynı adlı topluluk varsa çerçevede karşılığı yok; en yakın hata durumu olarak alanın altında hata satırı: "Bu ad zaten kullanılıyor." (EN: "This name is already in use."). Kontrol büyük/küçük harf ve Türkçe karakterden bağımsız; alınmış adla oluşturma engellenir.
 - **Açıklama alanı kaldırıldı (1.16d):** Çerçevede yok. `description` modelde kaldı, form boş gönderir. "Oluştur" düğmesi çerçevedeki gibi ekranın altına sabit. Başlık "Görünürlük" → "Kim görebilir?".
 - **Davet kodu yalnızca gizli topluluklarda (1.16e):** Çerçevede kod "Okula özel" bir toplulukta görünüyor; önceki kararımız (kod yalnızca gizli topluluklarda) korundu, bu yüzden kod kartı ve Paylaş yalnızca gizli türde çıkar. Kurucu görünürlüğü gizliye çevirince kod üretilir, başka türe çevirince silinir (tekrar gizliye dönünce yeni kod).
@@ -336,3 +336,6 @@ Hepsi `lib/core/theme/app_colors.dart` içinde `// TODO(koyu-tema): belgede yok,
 - **Profil resimleri:** Örnek kişilere DiceBear "Notionists" (CC0, atıf gerekmez) çizgi avatarları (`assets/avatars/*.png`, `mockAvatars`). Kart ve detayda gösterilir; resmi olmayan kişide gri yerine baş harfli renkli avatar (`initialsOf`, `toneFor`). Sohbet/profil ekranlarındaki avatarlar (Kişi 4/5) değişmedi.
 - **2.14 İlan detayı:** yalnızca görsel kutusundaki simge değişti; geri kalanı bu turun kapsamı dışında.
 - Bu dal Flutter kurulamayan bir ortamda yazıldı; `flutter analyze` ve `flutter test` yerelde çalıştırılmalı.
+
+## Topluluk satırlarında kısaltma kutusu (simge yok)
+- Topluluklarım (1.16) ve kurucu sheet'i başlığında bütün topluluklar Ana Sayfa "Topluluk seç" satırlarındaki gibi kısaltma kutusuyla görünür (`CommunityShortBox`): okul için kullanıcının topluluğunun `shortName`'i (örn. YTÜ), diğerleri için `CommunityInfo.initials` (örn. YV). Okul satırındaki kep simgesi ve seçilen simgeler kalktı. Kutu hep lacivert dolgulu; Ana Sayfa'daki seçili olmayan satırların gri kutusu burada kullanılmaz (Ayarlar'da seçim kavramı yok).

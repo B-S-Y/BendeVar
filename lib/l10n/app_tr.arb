@@ -526,7 +526,6 @@
   "communityNameError": "Topluluk adı en az 3 karakter olmalı.",
   "communityNameAvailable": "Bu ad kullanılabilir.",
   "communityNameTaken": "Bu ad zaten kullanılıyor.",
-  "communityIconLabel": "Simge",
   "communityCreateSubmit": "Oluştur",
   "communityVisibilityLabel": "Kim görebilir?",
   "visibilityOpen": "Açık",

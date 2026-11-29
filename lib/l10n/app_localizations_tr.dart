@@ -1065,9 +1065,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get communityNameTaken => 'Bu ad zaten kullanılıyor.';
 
   @override
-  String get communityIconLabel => 'Simge';
-
-  @override
   String get communityCreateSubmit => 'Oluştur';
 
   @override

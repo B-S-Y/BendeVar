@@ -1078,9 +1078,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get communityNameTaken => 'This name is already in use.';
 
   @override
-  String get communityIconLabel => 'Icon';
-
-  @override
   String get communityCreateSubmit => 'Create';
 
   @override

@@ -1,4 +1,3 @@
-import 'package:bende_var/core/utils/community_icons.dart';
 import 'package:bende_var/core/widgets/community_short_box.dart';
 import 'package:bende_var/data/mock/mock_data.dart';
 import 'package:bende_var/data/mock/mock_repositories.dart';
@@ -74,35 +73,6 @@ List<String> _captureClipboard(WidgetTester tester) {
 
 void main() {
   setUpAll(initTestEnv);
-
-  group('Simgeler', () {
-    test('12 simge, hepsi tanımlı; bilinmeyen anahtar users olur', () {
-      expect(kCommunityIconKeys, hasLength(12));
-      expect(kCommunityIconKeys.first, kDefaultCommunityIcon);
-      expect(communityIcon('book-open'), LucideIcons.bookOpen);
-      expect(communityIcon(kSchoolCommunityIcon), LucideIcons.graduationCap);
-      expect(communityIcon('yok'), LucideIcons.users);
-      expect(
-        kCommunityIconKeys.map(communityIcon).toSet(),
-        hasLength(kCommunityIconKeys.length),
-      );
-    });
-
-    test('seçilen simge CommunityInfo.iconKey olarak saklanır', () async {
-      final repo = MockCommunityRepository();
-      final vm = CommunityViewModel(repo);
-      await vm.load(mockUser);
-      final c = (await vm.create(
-        name: 'Koşu Grubu',
-        description: '',
-        visibility: CommunityVisibility.open,
-        iconKey: 'bike',
-      ))!;
-      expect(c.iconKey, 'bike');
-      expect(vm.mine.firstWhere((m) => m.id == c.id).iconKey, 'bike');
-      expect(vm.mine.first.iconKey, kSchoolCommunityIcon);
-    });
-  });
 
   group('Ad kontrolü', () {
     test(
@@ -347,10 +317,9 @@ void main() {
     await _openCommunities(tester);
     await _tapKey(tester, 'create-community');
 
-    // Izgara: 12 simge, ilki seçili.
-    for (final k in kCommunityIconKeys) {
-      expect(find.byKey(Key('icon-$k')), findsOneWidget, reason: k);
-    }
+    // Simge seçici yok.
+    expect(find.text('Simge'), findsNothing);
+    expect(find.byKey(const Key('icon-trophy')), findsNothing);
     expect(find.text('Kim görebilir?'), findsOneWidget);
     expect(find.text('Herkes adıyla arayıp katılabilir.'), findsOneWidget);
     expect(
@@ -383,22 +352,18 @@ void main() {
     await _tapKey(tester, 'create-submit'); // engellenir
     expect(find.byKey(const Key('community-name')), findsOneWidget);
 
-    // Geçerli ad + trophy simgesi → satırda trophy.
+    // Geçerli ad → satırda kısaltma kutusu (KG).
     await tester.enterText(
       find.byKey(const Key('community-name')),
       'Koşu Grubu',
     );
     await _settle(tester);
-    await _tapKey(tester, 'icon-trophy');
     await _tapKey(tester, 'create-submit');
     final row = find.byKey(const Key('mine-c1'));
     expect(row, findsOneWidget);
-    expect(
-      find.descendant(of: row, matching: find.byIcon(LucideIcons.trophy)),
-      findsOneWidget,
-    );
+    expect(find.descendant(of: row, matching: find.text('KG')), findsOneWidget);
     // Okul satırında simge yerine kısaltma kutusu (YTÜ), kep simgesi yok;
-    // okul olmayan satırlar seçilen simgeyi korur.
+    // diğer satırlar baş harfleriyle.
     final school = find.byKey(const Key('mine-yildiz'));
     expect(
       find.descendant(of: school, matching: find.byType(CommunityShortBox)),
@@ -418,14 +383,7 @@ void main() {
     expect(
       find.descendant(
         of: find.byKey(const Key('mine-yoga')),
-        matching: find.byType(CommunityShortBox),
-      ),
-      findsNothing,
-    );
-    expect(
-      find.descendant(
-        of: find.byKey(const Key('mine-yoga')),
-        matching: find.byIcon(LucideIcons.users),
+        matching: find.text('YV'),
       ),
       findsOneWidget,
     );

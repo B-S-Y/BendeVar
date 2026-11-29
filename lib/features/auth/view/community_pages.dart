@@ -16,6 +16,7 @@ import '../../../core/widgets/app_radio.dart';
 import '../../../core/widgets/app_segmented_control.dart';
 import '../../../core/widgets/app_text_field.dart';
 import '../../../core/widgets/community_icon_tile.dart';
+import '../../../core/widgets/community_short_box.dart';
 import '../../../core/widgets/sheets.dart';
 import '../../../core/widgets/small_widgets.dart';
 import '../../../data/models/community_models.dart';
@@ -165,6 +166,7 @@ class _CommunitiesPageState extends State<CommunitiesPage> {
     final c = context.colors;
     final l = AppLocalizations.of(context);
     final vm = context.watch<CommunityViewModel>();
+    final schoolShort = context.read<AuthViewModel>().user?.community.shortName;
 
     Widget body;
     if (!vm.loaded) {
@@ -195,6 +197,7 @@ class _CommunitiesPageState extends State<CommunitiesPage> {
                     child: _CommunityRow(
                       key: Key('result-${r.id}'),
                       community: r,
+                      schoolShort: schoolShort,
                       trailing: r.joined
                           ? Text(
                               l.communityMember,
@@ -224,6 +227,7 @@ class _CommunitiesPageState extends State<CommunitiesPage> {
               child: _CommunityRow(
                 key: Key('mine-${m.id}'),
                 community: m,
+                schoolShort: schoolShort,
                 isNew: vm.isNew(m),
                 highlighted: vm.highlightedId == m.id,
                 trailing: m.isSchool
@@ -295,6 +299,7 @@ class _CommunityRow extends StatelessWidget {
     this.trailing,
     this.isNew = false,
     this.highlighted = false,
+    this.schoolShort,
   });
 
   final CommunityInfo community;
@@ -305,6 +310,10 @@ class _CommunityRow extends StatelessWidget {
 
   /// Az önce oluşturuldu / davet koduyla katılındı: mavi çerçeve.
   final bool highlighted;
+
+  /// Okul topluluğu satırında simge yerine yazılan kısaltma (kullanıcının
+  /// topluluğunun `shortName`'i, Ana Sayfa ile aynı kaynak).
+  final String? schoolShort;
 
   @override
   Widget build(BuildContext context) {
@@ -318,7 +327,10 @@ class _CommunityRow extends StatelessWidget {
     ].join(' · ');
     final row = Row(
       children: [
-        CommunityIconTile(iconKey: community.iconKey),
+        if (community.isSchool && (schoolShort ?? '').isNotEmpty)
+          CommunityShortBox(short: schoolShort!)
+        else
+          CommunityIconTile(iconKey: community.iconKey),
         const SizedBox(width: AppSpacing.md),
         Expanded(
           child: Column(

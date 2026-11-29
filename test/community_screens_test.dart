@@ -1,4 +1,5 @@
 import 'package:bende_var/core/utils/community_icons.dart';
+import 'package:bende_var/core/widgets/community_short_box.dart';
 import 'package:bende_var/data/mock/mock_data.dart';
 import 'package:bende_var/data/mock/mock_repositories.dart';
 import 'package:bende_var/data/models/community_models.dart';
@@ -396,11 +397,35 @@ void main() {
       find.descendant(of: row, matching: find.byIcon(LucideIcons.trophy)),
       findsOneWidget,
     );
-    // Okul topluluğu graduation-cap ile kalır; baş harfli avatar yok.
+    // Okul satırında simge yerine kısaltma kutusu (YTÜ), kep simgesi yok;
+    // okul olmayan satırlar seçilen simgeyi korur.
+    final school = find.byKey(const Key('mine-yildiz'));
+    expect(
+      find.descendant(of: school, matching: find.byType(CommunityShortBox)),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: school, matching: find.text('YTÜ')),
+      findsOneWidget,
+    );
     expect(
       find.descendant(
-        of: find.byKey(const Key('mine-yildiz')),
+        of: school,
         matching: find.byIcon(LucideIcons.graduationCap),
+      ),
+      findsNothing,
+    );
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('mine-yoga')),
+        matching: find.byType(CommunityShortBox),
+      ),
+      findsNothing,
+    );
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('mine-yoga')),
+        matching: find.byIcon(LucideIcons.users),
       ),
       findsOneWidget,
     );

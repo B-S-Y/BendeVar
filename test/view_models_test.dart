@@ -167,26 +167,102 @@ void main() {
       expect(vm.visible.every((l) => l.kind == ListingKind.ihtiyac), isTrue);
     });
 
-    test('kategori ve arama filtreleri çalışır', () {
-      vm.setCategory(ListingCategory.sports);
+    test('filtre: kategori ve ürün durumu; temizleyince kalkar', () {
+      vm.setFilters(category: ListingCategory.sports);
       expect(
         vm.visible.every((l) => l.category == ListingCategory.sports),
         isTrue,
       );
-      vm.setCategory(ListingCategory.sports); // tekrar basınca kalkar
+      expect(vm.activeFilterCount, 1);
+      vm.setFilters(
+        category: ListingCategory.sports,
+        condition: ListingCondition.used,
+      );
+      expect(
+        vm.visible.every((l) => l.condition == ListingCondition.used),
+        isTrue,
+      );
+      expect(vm.activeFilterCount, 2);
+      vm.clearFilters();
       expect(vm.category, isNull);
+      expect(vm.condition, isNull);
       vm.setQuery('casio');
       expect(vm.visible.single.title, contains('Casio'));
     });
 
-    test('favori aç/kapa ve favori filtresi', () async {
+    test('ürün durumu filtresi ihtiyaçlara uygulanmaz', () {
+      vm.setKind(ListingKind.ihtiyac);
+      final before = vm.visible.length;
+      vm.setFilters(condition: ListingCondition.brandNew);
+      expect(vm.visible.length, before);
+    });
+
+    test('önizleme sayısı uygulanacak sonuç sayısıyla aynı', () {
+      final n = vm.previewCount(ListingCategory.electronics, null);
+      vm.setFilters(category: ListingCategory.electronics);
+      expect(vm.visible.length, n);
+    });
+
+    test('sıralama: yalnız En yeni ve Ücretsizler önce', () {
+      expect(ListingSort.values, [ListingSort.newest, ListingSort.freeFirst]);
+      vm.setSort(ListingSort.freeFirst);
+      final list = vm.visible;
+      final firstPaid = list.indexWhere((l) => !l.isFree);
+      expect(firstPaid, greaterThan(0));
+      expect(list.skip(firstPaid).every((l) => !l.isFree), isTrue);
+    });
+
+    test('favoriler: en son eklenen en üstte, sekmeye göre ayrılır', () async {
+      // Örnek veride satılmış "Bisiklet kaskı" (l8) bir hafta önce favorilendi.
+      expect(vm.favorites(ListingKind.ilan).map((l) => l.id), ['l8']);
       await vm.toggleFavorite('l1');
+      await Future<void>.delayed(const Duration(milliseconds: 2));
+      await vm.toggleFavorite('l2');
+      await vm.toggleFavorite('n1');
       await Future<void>.delayed(Duration.zero);
-      vm.toggleOnlyFavorites();
-      expect(vm.visible.map((l) => l.id), ['l1']);
+      expect(vm.favorites(ListingKind.ilan).map((l) => l.id), [
+        'l2',
+        'l1',
+        'l8',
+      ]);
+      expect(vm.favorites(ListingKind.ihtiyac).map((l) => l.id), ['n1']);
+      expect(vm.favoriteCountOf(ListingKind.ilan), 3);
+    });
+
+    test('favoriden çıkarma ve "Geri al" eski sırayı korur', () async {
       await vm.toggleFavorite('l1');
+      await Future<void>.delayed(const Duration(milliseconds: 2));
+      await vm.toggleFavorite('l2');
       await Future<void>.delayed(Duration.zero);
+      final at = await vm.removeFavorite('l1');
+      await Future<void>.delayed(Duration.zero);
+      expect(vm.favorites(ListingKind.ilan).map((l) => l.id), ['l2', 'l8']);
+      // Ana sayfadan silinmez, yalnız favoriden çıkar.
+      expect(vm.visible.any((l) => l.id == 'l1'), isTrue);
+      await vm.undoRemoveFavorite('l1', at);
+      await Future<void>.delayed(Duration.zero);
+      expect(vm.favorites(ListingKind.ilan).map((l) => l.id), [
+        'l2',
+        'l1',
+        'l8',
+      ]);
+    });
+
+    test('satılan ilan Ana Sayfa\'da yok, favorilerde var', () {
+      expect(vm.visible.any((l) => l.id == 'l8'), isFalse);
+      expect(vm.favorites(ListingKind.ilan).single.isSold, isTrue);
+      expect(vm.activeCountIn('YTÜ'), vm.countOf(ListingKind.ilan) +
+          vm.countOf(ListingKind.ihtiyac));
+    });
+
+    test('topluluk seçimi iki ekranda ortak; başka toplulukta ilan yok', () {
+      vm.selectCommunity(id: 'kamp', name: 'Kamp Kulübü');
+      expect(vm.communityName, 'Kamp Kulübü');
       expect(vm.visible, isEmpty);
+      expect(vm.favorites(ListingKind.ilan), isEmpty);
+      vm.selectCommunity();
+      expect(vm.communityName, isNull);
+      expect(vm.visible, isNotEmpty);
     });
   });
 

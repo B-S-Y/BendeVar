@@ -167,6 +167,133 @@ class AppLocalizationsTr extends AppLocalizations {
   String get favoriteRemove => 'Favorilerden çıkar';
 
   @override
+  String get voiceListening => 'Dinleniyor…';
+
+  @override
+  String get voiceHint => 'Aradığın eşyanın adını söyle.';
+
+  @override
+  String get voiceNotHeard => 'Duyamadım, tekrar dene.';
+
+  @override
+  String get voiceRetry => 'Tekrar dene';
+
+  @override
+  String get voiceUnavailable => 'Sesli arama kullanılamıyor. Mikrofon iznini kontrol et.';
+
+  @override
+  String chatOpenHaveIt(String title) {
+    return '“$title” bende var, verebilirim.';
+  }
+
+  @override
+  String chatOpenBorrow(String title) {
+    return '“$title” ilanını ödünç almak istiyorum.';
+  }
+
+  @override
+  String chatOpenBuy(String title) {
+    return '“$title” ilanını satın almak istiyorum.';
+  }
+
+  @override
+  String get ownListingNote => 'Bu senin paylaşımın.';
+
+  @override
+  String shareListingText(String title, String meta) {
+    return '“$title” · $meta · Bende Var\'da';
+  }
+
+  @override
+  String get shareCopied => 'Paylaşım metni kopyalandı.';
+
+  @override
+  String get filterCategoryLabel => 'KATEGORİ';
+
+  @override
+  String get filterConditionLabel => 'ÜRÜN DURUMU';
+
+  @override
+  String get categoryOther => 'Diğer';
+
+  @override
+  String favoriteSaved(String when) {
+    return 'Kaydedildi: $when';
+  }
+
+  @override
+  String get savedToday => 'bugün';
+
+  @override
+  String get savedYesterday => 'dün';
+
+  @override
+  String savedWeeksAgo(int n) {
+    return '$n hf';
+  }
+
+  @override
+  String get listingSoldBadge => 'SATILDI';
+
+  @override
+  String listingSoldMeta(String date) {
+    return 'Satıldı · $date · artık işlem yapılamaz';
+  }
+
+  @override
+  String communityActiveListings(int n) {
+    return '$n aktif ilan';
+  }
+
+  @override
+  String get favoritesTitle => 'Favorilerim';
+
+  @override
+  String get favoritesBack => 'Ana Sayfa\'ya dön';
+
+  @override
+  String get favoritesEmptyTitle => 'Henüz favori ilanın yok';
+
+  @override
+  String get favoritesEmptyBody => 'İlgini çeken ilanları kaydet, sonra buradan kolayca ulaş.';
+
+  @override
+  String get favoritesExplore => 'İlanları keşfet';
+
+  @override
+  String favoriteRemovedSnack(String title) {
+    return '“$title” favorilerden kaldırıldı';
+  }
+
+  @override
+  String get undo => 'Geri al';
+
+  @override
+  String get sortTitle => 'Sırala';
+
+
+  @override
+  String get sortFreeFirst => 'Ücretsizler önce';
+
+
+  @override
+  String get filterTitle => 'Filtrele';
+
+  @override
+  String get filterClear => 'Temizle';
+
+  @override
+  String filterShowResults(int n) {
+    return '$n sonucu göster';
+  }
+
+  @override
+  String get communitySelectTitle => 'Topluluk seç';
+
+  @override
+  String get communitySelectBody => 'Ana sayfada yalnızca seçtiğin topluluğun ilanları görünür.';
+
+  @override
   String get respondHaveIt => 'Bende Var';
 
   @override

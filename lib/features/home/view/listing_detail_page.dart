@@ -9,13 +9,14 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../core/utils/labels.dart';
+import '../../../core/utils/listing_icons.dart';
 import '../../../core/widgets/app_buttons.dart';
-import '../../../core/widgets/coming_soon_page.dart';
 import '../../../core/widgets/small_widgets.dart';
 import '../../../data/models/models.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/viewmodel/auth_view_model.dart';
 import '../viewmodel/home_view_model.dart';
+import 'listing_actions.dart';
 
 /// 2.14 · İlan detayı (ihtiyaç için de aynı sayfa).
 class ListingDetailPage extends StatelessWidget {
@@ -98,9 +99,10 @@ class ListingDetailPage extends StatelessWidget {
                   ),
                 ),
                 AppIconButton(
+                  key: const Key('share-listing'),
                   icon: LucideIcons.share,
                   tooltip: l.share,
-                  onPressed: () => showComingSoonSnack(context),
+                  onPressed: () => shareListing(context, item),
                 ),
               ],
             ),
@@ -116,7 +118,7 @@ class ListingDetailPage extends StatelessWidget {
                     borderRadius: AppRadius.cardLargeR,
                   ),
                   child: Icon(
-                    isIlan ? LucideIcons.package : LucideIcons.search,
+                    isIlan ? listingIcon(item) : LucideIcons.search,
                     size: AppSizes.avatarLg - AppSpacing.sm,
                     color: c.silver,
                   ),
@@ -153,7 +155,12 @@ class ListingDetailPage extends StatelessWidget {
                 const SizedBox(height: AppSpacing.md),
                 Row(
                   children: [
-                    const AppAvatar(size: AppSizes.avatar / 2 + AppSpacing.xs),
+                    AppAvatar(
+                      size: AppSizes.avatar / 2 + AppSpacing.xs,
+                      image: item.ownerAvatar,
+                      initials: initialsOf(item.ownerName),
+                      tone: toneFor(item.ownerName),
+                    ),
                     const SizedBox(width: AppSpacing.md),
                     Expanded(
                       child: Text(
@@ -232,7 +239,10 @@ class ListingDetailPage extends StatelessWidget {
                               ? l.actionBorrow
                               : l.actionBuy)
                         : l.respondHaveIt,
-                    onPressed: () => showComingSoonSnack(context),
+                    // Satılan ilana karşılık verilmez.
+                    onPressed: item.isSold
+                        ? null
+                        : () => respondToListing(context, item),
                   ),
                 ),
               ],

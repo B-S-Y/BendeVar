@@ -23,6 +23,7 @@ import '../features/auth/viewmodel/auth_view_model.dart';
 import '../features/create_listing/view/create_listing_page.dart';
 import '../features/create_listing/view/published_page.dart';
 import '../features/create_listing/viewmodel/create_listing_view_model.dart';
+import '../features/home/view/favorites_page.dart';
 import '../features/home/view/home_page.dart';
 import '../features/home/view/listing_detail_page.dart';
 import '../features/home/viewmodel/home_view_model.dart';
@@ -262,6 +263,11 @@ GoRouter buildRouter(AppDependencies deps, AuthViewModel auth) {
             ],
           ),
         ],
+      ),
+      GoRoute(
+        path: '/favorites',
+        parentNavigatorKey: rootKey,
+        builder: (_, _) => const FavoritesPage(),
       ),
       GoRoute(
         path: '/listing/:id',

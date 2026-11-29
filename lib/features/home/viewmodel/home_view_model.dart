@@ -5,8 +5,11 @@ import 'package:flutter/foundation.dart';
 import '../../../data/models/models.dart';
 import '../../../data/repositories/repositories.dart';
 
-enum ListingSort { newest, oldest }
+/// 2.12 · Sıralama seçenekleri: En yeni, Ücretsizler önce.
+enum ListingSort { newest, freeFirst }
 
+/// Ana Sayfa (2.01) ve Favorilerim (2.19) için ortak ViewModel.
+/// Topluluk seçimi ve favori durumu iki ekranda aynıdır.
 class HomeViewModel extends ChangeNotifier {
   HomeViewModel(this._repo) {
     _all = _repo.current;
@@ -21,61 +24,172 @@ class HomeViewModel extends ChangeNotifier {
 
   List<Listing> _all = const [];
   ListingKind _kind = ListingKind.ilan;
+  ListingKind _favoritesKind = ListingKind.ilan;
   ListingCategory? _category;
+  ListingCondition? _condition;
   String _query = '';
   ListingSort _sort = ListingSort.newest;
-  bool _onlyFavorites = false;
+
+  /// null = kullanıcının okul topluluğu (varsayılan).
+  String? _communityId;
+  String? _communityName;
 
   ListingKind get kind => _kind;
+  ListingKind get favoritesKind => _favoritesKind;
   ListingCategory? get category => _category;
+  ListingCondition? get condition => _condition;
   String get query => _query;
   ListingSort get sort => _sort;
-  bool get onlyFavorites => _onlyFavorites;
+  String? get communityId => _communityId;
 
-  int countOf(ListingKind k) => _all.where((l) => l.kind == k).length;
+  /// Seçili topluluğun adı; null ise okul topluluğu gösterilir.
+  String? get communityName => _communityName;
+
+  /// Filtre düğmesindeki rozet: etkin filtre sayısı.
+  int get activeFilterCount =>
+      (_category == null ? 0 : 1) + (_condition == null ? 0 : 1);
+
+  bool _inCommunity(Listing l) =>
+      _communityId == null || l.communityShort == _communityId;
+
+  bool _matches(
+    Listing l, {
+    required ListingKind kind,
+    ListingCategory? category,
+    ListingCondition? condition,
+  }) {
+    if (l.kind != kind) return false;
+    // Satılan ilan Ana Sayfa'da görünmez (favorilerde kalır).
+    if (l.isSold) return false;
+    if (!_inCommunity(l)) return false;
+    if (category != null && l.category != category) return false;
+    // Ürün durumu yalnızca ilanlarda var; ihtiyaçlarda bu filtre uygulanmaz.
+    if (condition != null &&
+        l.kind == ListingKind.ilan &&
+        l.condition != condition) {
+      return false;
+    }
+    final q = _query.trim().toLowerCase();
+    if (q.isNotEmpty && !l.title.toLowerCase().contains(q)) return false;
+    return true;
+  }
+
+  /// Sekmedeki sayı (arama ve filtreler uygulanmış).
+  int countOf(ListingKind k) => _all
+      .where(
+        (l) => _matches(l, kind: k, category: _category, condition: _condition),
+      )
+      .length;
+
+  /// Filtre sayfasındaki "{n} sonucu göster" için önizleme.
+  int previewCount(ListingCategory? category, ListingCondition? condition) =>
+      _all
+          .where(
+            (l) => _matches(
+              l,
+              kind: _kind,
+              category: category,
+              condition: condition,
+            ),
+          )
+          .length;
 
   List<Listing> get visible {
-    final q = _query.trim().toLowerCase();
-    final list = _all.where((l) {
-      if (l.kind != _kind) return false;
-      if (_category != null && l.category != _category) return false;
-      if (_onlyFavorites && !l.isFavorite) return false;
-      if (q.isNotEmpty && !l.title.toLowerCase().contains(q)) return false;
-      return true;
-    }).toList();
-    list.sort(
-      (a, b) => _sort == ListingSort.newest
-          ? b.postedAt.compareTo(a.postedAt)
-          : a.postedAt.compareTo(b.postedAt),
-    );
+    final list = _all
+        .where(
+          (l) => _matches(
+            l,
+            kind: _kind,
+            category: _category,
+            condition: _condition,
+          ),
+        )
+        .toList();
+    list.sort(_compare);
     return list;
   }
+
+  static int _byNewest(Listing a, Listing b) => b.postedAt.compareTo(a.postedAt);
+
+  static int _byFreeFirst(Listing a, Listing b) {
+    if (a.isFree != b.isFree) return a.isFree ? -1 : 1;
+    return _byNewest(a, b);
+  }
+
+  int _compare(Listing a, Listing b) => switch (_sort) {
+    ListingSort.newest => _byNewest(a, b),
+    ListingSort.freeFirst => _byFreeFirst(a, b),
+  };
+
+  /// 2.04 · Topluluk seç: toplulukta yayında olan (satılmamış) ilan + ihtiyaç.
+  int activeCountIn(String communityShort) =>
+      _all.where((l) => !l.isSold && l.communityShort == communityShort).length;
+
+  // ---------- Favorilerim ----------
+
+  /// Seçili topluluktaki favoriler; en son eklenen en üstte.
+  List<Listing> favorites(ListingKind k) {
+    final list = _all
+        .where((l) => l.isFavorite && l.kind == k && _inCommunity(l))
+        .toList();
+    list.sort((a, b) {
+      final at = a.favoritedAt, bt = b.favoritedAt;
+      if (at != null && bt != null) return bt.compareTo(at);
+      if (at != null) return -1;
+      if (bt != null) return 1;
+      return b.postedAt.compareTo(a.postedAt);
+    });
+    return list;
+  }
+
+  int favoriteCountOf(ListingKind k) => favorites(k).length;
+
+  void setFavoritesKind(ListingKind k) {
+    _favoritesKind = k;
+    notifyListeners();
+  }
+
+  /// Favorilerden çıkarır; "Geri al" için eklenme anını döndürür.
+  Future<DateTime?> removeFavorite(String id) async {
+    final at = byId(id)?.favoritedAt;
+    await _repo.setFavorite(id, false);
+    return at;
+  }
+
+  /// "Geri al": ilanı eski sırasıyla favorilere geri koyar.
+  Future<void> undoRemoveFavorite(String id, DateTime? at) =>
+      _repo.setFavorite(id, true, at: at);
+
+  // ---------- Ana Sayfa kontrolleri ----------
 
   void setKind(ListingKind k) {
     _kind = k;
     notifyListeners();
   }
 
-  /// Aynı çipe tekrar basınca filtre kalkar.
-  void setCategory(ListingCategory? c) {
-    _category = c == _category ? null : c;
+  /// 2.08 · Filtrele: yalnız kategori ve ürün durumu.
+  void setFilters({ListingCategory? category, ListingCondition? condition}) {
+    _category = category;
+    _condition = condition;
     notifyListeners();
   }
+
+  void clearFilters() => setFilters();
 
   void setQuery(String q) {
     _query = q;
     notifyListeners();
   }
 
-  void toggleSort() {
-    _sort = _sort == ListingSort.newest
-        ? ListingSort.oldest
-        : ListingSort.newest;
+  void setSort(ListingSort s) {
+    _sort = s;
     notifyListeners();
   }
 
-  void toggleOnlyFavorites() {
-    _onlyFavorites = !_onlyFavorites;
+  /// 2.04 · Topluluk seç. Okul topluluğu için [id] null verilir.
+  void selectCommunity({String? id, String? name}) {
+    _communityId = id;
+    _communityName = name;
     notifyListeners();
   }
 

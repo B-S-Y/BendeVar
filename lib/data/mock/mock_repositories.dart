@@ -553,7 +553,13 @@ class MockCommunityRepository implements CommunityRepository {
 }
 
 class MockListingRepository implements ListingRepository {
-  MockListingRepository() : _items = seedListings();
+  MockListingRepository()
+    : _items = seedListings().map(_withAvatar).toList();
+
+  /// Örnek kişilerin profil resmi (yeni ilanlarda da).
+  static Listing _withAvatar(Listing l) => l.ownerAvatar != null
+      ? l
+      : l.copyWith(ownerAvatar: mockAvatars[l.ownerName]);
 
   final List<Listing> _items;
   final StreamController<List<Listing>> _ctrl =
@@ -586,7 +592,7 @@ class MockListingRepository implements ListingRepository {
   @override
   Future<Listing> add(Listing listing) async {
     await Future<void>.delayed(_latency);
-    _items.insert(0, listing);
+    _items.insert(0, _withAvatar(listing));
     _emit();
     return listing;
   }
@@ -595,7 +601,26 @@ class MockListingRepository implements ListingRepository {
   Future<void> toggleFavorite(String id) async {
     final i = _items.indexWhere((l) => l.id == id);
     if (i < 0) return;
-    _items[i] = _items[i].copyWith(isFavorite: !_items[i].isFavorite);
+    await setFavorite(id, !_items[i].isFavorite);
+  }
+
+  @override
+  Future<void> setFavorite(String id, bool value, {DateTime? at}) async {
+    final i = _items.indexWhere((l) => l.id == id);
+    if (i < 0) return;
+    final old = _items[i];
+    if (old.isFavorite == value) return;
+    _items[i] = value
+        ? old.copyWith(
+            isFavorite: true,
+            favoritedAt: at ?? DateTime.now(),
+            favoriteCount: old.favoriteCount + 1,
+          )
+        : old.copyWith(
+            isFavorite: false,
+            clearFavoritedAt: true,
+            favoriteCount: old.favoriteCount > 0 ? old.favoriteCount - 1 : 0,
+          );
     _emit();
   }
 }
@@ -650,6 +675,38 @@ class MockChatRepository implements ChatRepository {
     if (i < 0 || _chats[i].unread == 0) return;
     _chats[i] = _chats[i].copyWith(unread: 0);
     _emit();
+  }
+
+  @override
+  Future<Chat> startChat({
+    required String peerName,
+    required String listingTitle,
+    required ListingKind listingKind,
+    required String firstMessage,
+  }) async {
+    for (final c in _chats) {
+      if (c.peerName == peerName && c.listingTitle == listingTitle) return c;
+    }
+    final chat = Chat(
+      id: 'chat-${_seq++}',
+      peerName: peerName,
+      peerInitials: initialsOf(peerName),
+      peerTone: toneFor(peerName),
+      listingTitle: listingTitle,
+      listingKind: listingKind,
+      messages: [
+        Message(
+          id: 'sent-${_seq++}',
+          text: firstMessage,
+          sentAt: DateTime.now(),
+          fromMe: true,
+          kind: MessageKind.response,
+        ),
+      ],
+    );
+    _chats.insert(0, chat);
+    _emit();
+    return chat;
   }
 }
 

@@ -392,6 +392,218 @@ abstract class AppLocalizations {
   /// **'Favorilerden çıkar'**
   String get favoriteRemove;
 
+  /// No description provided for @voiceListening.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dinleniyor…'**
+  String get voiceListening;
+
+  /// No description provided for @voiceHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aradığın eşyanın adını söyle.'**
+  String get voiceHint;
+
+  /// No description provided for @voiceNotHeard.
+  ///
+  /// In tr, this message translates to:
+  /// **'Duyamadım, tekrar dene.'**
+  String get voiceNotHeard;
+
+  /// No description provided for @voiceRetry.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekrar dene'**
+  String get voiceRetry;
+
+  /// No description provided for @voiceUnavailable.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sesli arama kullanılamıyor. Mikrofon iznini kontrol et.'**
+  String get voiceUnavailable;
+
+  /// No description provided for @chatOpenHaveIt.
+  ///
+  /// In tr, this message translates to:
+  /// **'“{title}” bende var, verebilirim.'**
+  String chatOpenHaveIt(String title);
+
+  /// No description provided for @chatOpenBorrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'“{title}” ilanını ödünç almak istiyorum.'**
+  String chatOpenBorrow(String title);
+
+  /// No description provided for @chatOpenBuy.
+  ///
+  /// In tr, this message translates to:
+  /// **'“{title}” ilanını satın almak istiyorum.'**
+  String chatOpenBuy(String title);
+
+  /// No description provided for @ownListingNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu senin paylaşımın.'**
+  String get ownListingNote;
+
+  /// No description provided for @shareListingText.
+  ///
+  /// In tr, this message translates to:
+  /// **'“{title}” · {meta} · Bende Var'da'**
+  String shareListingText(String title, String meta);
+
+  /// No description provided for @shareCopied.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paylaşım metni kopyalandı.'**
+  String get shareCopied;
+
+  /// No description provided for @filterCategoryLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'KATEGORİ'**
+  String get filterCategoryLabel;
+
+  /// No description provided for @filterConditionLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'ÜRÜN DURUMU'**
+  String get filterConditionLabel;
+
+  /// No description provided for @categoryOther.
+  ///
+  /// In tr, this message translates to:
+  /// **'Diğer'**
+  String get categoryOther;
+
+  /// No description provided for @favoriteSaved.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydedildi: {when}'**
+  String favoriteSaved(String when);
+
+  /// No description provided for @savedToday.
+  ///
+  /// In tr, this message translates to:
+  /// **'bugün'**
+  String get savedToday;
+
+  /// No description provided for @savedYesterday.
+  ///
+  /// In tr, this message translates to:
+  /// **'dün'**
+  String get savedYesterday;
+
+  /// No description provided for @savedWeeksAgo.
+  ///
+  /// In tr, this message translates to:
+  /// **'{n} hf'**
+  String savedWeeksAgo(int n);
+
+  /// No description provided for @listingSoldBadge.
+  ///
+  /// In tr, this message translates to:
+  /// **'SATILDI'**
+  String get listingSoldBadge;
+
+  /// No description provided for @listingSoldMeta.
+  ///
+  /// In tr, this message translates to:
+  /// **'Satıldı · {date} · artık işlem yapılamaz'**
+  String listingSoldMeta(String date);
+
+  /// No description provided for @communityActiveListings.
+  ///
+  /// In tr, this message translates to:
+  /// **'{n} aktif ilan'**
+  String communityActiveListings(int n);
+
+  /// No description provided for @favoritesTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Favorilerim'**
+  String get favoritesTitle;
+
+  /// No description provided for @favoritesBack.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ana Sayfa'ya dön'**
+  String get favoritesBack;
+
+  /// No description provided for @favoritesEmptyTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz favori ilanın yok'**
+  String get favoritesEmptyTitle;
+
+  /// No description provided for @favoritesEmptyBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlgini çeken ilanları kaydet, sonra buradan kolayca ulaş.'**
+  String get favoritesEmptyBody;
+
+  /// No description provided for @favoritesExplore.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlanları keşfet'**
+  String get favoritesExplore;
+
+  /// No description provided for @favoriteRemovedSnack.
+  ///
+  /// In tr, this message translates to:
+  /// **'“{title}” favorilerden kaldırıldı'**
+  String favoriteRemovedSnack(String title);
+
+  /// No description provided for @undo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geri al'**
+  String get undo;
+
+  /// No description provided for @sortTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sırala'**
+  String get sortTitle;
+
+
+  /// No description provided for @sortFreeFirst.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ücretsizler önce'**
+  String get sortFreeFirst;
+
+
+  /// No description provided for @filterTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Filtrele'**
+  String get filterTitle;
+
+  /// No description provided for @filterClear.
+  ///
+  /// In tr, this message translates to:
+  /// **'Temizle'**
+  String get filterClear;
+
+  /// No description provided for @filterShowResults.
+  ///
+  /// In tr, this message translates to:
+  /// **'{n} sonucu göster'**
+  String filterShowResults(int n);
+
+  /// No description provided for @communitySelectTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Topluluk seç'**
+  String get communitySelectTitle;
+
+  /// No description provided for @communitySelectBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ana sayfada yalnızca seçtiğin topluluğun ilanları görünür.'**
+  String get communitySelectBody;
+
   /// No description provided for @respondHaveIt.
   ///
   /// In tr, this message translates to:

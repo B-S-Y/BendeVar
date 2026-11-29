@@ -164,11 +164,15 @@ class AppAvatar extends StatelessWidget {
     this.initials,
     this.tone,
     this.size = AppSizes.avatar,
+    this.image,
   });
 
   final String? initials;
   final AvatarTone? tone;
   final double size;
+
+  /// Profil resmi (asset yolu). Varsa baş harfler yerine gösterilir.
+  final String? image;
 
   @override
   Widget build(BuildContext context) {
@@ -180,6 +184,21 @@ class AppAvatar extends StatelessWidget {
       AvatarTone.warning => (c.warningFg, c.warningBg),
       null => (c.textSecondary, c.disabledBg),
     };
+    if (image != null) {
+      return ClipOval(
+        child: Image.asset(
+          image!,
+          width: size,
+          height: size,
+          fit: BoxFit.cover,
+          errorBuilder: (_, _, _) => AppAvatar(
+            initials: initials,
+            tone: tone,
+            size: size,
+          ),
+        ),
+      );
+    }
     return Container(
       width: size,
       height: size,

@@ -77,6 +77,114 @@
   "showAll": "Tümünü göster",
   "favoriteAdd": "Favorilere ekle",
   "favoriteRemove": "Favorilerden çıkar",
+  "voiceListening": "Dinleniyor…",
+  "voiceHint": "Aradığın eşyanın adını söyle.",
+  "voiceNotHeard": "Duyamadım, tekrar dene.",
+  "voiceRetry": "Tekrar dene",
+  "voiceUnavailable": "Sesli arama kullanılamıyor. Mikrofon iznini kontrol et.",
+  "chatOpenHaveIt": "“{title}” bende var, verebilirim.",
+  "@chatOpenHaveIt": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "chatOpenBorrow": "“{title}” ilanını ödünç almak istiyorum.",
+  "@chatOpenBorrow": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "chatOpenBuy": "“{title}” ilanını satın almak istiyorum.",
+  "@chatOpenBuy": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "ownListingNote": "Bu senin paylaşımın.",
+  "shareListingText": "“{title}” · {meta} · Bende Var'da",
+  "@shareListingText": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "meta": {
+        "type": "String"
+      }
+    }
+  },
+  "shareCopied": "Paylaşım metni kopyalandı.",
+  "filterCategoryLabel": "KATEGORİ",
+  "filterConditionLabel": "ÜRÜN DURUMU",
+  "categoryOther": "Diğer",
+  "favoriteSaved": "Kaydedildi: {when}",
+  "@favoriteSaved": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "savedToday": "bugün",
+  "savedYesterday": "dün",
+  "savedWeeksAgo": "{n} hf",
+  "@savedWeeksAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "listingSoldBadge": "SATILDI",
+  "listingSoldMeta": "Satıldı · {date} · artık işlem yapılamaz",
+  "@listingSoldMeta": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "communityActiveListings": "{n} aktif ilan",
+  "@communityActiveListings": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "favoritesTitle": "Favorilerim",
+  "favoritesBack": "Ana Sayfa'ya dön",
+  "favoritesEmptyTitle": "Henüz favori ilanın yok",
+  "favoritesEmptyBody": "İlgini çeken ilanları kaydet, sonra buradan kolayca ulaş.",
+  "favoritesExplore": "İlanları keşfet",
+  "favoriteRemovedSnack": "“{title}” favorilerden kaldırıldı",
+  "@favoriteRemovedSnack": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "undo": "Geri al",
+  "sortTitle": "Sırala",
+  "sortFreeFirst": "Ücretsizler önce",
+  "filterTitle": "Filtrele",
+  "filterClear": "Temizle",
+  "filterShowResults": "{n} sonucu göster",
+  "@filterShowResults": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "communitySelectTitle": "Topluluk seç",
+  "communitySelectBody": "Ana sayfada yalnızca seçtiğin topluluğun ilanları görünür.",
   "respondHaveIt": "Bende Var",
   "comingSoonTitle": "Yakında",
   "comingSoonBody": "Bu özellik henüz hazır değil.",

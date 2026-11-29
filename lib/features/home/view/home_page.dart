@@ -7,18 +7,19 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_radius.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
-import '../../../core/utils/labels.dart';
 import '../../../core/widgets/app_buttons.dart';
 import '../../../core/widgets/app_text_field.dart';
-import '../../../core/widgets/coming_soon_page.dart';
+import '../../../core/utils/voice_search.dart';
 import '../../../core/widgets/listing_card.dart';
 import '../../../core/widgets/small_widgets.dart';
 import '../../../data/models/models.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../auth/viewmodel/auth_view_model.dart';
 import '../viewmodel/home_view_model.dart';
+import 'home_header.dart';
+import 'home_sheets.dart';
+import 'listing_actions.dart';
 
-/// 2.01 · Ana Sayfa
+/// 2.01 · Ana Sayfa. Kategori çipi yok; kategori yalnız Filtrele'den (2.08).
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
@@ -32,7 +33,7 @@ class HomePage extends StatelessWidget {
 
     return Column(
       children: [
-        _Header(vm: vm),
+        const HomeHeader(),
         Expanded(
           child: CustomScrollView(
             slivers: [
@@ -45,29 +46,7 @@ class HomePage extends StatelessWidget {
                 ),
                 sliver: SliverList.list(
                   children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: AppTextField(
-                            fieldKey: const Key('search-field'),
-                            hint: l.searchHint,
-                            prefixIcon: LucideIcons.search,
-                            onChanged: vm.setQuery,
-                            suffix: AppIconButton(
-                              icon: LucideIcons.mic,
-                              tooltip: l.voiceSearch,
-                              size: AppSizes.iconRow + 2,
-                              onPressed: () => showComingSoonSnack(context),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: AppSpacing.sm),
-                        _FilterButton(
-                          tooltip: l.filters,
-                          onTap: () => showComingSoonSnack(context),
-                        ),
-                      ],
-                    ),
+                    const _SearchRow(),
                     const SizedBox(height: AppSpacing.md),
                     AppSegmented<ListingKind>(
                       value: vm.kind,
@@ -83,25 +62,7 @@ class HomePage extends StatelessWidget {
                         ),
                       ],
                     ),
-                    const SizedBox(height: AppSpacing.md),
-                    SizedBox(
-                      height: AppSizes.tapTarget,
-                      child: ListView.separated(
-                        scrollDirection: Axis.horizontal,
-                        itemCount: ListingCategory.values.length,
-                        separatorBuilder: (_, _) =>
-                            const SizedBox(width: AppSpacing.sm),
-                        itemBuilder: (_, i) {
-                          final cat = ListingCategory.values[i];
-                          return CategoryChip(
-                            label: Labels.category(l, cat),
-                            selected: vm.category == cat,
-                            onTap: () => vm.setCategory(cat),
-                          );
-                        },
-                      ),
-                    ),
-                    const SizedBox(height: AppSpacing.sm),
+                    const SizedBox(height: AppSpacing.xl),
                     Row(
                       children: [
                         Expanded(
@@ -115,7 +76,8 @@ class HomePage extends StatelessWidget {
                           ),
                         ),
                         TextButton.icon(
-                          onPressed: vm.toggleSort,
+                          key: const Key('sort-button'),
+                          onPressed: () => showSortSheet(context),
                           icon: Icon(
                             LucideIcons.arrowUpDown,
                             size: AppSizes.iconRow,
@@ -125,9 +87,7 @@ class HomePage extends StatelessWidget {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               Text(
-                                vm.sort == ListingSort.newest
-                                    ? l.sortNewest
-                                    : l.sortOldest,
+                                sortLabel(l, vm.sort),
                                 style: AppTypography.label.copyWith(
                                   color: c.textPrimary,
                                 ),
@@ -148,9 +108,7 @@ class HomePage extends StatelessWidget {
               if (items.isEmpty)
                 SliverFillRemaining(
                   hasScrollBody: false,
-                  child: _Empty(
-                    text: vm.onlyFavorites ? l.emptyFavorites : l.emptyResults,
-                  ),
+                  child: _Empty(text: l.emptyResults),
                 )
               else
                 SliverPadding(
@@ -172,7 +130,7 @@ class HomePage extends StatelessWidget {
                         onTap: () => context.push('/listing/${item.id}'),
                         onFavorite: () => vm.toggleFavorite(item.id),
                         onRespond: item.kind == ListingKind.ihtiyac
-                            ? () => showComingSoonSnack(context)
+                            ? () => respondToListing(context, item)
                             : null,
                       );
                     },
@@ -186,106 +144,82 @@ class HomePage extends StatelessWidget {
   }
 }
 
-class _Header extends StatelessWidget {
-  const _Header({required this.vm});
-  final HomeViewModel vm;
+/// Arama alanı + mikrofon + filtre. Sesli aramada anlaşılan metin alana
+/// yazılır ve liste ona göre süzülür.
+class _SearchRow extends StatefulWidget {
+  const _SearchRow();
+
+  @override
+  State<_SearchRow> createState() => _SearchRowState();
+}
+
+class _SearchRowState extends State<_SearchRow> {
+  late final TextEditingController _controller;
+  final VoiceSearch _voice = SpeechVoiceSearch();
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController(
+      text: context.read<HomeViewModel>().query,
+    );
+  }
+
+  Future<void> _voiceSearch() async {
+    final vm = context.read<HomeViewModel>();
+    final text = await showVoiceSheet(context, _voice);
+    if (text == null || !mounted) return;
+    _controller.text = text;
+    vm.setQuery(text);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    final c = context.colors;
     final l = AppLocalizations.of(context);
-    final community = context.watch<AuthViewModel>().user?.community.name ?? '';
-    return Container(
-      color: c.appBar,
-      padding: EdgeInsets.fromLTRB(
-        AppSpacing.screen,
-        MediaQuery.paddingOf(context).top + AppSpacing.sm,
-        AppSpacing.sm,
-        AppSpacing.md,
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Semantics(
-              button: true,
-              child: InkWell(
-                borderRadius: AppRadius.buttonR,
-                onTap: () => showComingSoonSnack(context),
-                child: Container(
-                  height: AppSizes.tapTarget + AppSpacing.xs,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppSpacing.md,
-                  ),
-                  decoration: BoxDecoration(
-                    color: c.appBarFieldFill,
-                    borderRadius: AppRadius.buttonR,
-                    border: Border.all(color: c.appBarFieldBorder),
-                  ),
-                  child: Row(
-                    children: [
-                      Icon(
-                        LucideIcons.mapPin,
-                        size: AppSizes.iconAppBar,
-                        color: c.onAppBar,
-                      ),
-                      const SizedBox(width: AppSpacing.md),
-                      Expanded(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              l.communityLabel.toUpperCase(),
-                              style: AppTypography.caption.copyWith(
-                                color: c.onAppBar.withValues(alpha: 0.7),
-                                height: 1.1,
-                              ),
-                            ),
-                            Text(
-                              community,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: AppTypography.label.copyWith(
-                                color: c.onAppBar,
-                                height: 1.2,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      Icon(
-                        LucideIcons.chevronDown,
-                        size: AppSizes.iconAppBar,
-                        color: c.onAppBar,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
+    final vm = context.watch<HomeViewModel>();
+    return Row(
+      children: [
+        Expanded(
+          child: AppTextField(
+            fieldKey: const Key('search-field'),
+            controller: _controller,
+            hint: l.searchHint,
+            prefixIcon: LucideIcons.search,
+            onChanged: vm.setQuery,
+            suffix: AppIconButton(
+              key: const Key('voice-search'),
+              icon: LucideIcons.mic,
+              tooltip: l.voiceSearch,
+              size: AppSizes.iconRow + 2,
+              onPressed: _voiceSearch,
             ),
           ),
-          IconButton(
-            onPressed: vm.toggleOnlyFavorites,
-            tooltip: vm.onlyFavorites ? l.showAll : l.showFavorites,
-            constraints: const BoxConstraints(
-              minWidth: AppSizes.tapTarget,
-              minHeight: AppSizes.tapTarget,
-            ),
-            icon: FavoriteIcon(
-              filled: vm.onlyFavorites,
-              color: c.onAppBar,
-              size: AppSizes.iconAppBar + 4,
-            ),
-          ),
-        ],
-      ),
+        ),
+        const SizedBox(width: AppSpacing.sm),
+        _FilterButton(
+          tooltip: l.filters,
+          count: vm.activeFilterCount,
+          onTap: () => showFilterSheet(context),
+        ),
+      ],
     );
   }
 }
 
 class _FilterButton extends StatelessWidget {
-  const _FilterButton({required this.tooltip, required this.onTap});
+  const _FilterButton({
+    required this.tooltip,
+    required this.count,
+    required this.onTap,
+  });
   final String tooltip;
+  final int count;
   final VoidCallback onTap;
 
   @override
@@ -303,12 +237,39 @@ class _FilterButton extends StatelessWidget {
           borderRadius: AppRadius.fieldR,
           onTap: onTap,
           child: SizedBox(
+            key: const Key('filter-button'),
             width: AppSizes.fieldHeight,
             height: AppSizes.fieldHeight,
-            child: Icon(
-              LucideIcons.slidersHorizontal,
-              size: AppSizes.iconAppBar,
-              color: c.textPrimary,
+            child: Stack(
+              clipBehavior: Clip.none,
+              alignment: Alignment.center,
+              children: [
+                Icon(
+                  LucideIcons.slidersHorizontal,
+                  size: AppSizes.iconAppBar,
+                  color: c.textPrimary,
+                ),
+                if (count > 0)
+                  Positioned(
+                    top: AppSpacing.xs,
+                    right: AppSpacing.xs,
+                    child: Container(
+                      width: AppSizes.badge,
+                      height: AppSizes.badge,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: c.primary,
+                        shape: BoxShape.circle,
+                      ),
+                      child: Text(
+                        count.toString(),
+                        style: AppTypography.captionStrong.copyWith(
+                          color: c.onPrimary,
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
             ),
           ),
         ),

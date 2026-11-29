@@ -166,6 +166,133 @@ class AppLocalizationsEn extends AppLocalizations {
   String get favoriteRemove => 'Remove from favorites';
 
   @override
+  String get voiceListening => 'Listening…';
+
+  @override
+  String get voiceHint => 'Say the name of the item you\'re looking for.';
+
+  @override
+  String get voiceNotHeard => 'I didn\'t catch that, try again.';
+
+  @override
+  String get voiceRetry => 'Try again';
+
+  @override
+  String get voiceUnavailable => 'Voice search isn\'t available. Check the microphone permission.';
+
+  @override
+  String chatOpenHaveIt(String title) {
+    return 'I have “$title”, I can give it to you.';
+  }
+
+  @override
+  String chatOpenBorrow(String title) {
+    return 'I’d like to borrow “$title”.';
+  }
+
+  @override
+  String chatOpenBuy(String title) {
+    return 'I’d like to buy “$title”.';
+  }
+
+  @override
+  String get ownListingNote => 'This is your own post.';
+
+  @override
+  String shareListingText(String title, String meta) {
+    return '“$title” · $meta · on Bende Var';
+  }
+
+  @override
+  String get shareCopied => 'Share text copied.';
+
+  @override
+  String get filterCategoryLabel => 'CATEGORY';
+
+  @override
+  String get filterConditionLabel => 'CONDITION';
+
+  @override
+  String get categoryOther => 'Other';
+
+  @override
+  String favoriteSaved(String when) {
+    return 'Saved $when';
+  }
+
+  @override
+  String get savedToday => 'today';
+
+  @override
+  String get savedYesterday => 'yesterday';
+
+  @override
+  String savedWeeksAgo(int n) {
+    return '$n wk';
+  }
+
+  @override
+  String get listingSoldBadge => 'SOLD';
+
+  @override
+  String listingSoldMeta(String date) {
+    return 'Sold · $date · no longer available';
+  }
+
+  @override
+  String communityActiveListings(int n) {
+    return '$n active listings';
+  }
+
+  @override
+  String get favoritesTitle => 'My favorites';
+
+  @override
+  String get favoritesBack => 'Back to home';
+
+  @override
+  String get favoritesEmptyTitle => 'No favorites yet';
+
+  @override
+  String get favoritesEmptyBody => 'Save listings you like and find them here later.';
+
+  @override
+  String get favoritesExplore => 'Explore listings';
+
+  @override
+  String favoriteRemovedSnack(String title) {
+    return '“$title” removed from favorites';
+  }
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get sortTitle => 'Sort';
+
+
+  @override
+  String get sortFreeFirst => 'Free first';
+
+
+  @override
+  String get filterTitle => 'Filter';
+
+  @override
+  String get filterClear => 'Clear';
+
+  @override
+  String filterShowResults(int n) {
+    return 'Show results ($n)';
+  }
+
+  @override
+  String get communitySelectTitle => 'Choose community';
+
+  @override
+  String get communitySelectBody => 'Home shows listings only from the community you choose.';
+
+  @override
   String get respondHaveIt => 'I have it';
 
   @override

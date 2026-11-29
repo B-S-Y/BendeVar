@@ -11,6 +11,7 @@ class Labels {
     ListingCategory.electronics => l.categoryElectronics,
     ListingCategory.dorm => l.categoryDorm,
     ListingCategory.sports => l.categorySports,
+    ListingCategory.other => l.categoryOther,
   };
 
   static String condition(AppLocalizations l, ListingCondition c) =>

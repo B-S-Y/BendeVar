@@ -55,6 +55,19 @@ class Formatters {
     return l.timeDaysAgo(days);
   }
 
+  /// Favoriye eklenme: "bugün", "dün", "2 gün önce", "1 hf" (2.19).
+  static String saved(AppLocalizations l, DateTime d, DateTime now) {
+    final days = DateTime(
+      now.year,
+      now.month,
+      now.day,
+    ).difference(DateTime(d.year, d.month, d.day)).inDays;
+    if (days <= 0) return l.savedToday;
+    if (days == 1) return l.savedYesterday;
+    if (days < 7) return l.timeDaysAgo(days);
+    return l.savedWeeksAgo(days ~/ 7);
+  }
+
   /// Sohbet listesi zamanı: bugünse saat, bu hafta ise gün adı, değilse "Dün"/tarih.
   static String chatTime(
     AppLocalizations l,

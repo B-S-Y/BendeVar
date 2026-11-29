@@ -130,6 +130,10 @@ abstract class ListingRepository {
   Listing? byId(String id);
   Future<Listing> add(Listing listing);
   Future<void> toggleFavorite(String id);
+
+  /// Favori durumunu doğrudan ayarlar. [at] verilirse eklenme anı o olur
+  /// ("Geri al" ile eski sırasına döner).
+  Future<void> setFavorite(String id, bool value, {DateTime? at});
   Future<String> nextId();
 }
 
@@ -139,6 +143,15 @@ abstract class ChatRepository {
   Chat? byId(String id);
   Future<void> sendMessage(String chatId, String text);
   Future<void> markRead(String chatId);
+
+  /// İlana ("İhtiyacım var") ya da ihtiyaca ("Bende var") karşılık verince
+  /// sahibiyle sohbet açar; aynı kişi ve ilan için sohbet varsa onu döndürür.
+  Future<Chat> startChat({
+    required String peerName,
+    required String listingTitle,
+    required ListingKind listingKind,
+    required String firstMessage,
+  });
 }
 
 abstract class NotificationRepository {

@@ -1004,5 +1004,11 @@
       }
     }
   },
-  "myPublished": "Yayınladıklarım"
+  "myPublished": "Yayınladıklarım",
+  "reportRemovePhoto": "Fotoğrafı kaldır",
+  "reportUserTitle": "Kullanıcıyı şikâyet et",
+  "reportUserInappropriate": "Uygunsuz davranış",
+  "reportUserFake": "Sahte profil",
+  "reportUserHarassment": "Taciz / rahatsız etme",
+  "reportUserSent": "Şikâyetin alındı, inceleyeceğiz."
 }

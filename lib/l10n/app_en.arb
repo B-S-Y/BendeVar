@@ -802,5 +802,11 @@
       }
     }
   },
-  "myPublished": "My posts"
+  "myPublished": "My posts",
+  "reportRemovePhoto": "Remove photo",
+  "reportUserTitle": "Report user",
+  "reportUserInappropriate": "Inappropriate behavior",
+  "reportUserFake": "Fake profile",
+  "reportUserHarassment": "Harassment",
+  "reportUserSent": "Your report was received. We will review it."
 }

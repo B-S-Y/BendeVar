@@ -289,6 +289,16 @@ class MockProfileRepository implements ProfileRepository {
   Future<void> reportIssue(
     String id,
     IssueKind kind,
+    String description, {
+    List<String> photos = const [],
+  }) async {
+    await Future<void>.delayed(_latency);
+  }
+
+  @override
+  Future<void> reportUser(
+    String name,
+    UserReportReason reason,
     String description,
   ) async {
     await Future<void>.delayed(_latency);

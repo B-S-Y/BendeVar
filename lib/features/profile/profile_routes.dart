@@ -74,8 +74,19 @@ List<RouteBase> profileRoutes(
     route(
       '/people/:name',
       (s) => page(
-        () => PublicProfileViewModel(deps.profile, s.pathParameters['name']!),
+        () => PublicProfileViewModel(
+          deps.profile,
+          s.pathParameters['name']!,
+          listings: deps.listings,
+        ),
         const PublicProfilePage(),
+      ),
+    ),
+    route(
+      '/people/:name/report',
+      (s) => page(
+        () => PublicProfileViewModel(deps.profile, s.pathParameters['name']!),
+        const ReportUserPage(),
       ),
     ),
     route('/deals/:id', (s) => deal(s, const DealPage())),

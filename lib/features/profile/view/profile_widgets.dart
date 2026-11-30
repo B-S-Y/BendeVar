@@ -92,6 +92,10 @@ class ProfileSizes {
   /// Mock: karşı tarafın kodu okutması (5.21 → 5.20/5.22).
   static const Duration peerScanDelay = Duration(seconds: 6);
 
+  /// Sorun bildir'deki fotoğraf karesi (64) ve en çok fotoğraf (3).
+  static const double reportPhoto = 64;
+  static const int reportPhotosMax = 3;
+
   /// Kısa biyografi sınırı (5.02: 120).
   static const int bioMax = 120;
 

@@ -1936,4 +1936,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get myPublished => 'My posts';
+
+  @override
+  String get reportRemovePhoto => 'Remove photo';
+
+  @override
+  String get reportUserTitle => 'Report user';
+
+  @override
+  String get reportUserInappropriate => 'Inappropriate behavior';
+
+  @override
+  String get reportUserFake => 'Fake profile';
+
+  @override
+  String get reportUserHarassment => 'Harassment';
+
+  @override
+  String get reportUserSent => 'Your report was received. We will review it.';
 }

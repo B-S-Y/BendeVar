@@ -1849,4 +1849,22 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get myPublished => 'Yayınladıklarım';
+
+  @override
+  String get reportRemovePhoto => 'Fotoğrafı kaldır';
+
+  @override
+  String get reportUserTitle => 'Kullanıcıyı şikâyet et';
+
+  @override
+  String get reportUserInappropriate => 'Uygunsuz davranış';
+
+  @override
+  String get reportUserFake => 'Sahte profil';
+
+  @override
+  String get reportUserHarassment => 'Taciz / rahatsız etme';
+
+  @override
+  String get reportUserSent => 'Şikâyetin alındı, inceleyeceğiz.';
 }

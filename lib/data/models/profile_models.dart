@@ -13,6 +13,7 @@ class ProfileDetails {
     required this.department,
     required this.bio,
     required this.deliveryPoints,
+    this.photoPath,
   });
 
   final String displayName;
@@ -21,6 +22,9 @@ class ProfileDetails {
 
   /// Seçili teslim noktaları (ör. "Kütüphane önü").
   final List<String> deliveryPoints;
+
+  /// Profil fotoğrafının cihazdaki dosya yolu (yoksa baş harfler gösterilir).
+  final String? photoPath;
 
   /// Kullanıcının kayıtlı bilgilerinden başlangıç değeri.
   factory ProfileDetails.fromUser(AppUser user) => ProfileDetails(
@@ -35,11 +39,13 @@ class ProfileDetails {
     String? department,
     String? bio,
     List<String>? deliveryPoints,
+    String? photoPath,
   }) => ProfileDetails(
     displayName: displayName ?? this.displayName,
     department: department ?? this.department,
     bio: bio ?? this.bio,
     deliveryPoints: deliveryPoints ?? this.deliveryPoints,
+    photoPath: photoPath ?? this.photoPath,
   );
 }
 
@@ -310,6 +316,9 @@ class Deal {
 
 /// Sorun bildirme nedenleri (5.14).
 enum IssueKind { damaged, late, noShow, other }
+
+/// Kullanıcıyı şikâyet etme nedenleri (5.04 ⋯ → Şikâyet et).
+enum UserReportReason { inappropriate, fake, harassment, other }
 
 /// QR ya da 6 haneli kodla onaylanan adım.
 enum CodeStep {

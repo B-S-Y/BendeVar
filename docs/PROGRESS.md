@@ -155,3 +155,4 @@ flutter create (minSdk 23), Inter TTF, logo, açık+koyu tema token'ları, Theme
 - Profil dışında değişen tek satırlar: `lib/app/di.dart` (profile deposu), `lib/app/app.dart` (`ProfileViewModel(deps.profile)`), `lib/app/router.dart` (rotalar), ARB'lere yalnızca yeni anahtarlar, `test/screens_test.dart` profil testi (tema/dil ve çıkış artık Ayarlar'dan).
 - Testler: `test/profile_test.dart`. Sapmalar: DEVIATIONS.md "Kişi 5" bölümü.
 - [x] QR ve kamera (ekip kararı): `mobile_scanner` + `qr_flutter`, manifest'e kamera izni, CLAUDE.md paket listesi güncellendi. Kamera gerçek telefonda denenmeli; emülatörde "Kodu elle gir" kullanılır.
+- [x] Firebase'den önce (A grubu): profil fotoğrafı, Sorun bildir fotoğrafları, başka profilde gerçek ilan/ihtiyaçlar, Şikâyet et ekranı. Sonraki adımlar (B/C grubu ve Firebase sonrası) PR açıklamasında.

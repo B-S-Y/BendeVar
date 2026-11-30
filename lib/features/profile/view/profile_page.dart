@@ -9,6 +9,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../core/widgets/app_buttons.dart';
+import '../../../core/widgets/photo_image.dart';
 import '../../../data/models/profile_models.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/viewmodel/auth_view_model.dart';
@@ -72,17 +73,25 @@ class ProfilePage extends StatelessWidget {
               const SizedBox(height: AppSpacing.md),
               Row(
                 children: [
-                  Container(
+                  PhotoImage(
+                    path: details?.photoPath,
                     width: AppSizes.avatarLg,
                     height: AppSizes.avatarLg,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: c.disabledBg,
-                      shape: BoxShape.circle,
-                    ),
-                    child: Text(
-                      user.initials,
-                      style: AppTypography.brand.copyWith(color: c.textPrimary),
+                    radius: BorderRadius.circular(AppSizes.avatarLg / 2),
+                    fallback: Container(
+                      width: AppSizes.avatarLg,
+                      height: AppSizes.avatarLg,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: c.disabledBg,
+                        shape: BoxShape.circle,
+                      ),
+                      child: Text(
+                        user.initials,
+                        style: AppTypography.brand.copyWith(
+                          color: c.textPrimary,
+                        ),
+                      ),
                     ),
                   ),
                   const SizedBox(width: AppSpacing.lg),

@@ -9,11 +9,13 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_buttons.dart';
 import '../../../core/widgets/app_radio.dart';
+import '../../../core/utils/photo_picker.dart';
 import '../../../core/widgets/app_text_field.dart';
-import '../../../core/widgets/coming_soon_page.dart';
+import '../../../core/widgets/photo_image.dart';
 import '../../../core/widgets/small_widgets.dart';
 import '../../../data/models/profile_models.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../create_listing/view/photo_sheet.dart';
 import '../viewmodel/profile_view_models.dart';
 import 'profile_widgets.dart';
 
@@ -445,7 +447,24 @@ class ReportIssuePage extends StatefulWidget {
 class _ReportIssuePageState extends State<ReportIssuePage> {
   IssueKind? _kind;
   final _text = TextEditingController();
+  final List<String> _photos = [];
   bool _sending = false;
+
+  /// Fotoğraf ekle: kamera ya da galeri (Kişi 3'ün 3.04 sayfası).
+  Future<void> _addPhoto() async {
+    final l = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final source = await showPhotoSheet(context);
+    if (source == null) return;
+    try {
+      final path = await PhotoPicker.current.pick(source);
+      if (path != null && mounted) setState(() => _photos.add(path));
+    } catch (_) {
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(l.photoFailed)));
+    }
+  }
 
   @override
   void dispose() {
@@ -459,7 +478,7 @@ class _ReportIssuePageState extends State<ReportIssuePage> {
     final l = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
     setState(() => _sending = true);
-    await vm.report(kind, _text.text.trim());
+    await vm.report(kind, _text.text.trim(), photos: List.of(_photos));
     if (!mounted) return;
     messenger
       ..hideCurrentSnackBar()
@@ -552,21 +571,37 @@ class _ReportIssuePageState extends State<ReportIssuePage> {
                   maxLines: 5,
                 ),
                 const SizedBox(height: AppSpacing.md),
-                InkWell(
-                  onTap: () => showComingSoonSnack(context),
-                  child: SizedBox(
-                    height: AppSizes.avatar + AppSpacing.sm,
-                    width: double.infinity,
-                    child: DashedBox(
-                      child: Icon(
-                        LucideIcons.imagePlus,
-                        size: AppSizes.iconAppBar + 2,
-                        color: c.textSecondary,
-                        semanticLabel: l.reportAddPhoto,
+                if (_photos.isNotEmpty) ...[
+                  Wrap(
+                    spacing: AppSpacing.sm,
+                    runSpacing: AppSpacing.sm,
+                    children: [
+                      for (var i = 0; i < _photos.length; i++)
+                        _ReportPhoto(
+                          path: _photos[i],
+                          onRemove: () => setState(() => _photos.removeAt(i)),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: AppSpacing.md),
+                ],
+                if (_photos.length < ProfileSizes.reportPhotosMax)
+                  InkWell(
+                    key: const Key('report-add-photo'),
+                    onTap: _addPhoto,
+                    child: SizedBox(
+                      height: AppSizes.avatar + AppSpacing.sm,
+                      width: double.infinity,
+                      child: DashedBox(
+                        child: Icon(
+                          LucideIcons.imagePlus,
+                          size: AppSizes.iconAppBar + 2,
+                          color: c.textSecondary,
+                          semanticLabel: l.reportAddPhoto,
+                        ),
                       ),
                     ),
                   ),
-                ),
               ],
             ),
           ),
@@ -580,6 +615,59 @@ class _ReportIssuePageState extends State<ReportIssuePage> {
                 onTap: _kind == null || _sending ? null : () => _send(vm),
               ),
             ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Sorun bildir'e eklenen fotoğraf (sağ üstte kaldır düğmesi).
+class _ReportPhoto extends StatelessWidget {
+  const _ReportPhoto({required this.path, required this.onRemove});
+
+  final String path;
+  final VoidCallback onRemove;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final l = AppLocalizations.of(context);
+    return SizedBox(
+      width: ProfileSizes.reportPhoto,
+      height: ProfileSizes.reportPhoto,
+      child: Stack(
+        children: [
+          PhotoImage(
+            path: path,
+            width: ProfileSizes.reportPhoto,
+            height: ProfileSizes.reportPhoto,
+            radius: AppRadius.cardR,
+            fallback: const ItemThumb(size: ProfileSizes.reportPhoto),
+          ),
+          Positioned(
+            top: 0,
+            right: 0,
+            child: Semantics(
+              button: true,
+              label: l.reportRemovePhoto,
+              child: GestureDetector(
+                onTap: onRemove,
+                child: Container(
+                  width: AppSizes.iconAppBar + AppSpacing.xs,
+                  height: AppSizes.iconAppBar + AppSpacing.xs,
+                  decoration: BoxDecoration(
+                    color: c.primary,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(
+                    LucideIcons.x,
+                    size: AppSizes.iconRow,
+                    color: c.onPrimary,
+                  ),
+                ),
+              ),
+            ),
           ),
         ],
       ),

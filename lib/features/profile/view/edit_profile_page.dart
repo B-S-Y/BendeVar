@@ -6,11 +6,13 @@ import 'package:provider/provider.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
+import '../../../core/utils/photo_picker.dart';
 import '../../../core/widgets/app_text_field.dart';
-import '../../../core/widgets/coming_soon_page.dart';
+import '../../../core/widgets/photo_image.dart';
 import '../../../data/models/profile_models.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/viewmodel/auth_view_model.dart';
+import '../../create_listing/view/photo_sheet.dart';
 import '../viewmodel/profile_view_models.dart';
 import 'profile_widgets.dart';
 
@@ -27,6 +29,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
   final _department = TextEditingController();
   final _bio = TextEditingController();
   final Set<String> _points = {};
+  String? _photo;
   bool _ready = false;
   bool _saving = false;
   bool _nameError = false;
@@ -46,6 +49,23 @@ class _EditProfilePageState extends State<EditProfilePage> {
     _department.text = d.department;
     _bio.text = d.bio;
     _points.addAll(d.deliveryPoints);
+    _photo = d.photoPath;
+  }
+
+  /// "Fotoğrafı değiştir": kamera ya da galeri (Kişi 3'ün 3.04 sayfası).
+  Future<void> _pickPhoto() async {
+    final l = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final source = await showPhotoSheet(context);
+    if (source == null) return;
+    try {
+      final path = await PhotoPicker.current.pick(source);
+      if (path != null && mounted) setState(() => _photo = path);
+    } catch (_) {
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(l.photoFailed)));
+    }
   }
 
   Future<void> _save(ProfileViewModel vm) async {
@@ -68,6 +88,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
           for (final p in vm.pointOptions)
             if (_points.contains(p)) p,
         ],
+        photoPath: _photo,
       ),
     );
     if (!mounted) return;
@@ -125,16 +146,26 @@ class _EditProfilePageState extends State<EditProfilePage> {
                     ),
                     children: [
                       Center(
-                        child: PeerAvatar(
-                          name: _name.text.isEmpty
-                              ? (user?.displayName ?? '')
-                              : _name.text,
-                          size: ProfileSizes.avatarEdit,
+                        child: PhotoImage(
+                          key: const Key('edit-photo'),
+                          path: _photo,
+                          width: ProfileSizes.avatarEdit,
+                          height: ProfileSizes.avatarEdit,
+                          radius: BorderRadius.circular(
+                            ProfileSizes.avatarEdit / 2,
+                          ),
+                          fallback: PeerAvatar(
+                            name: _name.text.isEmpty
+                                ? (user?.displayName ?? '')
+                                : _name.text,
+                            size: ProfileSizes.avatarEdit,
+                          ),
                         ),
                       ),
                       Center(
                         child: TextButton.icon(
-                          onPressed: () => showComingSoonSnack(context),
+                          key: const Key('edit-change-photo'),
+                          onPressed: _pickPhoto,
                           style: TextButton.styleFrom(
                             foregroundColor: c.accent,
                             minimumSize: const Size(

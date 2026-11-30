@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import '../../../data/models/models.dart';
 import '../../../data/models/profile_models.dart';
 import '../../../data/repositories/profile_repository.dart';
+import '../../../data/repositories/repositories.dart';
 
 /// Profil ViewModel'lerinin ortak tabanı: repository değişince yeniden yükler.
 abstract class ProfileRepoViewModel extends ChangeNotifier {
@@ -161,17 +162,44 @@ class ReviewsViewModel extends ProfileRepoViewModel {
 
 enum PublicTab { items, needs, reviews }
 
-/// 5.04–5.06 · Başka kullanıcının profili.
+/// 5.04–5.06 · Başka kullanıcının profili. İlanları ve ihtiyaçları Ana
+/// Sayfa'daki gerçek kayıtlardan ([ListingRepository]) gelir.
 class PublicProfileViewModel extends ProfileRepoViewModel {
-  PublicProfileViewModel(super.repo, this.name) {
+  PublicProfileViewModel(super.repo, this.name, {ListingRepository? listings})
+    : _listings = listings {
+    _listingSub = listings?.watchListings().listen((_) => notify());
     reload();
   }
 
   final String name;
+  final ListingRepository? _listings;
+  StreamSubscription<List<Listing>>? _listingSub;
   PublicProfile? profile;
   PublicTab _tab = PublicTab.items;
 
   PublicTab get tab => _tab;
+
+  /// Kişinin yayındaki kayıtları (satılmış ilanlar hariç).
+  List<Listing> _mine(ListingKind kind) => [
+    for (final x in _listings?.current ?? const <Listing>[])
+      if (x.ownerName == name && x.kind == kind && !x.isSold) x,
+  ];
+
+  /// 5.04 · Paylaşabilecekleri (gerçek ilanlar).
+  List<Listing> get listingItems => _mine(ListingKind.ilan);
+
+  /// 5.05 · İhtiyaçları (gerçek ihtiyaçlar).
+  List<Listing> get listingNeeds => _mine(ListingKind.ihtiyac);
+
+  /// Şikâyet et (5.04 ⋯).
+  Future<void> report(UserReportReason reason, String description) =>
+      repo.reportUser(name, reason, description);
+
+  @override
+  void dispose() {
+    _listingSub?.cancel();
+    super.dispose();
+  }
 
   @override
   Future<void> reload() async {
@@ -209,8 +237,11 @@ class DealViewModel extends ProfileRepoViewModel {
   Future<void> requestEarlyReturn(EarlyReturnRequest r) =>
       repo.requestEarlyReturn(id, r);
 
-  Future<void> report(IssueKind kind, String description) =>
-      repo.reportIssue(id, kind, description);
+  Future<void> report(
+    IssueKind kind,
+    String description, {
+    List<String> photos = const [],
+  }) => repo.reportIssue(id, kind, description, photos: photos);
 
   Future<String> issueCode() => repo.issueCode(id);
 

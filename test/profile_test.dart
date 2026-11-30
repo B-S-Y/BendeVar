@@ -1,5 +1,6 @@
 import 'package:bende_var/data/mock/mock_data.dart';
 import 'package:bende_var/data/mock/mock_profile_repository.dart';
+import 'package:bende_var/data/mock/mock_repositories.dart';
 import 'package:bende_var/data/models/models.dart';
 import 'package:bende_var/data/models/profile_models.dart';
 import 'package:bende_var/data/repositories/profile_repository.dart';
@@ -83,6 +84,32 @@ void main() {
       expect(vm.details!.bio, isNot('Elif bio'));
       expect(vm.borrowedCount, 3);
       expect(vm.lentCount, 3);
+    });
+
+    test('Profil fotoğrafı kaydedilir', () async {
+      final vm = ProfileViewModel(MockProfileRepository());
+      addTearDown(vm.dispose);
+      vm.bindUser(mockUser);
+      await vm.reload();
+      expect(vm.details!.photoPath, isNull);
+      await vm.save(vm.details!.copyWith(photoPath: '/tmp/me.jpg'));
+      await vm.reload();
+      expect(vm.details!.photoPath, '/tmp/me.jpg');
+    });
+
+    test('Başka profil: Ana Sayfa\'daki gerçek ilanlar', () async {
+      final listings = MockListingRepository();
+      final vm = PublicProfileViewModel(
+        MockProfileRepository(),
+        'Mert Y.',
+        listings: listings,
+      );
+      addTearDown(vm.dispose);
+      await vm.reload();
+      final all = [...vm.listingItems, ...vm.listingNeeds];
+      expect(all, isNotEmpty);
+      expect(all.every((x) => x.ownerName == 'Mert Y.'), isTrue);
+      expect(vm.listingItems.every((x) => x.kind == ListingKind.ilan), isTrue);
     });
 
     test('Ödünçlerim süzgeci: Aktif / Geçmiş', () async {
@@ -181,6 +208,33 @@ void main() {
       await tester.pump(const Duration(seconds: 1));
       await tester.pumpAndSettle();
       expect(find.text('Yeni bio'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('5.04 → Şikâyet et gönderilir', (tester) async {
+      await openProfile(tester);
+      await scrollTo(tester, find.byKey(const Key('profile-borrowed')));
+      await tester.tap(find.byKey(const Key('profile-borrowed')));
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('loan-d1')));
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Can Demir'));
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byIcon(LucideIcons.ellipsisVertical));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('public-report')));
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pumpAndSettle();
+      expect(find.text('Kullanıcıyı şikâyet et'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('user-report-fake')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('user-report-send')));
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pumpAndSettle();
+      expect(find.text('Şikâyetin alındı, inceleyeceğiz.'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 

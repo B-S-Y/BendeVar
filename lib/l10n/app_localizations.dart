@@ -3475,6 +3475,42 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Yayınladıklarım'**
   String get myPublished;
+
+  /// No description provided for @reportRemovePhoto.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğrafı kaldır'**
+  String get reportRemovePhoto;
+
+  /// No description provided for @reportUserTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kullanıcıyı şikâyet et'**
+  String get reportUserTitle;
+
+  /// No description provided for @reportUserInappropriate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uygunsuz davranış'**
+  String get reportUserInappropriate;
+
+  /// No description provided for @reportUserFake.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sahte profil'**
+  String get reportUserFake;
+
+  /// No description provided for @reportUserHarassment.
+  ///
+  /// In tr, this message translates to:
+  /// **'Taciz / rahatsız etme'**
+  String get reportUserHarassment;
+
+  /// No description provided for @reportUserSent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şikâyetin alındı, inceleyeceğiz.'**
+  String get reportUserSent;
 }
 
 class _AppLocalizationsDelegate

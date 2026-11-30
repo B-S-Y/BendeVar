@@ -45,8 +45,20 @@ abstract class ProfileRepository {
   /// 5.12 · İade hatırlatması gönderir.
   Future<void> sendReminder(String id);
 
-  /// 5.14 · Sorun bildirir.
-  Future<void> reportIssue(String id, IssueKind kind, String description);
+  /// 5.14 · Sorun bildirir. [photos]: cihazdaki fotoğraf yolları.
+  Future<void> reportIssue(
+    String id,
+    IssueKind kind,
+    String description, {
+    List<String> photos = const [],
+  });
+
+  /// 5.04 ⋯ · Kullanıcıyı şikâyet eder.
+  Future<void> reportUser(
+    String name,
+    UserReportReason reason,
+    String description,
+  );
 
   /// 5.21 · Teslim / iade için tek kullanımlık 6 haneli kod üretir.
   Future<String> issueCode(String id);

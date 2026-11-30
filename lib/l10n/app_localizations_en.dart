@@ -671,9 +671,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lent => 'Lent';
 
   @override
-  String get myListingsAndNeeds => 'My needs and listings';
-
-  @override
   String get themeAndLanguage => 'Theme and language';
 
   @override
@@ -1936,4 +1933,7 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get myPublished => 'My posts';
 }

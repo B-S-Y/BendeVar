@@ -1298,12 +1298,6 @@ abstract class AppLocalizations {
   /// **'Verdiklerim'**
   String get lent;
 
-  /// No description provided for @myListingsAndNeeds.
-  ///
-  /// In tr, this message translates to:
-  /// **'İhtiyaçlarım ve ilanlarım'**
-  String get myListingsAndNeeds;
-
   /// No description provided for @themeAndLanguage.
   ///
   /// In tr, this message translates to:
@@ -3475,6 +3469,12 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'{n} yanıt'**
   String responseCount(int n);
+
+  /// No description provided for @myPublished.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yayınladıklarım'**
+  String get myPublished;
 }
 
 class _AppLocalizationsDelegate

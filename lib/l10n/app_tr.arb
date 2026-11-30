@@ -350,7 +350,6 @@
   "loansTitle": "Ödünçlerim",
   "borrowed": "Aldıklarım",
   "lent": "Verdiklerim",
-  "myListingsAndNeeds": "İhtiyaçlarım ve ilanlarım",
   "themeAndLanguage": "Tema ve dil",
   "logout": "Çıkış yap",
   "logoutTitle": "Çıkış yapılsın mı?",
@@ -1004,5 +1003,6 @@
         "type": "int"
       }
     }
-  }
+  },
+  "myPublished": "Yayınladıklarım"
 }

@@ -660,9 +660,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get lent => 'Verdiklerim';
 
   @override
-  String get myListingsAndNeeds => 'İhtiyaçlarım ve ilanlarım';
-
-  @override
   String get themeAndLanguage => 'Tema ve dil';
 
   @override
@@ -1849,4 +1846,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String responseCount(int n) {
     return '$n yanıt';
   }
+
+  @override
+  String get myPublished => 'Yayınladıklarım';
 }

@@ -260,6 +260,12 @@ class ProfilePage extends StatelessWidget {
                     onTap: () => context.push('/profile/needs'),
                   ),
                   _MenuRow(
+                    key: const Key('profile-menu-published'),
+                    icon: LucideIcons.package,
+                    label: l.myPublished,
+                    onTap: () => context.push('/my-listings'),
+                  ),
+                  _MenuRow(
                     key: const Key('profile-menu-history'),
                     icon: LucideIcons.history,
                     label: l.profileMenuHistory,

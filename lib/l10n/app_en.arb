@@ -277,7 +277,6 @@
   "loansTitle": "My loans",
   "borrowed": "Borrowed",
   "lent": "Lent",
-  "myListingsAndNeeds": "My needs and listings",
   "themeAndLanguage": "Theme and language",
   "logout": "Sign out",
   "logoutTitle": "Sign out?",
@@ -802,5 +801,6 @@
         "type": "int"
       }
     }
-  }
+  },
+  "myPublished": "My posts"
 }

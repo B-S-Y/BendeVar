@@ -16,6 +16,7 @@ import '../../../core/widgets/small_widgets.dart';
 import '../../../data/models/models.dart';
 import '../../../l10n/app_localizations.dart';
 import '../viewmodel/my_listings_view_model.dart';
+import 'photo_sheet.dart';
 
 /// Profil → "İhtiyaçlarım ve ilanlarım": kendi ilanların ve ihtiyaçların.
 /// Karta dokununca sahibin görünümü (3.14 / 3.15) açılır.
@@ -145,19 +146,24 @@ class _OwnCard extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(
-                width: AppSizes.thumb,
-                height: AppSizes.thumb,
-                decoration: BoxDecoration(
-                  color: c.disabledBg,
-                  borderRadius: AppRadius.thumbR,
+              if (isIlan &&
+                  item.photos.isNotEmpty &&
+                  item.photos.first.isNotEmpty)
+                PhotoThumb(path: item.photos.first, size: AppSizes.thumb)
+              else
+                Container(
+                  width: AppSizes.thumb,
+                  height: AppSizes.thumb,
+                  decoration: BoxDecoration(
+                    color: c.disabledBg,
+                    borderRadius: AppRadius.thumbR,
+                  ),
+                  child: Icon(
+                    isIlan ? listingIcon(item) : LucideIcons.search,
+                    size: AppSizes.avatar - AppSpacing.sm,
+                    color: c.silver,
+                  ),
                 ),
-                child: Icon(
-                  isIlan ? listingIcon(item) : LucideIcons.search,
-                  size: AppSizes.avatar - AppSpacing.sm,
-                  color: c.silver,
-                ),
-              ),
               const SizedBox(width: AppSpacing.md),
               Expanded(
                 child: Column(

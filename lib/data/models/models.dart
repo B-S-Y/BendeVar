@@ -148,6 +148,12 @@ class Listing {
 
   int get photoCount => photos.length;
 
+  /// Kapak fotoğrafı: yalnızca ilanlarda ve gerçek dosya yolu varsa.
+  String? get coverPhoto =>
+      kind == ListingKind.ilan && photos.isNotEmpty && photos.first.isNotEmpty
+      ? photos.first
+      : null;
+
   /// 3.02/3.11 · Paylaşılan toplulukların kimlikleri (`CommunityInfo.id`).
   final List<String> sharedCommunityIds;
 

@@ -94,7 +94,7 @@ class Listing {
     this.ownerAvatar,
     this.maxLoanDays,
     this.pickupPlace = '',
-    this.photoCount = 0,
+    this.photos = const [],
     this.sharedCommunityIds = const [],
   });
 
@@ -142,9 +142,11 @@ class Listing {
   /// 3.02 · Teslim yeri (ör. "Kütüphane girişi"); boş olabilir.
   final String pickupPlace;
 
-  /// 3.02 · Eklenen fotoğraf sayısı (yalnızca ilanlarda; fotoğraflar MVP'de
-  /// yer tutucudur).
-  final int photoCount;
+  /// 3.02 · Eklenen fotoğrafların dosya yolları (yalnızca ilanlarda). Boş yol,
+  /// mock verideki yer tutucu fotoğraftır.
+  final List<String> photos;
+
+  int get photoCount => photos.length;
 
   /// 3.02/3.11 · Paylaşılan toplulukların kimlikleri (`CommunityInfo.id`).
   final List<String> sharedCommunityIds;
@@ -172,7 +174,7 @@ class Listing {
     int? maxLoanDays,
     bool clearMaxLoanDays = false,
     String? pickupPlace,
-    int? photoCount,
+    List<String>? photos,
     List<String>? sharedCommunityIds,
     String? communityShort,
   }) => Listing(
@@ -192,7 +194,7 @@ class Listing {
     urgency: urgency ?? this.urgency,
     maxLoanDays: clearMaxLoanDays ? null : (maxLoanDays ?? this.maxLoanDays),
     pickupPlace: pickupPlace ?? this.pickupPlace,
-    photoCount: photoCount ?? this.photoCount,
+    photos: photos ?? this.photos,
     sharedCommunityIds: sharedCommunityIds ?? this.sharedCommunityIds,
     communityShort: communityShort ?? this.communityShort,
     isFavorite: isFavorite ?? this.isFavorite,

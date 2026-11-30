@@ -743,5 +743,18 @@
     }
   },
   "editSavedPlain": "Değişiklikler kaydedildi.",
-  "statusOpen": "Açık"
+  "statusOpen": "Açık",
+  "photoFailed": "Fotoğraf eklenemedi. Kamera ya da galeri izinlerini kontrol edip tekrar dene.",
+  "myListingsTab": "İlanlarım",
+  "myNeedsTab": "İhtiyaçlarım",
+  "emptyMyListings": "Henüz ilanın yok. Alt menüdeki logodan \"Bende var\" diyerek ilan verebilirsin.",
+  "emptyMyNeeds": "Henüz ihtiyacın yok. Alt menüdeki logodan \"İhtiyacım var\" diyerek ihtiyaç oluşturabilirsin.",
+  "responseCount": "{n} yanıt",
+  "@responseCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }

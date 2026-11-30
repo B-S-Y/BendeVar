@@ -57,7 +57,7 @@ List<Listing> seedListings() => [
     description: 'Çözümlü soru bankası, temiz kullanıldı.',
     availableFrom: DateTime(DateTime.now().year, 11, 10),
     availableTo: DateTime(DateTime.now().year, 11, 24),
-    photoCount: 1,
+    photos: const [''],
     pickupPlace: 'Kütüphane girişi',
   ),
   Listing(

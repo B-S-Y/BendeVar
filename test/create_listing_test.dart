@@ -1,13 +1,33 @@
 import 'package:bende_var/app/di.dart';
+import 'package:bende_var/core/utils/photo_picker.dart';
 import 'package:bende_var/core/widgets/date_range_sheet.dart';
 import 'package:bende_var/data/mock/mock_repositories.dart';
 import 'package:bende_var/data/models/models.dart';
 import 'package:bende_var/features/create_listing/view/create_listing_page.dart';
 import 'package:bende_var/features/create_listing/viewmodel/create_listing_view_model.dart';
+import 'package:bende_var/features/create_listing/viewmodel/my_listings_view_model.dart';
+import 'package:bende_var/features/home/viewmodel/home_view_model.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'test_helpers.dart';
+
+/// Kamera/galeri yerine geçen sahte seçici.
+class FakePicker implements PhotoPicker {
+  FakePicker({this.result = '/tmp/foto.jpg', this.error = false});
+
+  String? result;
+  bool error;
+  final List<PhotoSource> asked = [];
+
+  @override
+  Future<String?> pick(PhotoSource source) async {
+    asked.add(source);
+    if (error) throw Exception('izin yok');
+    return result;
+  }
+}
 
 CreateListingViewModel ilanVm(MockListingRepository repo) =>
     CreateListingViewModel(
@@ -20,7 +40,7 @@ CreateListingViewModel ilanVm(MockListingRepository repo) =>
 void fillIlan(CreateListingViewModel vm) {
   vm
     ..setTitle('Fizik 1 soru bankası')
-    ..addPhoto()
+    ..addPhoto('/tmp/a.jpg')
     ..setCategory(ListingCategory.book)
     ..setCondition(ListingCondition.lightlyUsed)
     ..setRange(DateTime(2026, 11, 10), DateTime(2026, 11, 24));
@@ -28,6 +48,8 @@ void fillIlan(CreateListingViewModel vm) {
 
 void main() {
   setUpAll(initTestEnv);
+  late FakePicker picker;
+  setUp(() => PhotoPicker.current = picker = FakePicker());
 
   group('CreateListingViewModel (3.02 / 3.11)', () {
     test('boş ilan formu: 5 hata sayılır, önizlemeye geçmez', () {
@@ -82,10 +104,10 @@ void main() {
     test('fotoğraf sınırı 5; kaldırınca azalır', () {
       final vm = ilanVm(MockListingRepository());
       for (var i = 0; i < 9; i++) {
-        vm.addPhoto();
+        vm.addPhoto('/tmp/p.jpg');
       }
       expect(vm.photoCount, CreateListingViewModel.maxPhotos);
-      vm.removePhoto();
+      vm.removePhotoAt(0);
       expect(vm.photoCount, CreateListingViewModel.maxPhotos - 1);
     });
 
@@ -156,6 +178,40 @@ void main() {
       await repo.unpublish('own1');
       expect(repo.byId('own1'), isNull);
     });
+  });
+
+  group('Kendi ilanlarım', () {
+    test('Ana Sayfa kullanıcının kendi ilanını ve ihtiyacını göstermez', () {
+      final repo = MockListingRepository();
+      final home = HomeViewModel(repo);
+      expect(home.visible.any((l) => l.id == 'own1'), isTrue);
+      final before = home.countOf(ListingKind.ilan);
+      home.setCurrentUser('Elif Y.');
+      expect(home.visible.any((l) => l.ownerName == 'Elif Y.'), isFalse);
+      expect(home.countOf(ListingKind.ilan), before - 1);
+      home.setCurrentUser(null);
+      expect(home.visible.any((l) => l.id == 'own1'), isTrue);
+      home.dispose();
+    });
+
+    test(
+      '"İlanlarım" yalnızca kendi kayıtlarını, en yeni önde listeler',
+      () async {
+        final repo = MockListingRepository();
+        final vm = MyListingsViewModel(repo, 'Elif Y.');
+        expect(vm.of(ListingKind.ilan).map((l) => l.id), ['own1']);
+        expect(vm.of(ListingKind.ihtiyac), isEmpty);
+        expect(vm.responseCount('own1'), 2);
+        final creator = ilanVm(repo);
+        fillIlan(creator);
+        final created = await creator.publish();
+        await Future<void>.delayed(Duration.zero);
+        expect(vm.of(ListingKind.ilan).first.id, created!.id);
+        vm.setKind(ListingKind.ihtiyac);
+        expect(vm.visible, isEmpty);
+        vm.dispose();
+      },
+    );
   });
 
   group('Tarih seç sheet (3.05)', () {
@@ -261,6 +317,20 @@ void main() {
       await tester.pumpAndSettle();
     }
 
+    Future<void> openMyListings(WidgetTester tester) async {
+      await tester.tap(find.byIcon(LucideIcons.user));
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.text('İhtiyaçlarım ve ilanlarım'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, -150));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('İhtiyaçlarım ve ilanlarım'));
+      await tester.pumpAndSettle();
+    }
+
     final formScroll = find.descendant(
       of: find.byType(CreateListingPage),
       matching: find.byType(Scrollable),
@@ -351,11 +421,11 @@ void main() {
 
         await tester.tap(find.text('Ana sayfaya dön'));
         await tester.pumpAndSettle();
-        final top = tester.getTopLeft(find.text('Fizik 1 soru bankası')).dy;
-        final second = tester
-            .getTopLeft(find.text('Casio fx-991EX hesap makinesi'))
-            .dy;
-        expect(top, lessThan(second));
+        // Kendi ilanım Ana Sayfa'da görünmez; "İlanlarım" listesinde en üsttedir.
+        expect(find.text('Fizik 1 soru bankası'), findsNothing);
+        await openMyListings(tester);
+        expect(find.text('İlanlarım · 2'), findsOneWidget);
+        expect(find.text('Fizik 1 soru bankası'), findsNWidgets(2));
       },
     );
 
@@ -416,6 +486,56 @@ void main() {
       },
     );
 
+    testWidgets('fotoğraf: kamera ve galeri seçilen yolu ekler, X kaldırır', (
+      tester,
+    ) async {
+      await pumpApp(tester);
+      await signIn(tester);
+      await openForm(tester);
+      await tester.tap(find.byKey(const Key('photo-add')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('photo-camera')));
+      await tester.pumpAndSettle();
+      expect(picker.asked, [PhotoSource.camera]);
+      expect(find.byKey(const Key('photo-0')), findsOneWidget);
+
+      picker.result = '/tmp/b.jpg';
+      await tester.tap(find.byKey(const Key('photo-add')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('photo-gallery')));
+      await tester.pumpAndSettle();
+      expect(picker.asked.last, PhotoSource.gallery);
+      expect(find.byKey(const Key('photo-1')), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('photo-remove-0')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('photo-1')), findsNothing);
+      expect(find.byKey(const Key('photo-0')), findsOneWidget);
+    });
+
+    testWidgets('fotoğraf: vazgeçilirse eklenmez; hata olursa uyarı çıkar', (
+      tester,
+    ) async {
+      await pumpApp(tester);
+      await signIn(tester);
+      await openForm(tester);
+      picker.result = null; // kullanıcı seçmeden döndü
+      await tester.tap(find.byKey(const Key('photo-add')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('photo-gallery')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('photo-0')), findsNothing);
+
+      picker.error = true; // izin reddedildi
+      await tester.tap(find.byKey(const Key('photo-add')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('photo-camera')));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 600));
+      expect(find.byKey(const Key('photo-0')), findsNothing);
+      expect(find.textContaining('Fotoğraf eklenemedi'), findsOneWidget);
+    });
+
     testWidgets(
       'çıkış: değişiklik varsa onay sorulur (3.03), Vazgeç formda bırakır',
       (tester) async {
@@ -451,12 +571,10 @@ void main() {
       (tester) async {
         await pumpApp(tester);
         await signIn(tester);
-        await tester.scrollUntilVisible(
-          find.text('Fizik 1 soru bankası'),
-          300,
-          scrollable: find.byType(Scrollable).first,
-        );
-        await tester.tap(find.text('Fizik 1 soru bankası'));
+        // Ana Sayfa'da kendi ilanım yok; Profil'deki listeden açılır.
+        expect(find.text('Fizik 1 soru bankası'), findsNothing);
+        await openMyListings(tester);
+        await tester.tap(find.byKey(const Key('own-own1')));
         await tester.pumpAndSettle();
         expect(find.text('İlanım'), findsOneWidget);
         expect(find.text('YAYINDA'), findsOneWidget);

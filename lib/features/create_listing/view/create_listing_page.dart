@@ -10,6 +10,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../core/utils/labels.dart';
+import '../../../core/utils/photo_picker.dart';
 import '../../../core/widgets/app_buttons.dart';
 import '../../../core/widgets/app_checkbox.dart';
 import '../../../core/widgets/app_segmented_control.dart';
@@ -405,7 +406,24 @@ class _FormView extends StatelessWidget {
   }
 }
 
-/// 3.02 · Fotoğraflar: "Ekle" kutusu ve eklenen (yer tutucu) fotoğraflar.
+/// 3.04 · Kaynağı sorar, fotoğrafı alır ve forma ekler. İzin verilmezse ya da
+/// cihaz hata verirse SnackBar gösterir; vazgeçilirse sessizce döner.
+Future<void> _addPhoto(BuildContext context, CreateListingViewModel vm) async {
+  final l = AppLocalizations.of(context);
+  final messenger = ScaffoldMessenger.of(context);
+  final source = await showPhotoSheet(context);
+  if (source == null) return;
+  try {
+    final path = await PhotoPicker.current.pick(source);
+    if (path != null) vm.addPhoto(path);
+  } catch (_) {
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(l.photoFailed)));
+  }
+}
+
+/// 3.02 · Fotoğraflar: "Ekle" kutusu ve eklenen fotoğraflar.
 class _Photos extends StatelessWidget {
   const _Photos({required this.vm});
 
@@ -423,10 +441,7 @@ class _Photos extends StatelessWidget {
           InkWell(
             key: const Key('photo-add'),
             borderRadius: AppRadius.thumbR,
-            onTap: () async {
-              final picked = await showPhotoSheet(context);
-              if (picked) vm.addPhoto();
-            },
+            onTap: () => _addPhoto(context, vm),
             child: DashedBox(
               size: AppSizes.photoTile,
               child: Column(
@@ -453,18 +468,10 @@ class _Photos extends StatelessWidget {
             child: Stack(
               clipBehavior: Clip.none,
               children: [
-                Container(
-                  width: AppSizes.photoTile,
-                  height: AppSizes.photoTile,
-                  decoration: BoxDecoration(
-                    color: c.infoBg,
-                    borderRadius: AppRadius.thumbR,
-                  ),
-                  child: Icon(
-                    LucideIcons.image,
-                    size: AppSizes.iconAppBar + 2,
-                    color: c.primary,
-                  ),
+                PhotoThumb(
+                  key: Key('photo-$i'),
+                  path: vm.photos[i],
+                  size: AppSizes.photoTile,
                 ),
                 Positioned(
                   top: -AppSpacing.md,
@@ -474,7 +481,7 @@ class _Photos extends StatelessWidget {
                     icon: LucideIcons.x,
                     tooltip: l.photoRemove,
                     size: AppSizes.iconRow,
-                    onPressed: vm.removePhoto,
+                    onPressed: () => vm.removePhotoAt(i),
                   ),
                 ),
               ],

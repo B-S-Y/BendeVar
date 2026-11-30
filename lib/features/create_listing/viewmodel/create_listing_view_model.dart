@@ -30,7 +30,7 @@ class CreateListingViewModel extends ChangeNotifier {
       to = e.availableTo;
       maxLoanText = e.maxLoanDays?.toString() ?? '';
       pickupPlace = e.pickupPlace;
-      photoCount = e.photoCount;
+      photos = [...e.photos];
       selectedCommunityIds = {...e.sharedCommunityIds};
     }
     _selectSchoolByDefault();
@@ -80,7 +80,8 @@ class CreateListingViewModel extends ChangeNotifier {
   DateTime? to;
   String maxLoanText = '';
   String pickupPlace = '';
-  int photoCount = 0;
+  List<String> photos = [];
+  int get photoCount => photos.length;
   Set<String> selectedCommunityIds = {};
 
   bool _submitted = false;
@@ -171,15 +172,15 @@ class CreateListingViewModel extends ChangeNotifier {
     to = end;
   });
 
-  /// 3.04 · Fotoğraf ekler (MVP'de yer tutucu); sınır [maxPhotos].
-  void addPhoto() {
+  /// 3.04 · Seçilen/çekilen fotoğrafın yolunu ekler; sınır [maxPhotos].
+  void addPhoto(String path) {
     if (photoCount >= maxPhotos) return;
-    _touch(() => photoCount++);
+    _touch(() => photos.add(path));
   }
 
-  void removePhoto() {
-    if (photoCount == 0) return;
-    _touch(() => photoCount--);
+  void removePhotoAt(int index) {
+    if (index < 0 || index >= photos.length) return;
+    _touch(() => photos.removeAt(index));
   }
 
   void toggleCommunity(String id) => _touch(() {
@@ -241,7 +242,7 @@ class CreateListingViewModel extends ChangeNotifier {
       urgency: isIlan ? null : urgency,
       maxLoanDays: isIlan ? _maxLoanDays : null,
       pickupPlace: pickupPlace.trim(),
-      photoCount: isIlan ? photoCount : 0,
+      photos: isIlan ? List.of(photos) : const [],
       sharedCommunityIds: selectedCommunityIds.toList(),
       communityShort: _primaryCommunityShort,
       ownerName: ownerName,
@@ -264,7 +265,7 @@ class CreateListingViewModel extends ChangeNotifier {
     maxLoanDays: isIlan ? _maxLoanDays : null,
     clearMaxLoanDays: !isIlan || _maxLoanDays == null,
     pickupPlace: pickupPlace.trim(),
-    photoCount: isIlan ? photoCount : 0,
+    photos: isIlan ? List.of(photos) : const [],
     sharedCommunityIds: selectedCommunityIds.toList(),
     communityShort: _primaryCommunityShort,
   );

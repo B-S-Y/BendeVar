@@ -1430,4 +1430,27 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get statusOpen => 'Açık';
+
+  @override
+  String get photoFailed =>
+      'Fotoğraf eklenemedi. Kamera ya da galeri izinlerini kontrol edip tekrar dene.';
+
+  @override
+  String get myListingsTab => 'İlanlarım';
+
+  @override
+  String get myNeedsTab => 'İhtiyaçlarım';
+
+  @override
+  String get emptyMyListings =>
+      'Henüz ilanın yok. Alt menüdeki logodan \"Bende var\" diyerek ilan verebilirsin.';
+
+  @override
+  String get emptyMyNeeds =>
+      'Henüz ihtiyacın yok. Alt menüdeki logodan \"İhtiyacım var\" diyerek ihtiyaç oluşturabilirsin.';
+
+  @override
+  String responseCount(int n) {
+    return '$n yanıt';
+  }
 }

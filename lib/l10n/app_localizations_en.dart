@@ -1463,4 +1463,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get statusOpen => 'Open';
+
+  @override
+  String get photoFailed =>
+      'Couldn\'t add the photo. Check the camera or gallery permissions and try again.';
+
+  @override
+  String get myListingsTab => 'My listings';
+
+  @override
+  String get myNeedsTab => 'My needs';
+
+  @override
+  String get emptyMyListings =>
+      'You have no listings yet. Tap the logo in the bottom bar and choose \"I have it\" to post one.';
+
+  @override
+  String get emptyMyNeeds =>
+      'You have no needs yet. Tap the logo in the bottom bar and choose \"I need it\" to post one.';
+
+  @override
+  String responseCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n responses',
+      one: '1 response',
+    );
+    return '$_temp0';
+  }
 }

@@ -22,7 +22,9 @@ import '../features/auth/view/signup_sent_page.dart';
 import '../features/auth/view/welcome_page.dart';
 import '../features/auth/viewmodel/auth_view_model.dart';
 import '../features/create_listing/view/create_listing_page.dart';
+import '../features/create_listing/view/my_listings_page.dart';
 import '../features/create_listing/view/owner_listing_page.dart';
+import '../features/create_listing/viewmodel/my_listings_view_model.dart';
 import '../features/create_listing/viewmodel/owner_listing_view_model.dart';
 import '../features/create_listing/view/published_page.dart';
 import '../features/create_listing/viewmodel/create_listing_view_model.dart';
@@ -344,6 +346,15 @@ GoRouter buildRouter(AppDependencies deps, AuthViewModel auth) {
             child: const CreateListingPage(),
           );
         },
+      ),
+      GoRoute(
+        path: '/my-listings',
+        parentNavigatorKey: rootKey,
+        builder: (context, state) => ChangeNotifierProvider(
+          create: (_) =>
+              MyListingsViewModel(deps.listings, auth.user?.shortName ?? ''),
+          child: const MyListingsPage(),
+        ),
       ),
       GoRoute(
         path: '/published/:id',

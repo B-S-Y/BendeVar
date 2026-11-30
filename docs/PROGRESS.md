@@ -137,9 +137,11 @@ flutter create (minSdk 23), Inter TTF, logo, açık+koyu tema token'ları, Theme
 - Sahibin görünümü (3.14/3.15): yanıt verenler, Düzenle (aynı form), kaydedildi bandı, yayından kaldır onayı.
 - Testler: `test/create_listing_test.dart` (VM, tarih sheet'i, tam akış, hata, ihtiyaç, çıkış onayı, sahip görünümü).
 
+- Kendi ilan/ihtiyaçlarım: Ana Sayfa'dan gizlendi, Profil → "İhtiyaçlarım ve ilanlarım" sayfasında (`/my-listings`).
+
 **Bekleyenler**
 1. 3.08–3.10 İlanlarda ara (Ana Sayfa araması/filtresiyle çakışma; giriş noktası kararı).
-2. Gerçek fotoğraf seçimi (paket onayı gerekir), gerçek bildirim ve yanıt kartından sohbete geçiş.
+2. Fotoğrafların bulutta saklanması: Firebase ileride eklenecek; Storage Blaze (ücretli) gerektirdiği için Spark'ta seçenekler: küçültülmüş görseli Firestore belgesine base64 koymak (1 MB sınırı, en çok 5 küçük fotoğraf) ya da ücretsiz harici barındırma. Şimdilik yerel yol (`Listing.photos`). Gerçek bildirim ve yanıt kartından sohbete geçiş.
 3. Firebase: `update/unpublish/responsesFor` metodları da `FirebaseListingRepository`'de yazılmalı.
 
 **Bilinenler**

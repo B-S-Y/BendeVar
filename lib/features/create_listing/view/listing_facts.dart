@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -37,19 +39,21 @@ class ListingHeader extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Container(
-          height: AppSizes.thumb * 2 + AppSpacing.md,
-          width: double.infinity,
-          decoration: BoxDecoration(
-            color: c.disabledBg,
+        if (isIlan &&
+            listing.photos.isNotEmpty &&
+            listing.photos.first.isNotEmpty)
+          ClipRRect(
             borderRadius: AppRadius.cardLargeR,
-          ),
-          child: Icon(
-            isIlan ? listingIcon(listing) : LucideIcons.search,
-            size: AppSizes.avatarLg - AppSpacing.sm,
-            color: c.silver,
-          ),
-        ),
+            child: Image.file(
+              File(listing.photos.first),
+              height: AppSizes.thumb * 2 + AppSpacing.md,
+              width: double.infinity,
+              fit: BoxFit.cover,
+              errorBuilder: (_, _, _) => _Placeholder(listing: listing),
+            ),
+          )
+        else
+          _Placeholder(listing: listing),
         const SizedBox(height: AppSpacing.md),
         Row(
           children: [
@@ -169,6 +173,32 @@ class ListingFacts extends StatelessWidget {
             ),
           ),
       ],
+    );
+  }
+}
+
+class _Placeholder extends StatelessWidget {
+  const _Placeholder({required this.listing});
+
+  final Listing listing;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Container(
+      height: AppSizes.thumb * 2 + AppSpacing.md,
+      width: double.infinity,
+      decoration: BoxDecoration(
+        color: c.disabledBg,
+        borderRadius: AppRadius.cardLargeR,
+      ),
+      child: Icon(
+        listing.kind == ListingKind.ilan
+            ? listingIcon(listing)
+            : LucideIcons.search,
+        size: AppSizes.avatarLg - AppSpacing.sm,
+        color: c.silver,
+      ),
     );
   }
 }

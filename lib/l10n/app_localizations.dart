@@ -2719,6 +2719,42 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Açık'**
   String get statusOpen;
+
+  /// No description provided for @photoFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraf eklenemedi. Kamera ya da galeri izinlerini kontrol edip tekrar dene.'**
+  String get photoFailed;
+
+  /// No description provided for @myListingsTab.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlanlarım'**
+  String get myListingsTab;
+
+  /// No description provided for @myNeedsTab.
+  ///
+  /// In tr, this message translates to:
+  /// **'İhtiyaçlarım'**
+  String get myNeedsTab;
+
+  /// No description provided for @emptyMyListings.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz ilanın yok. Alt menüdeki logodan \"Bende var\" diyerek ilan verebilirsin.'**
+  String get emptyMyListings;
+
+  /// No description provided for @emptyMyNeeds.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz ihtiyacın yok. Alt menüdeki logodan \"İhtiyacım var\" diyerek ihtiyaç oluşturabilirsin.'**
+  String get emptyMyNeeds;
+
+  /// No description provided for @responseCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{n} yanıt'**
+  String responseCount(int n);
 }
 
 class _AppLocalizationsDelegate

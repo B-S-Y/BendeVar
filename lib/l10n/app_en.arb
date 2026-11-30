@@ -669,5 +669,18 @@
     }
   },
   "editSavedPlain": "Changes saved.",
-  "statusOpen": "Open"
+  "statusOpen": "Open",
+  "photoFailed": "Couldn't add the photo. Check the camera or gallery permissions and try again.",
+  "myListingsTab": "My listings",
+  "myNeedsTab": "My needs",
+  "emptyMyListings": "You have no listings yet. Tap the logo in the bottom bar and choose \"I have it\" to post one.",
+  "emptyMyNeeds": "You have no needs yet. Tap the logo in the bottom bar and choose \"I need it\" to post one.",
+  "responseCount": "{n, plural, =1{1 response} other{{n} responses}}",
+  "@responseCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -254,7 +254,6 @@ class CommunityViewModel extends ChangeNotifier {
     required String name,
     required String description,
     required CommunityVisibility visibility,
-    String iconKey = kDefaultCommunityIcon,
   }) async {
     _busy = true;
     notifyListeners();
@@ -267,7 +266,6 @@ class CommunityViewModel extends ChangeNotifier {
         name: name,
         description: description,
         visibility: visibility,
-        iconKey: iconKey,
       );
       await _reload();
       _highlightedId = info.id;

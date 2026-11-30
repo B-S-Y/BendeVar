@@ -206,7 +206,7 @@ class Listing {
 }
 
 /// 3.14 / 3.15 · Sahibin görünümünde "İhtiyacım Var" / "Bende Var" diyenler.
-enum ResponseStatus { pending }
+enum ListingResponseStatus { pending }
 
 class ListingResponse {
   const ListingResponse({
@@ -214,14 +214,14 @@ class ListingResponse {
     required this.name,
     required this.text,
     required this.at,
-    this.status = ResponseStatus.pending,
+    this.status = ListingResponseStatus.pending,
   });
 
   final String id;
   final String name;
   final String text;
   final DateTime at;
-  final ResponseStatus status;
+  final ListingResponseStatus status;
 }
 
 enum MessageKind { text, response }

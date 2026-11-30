@@ -1298,12 +1298,6 @@ abstract class AppLocalizations {
   /// **'Verdiklerim'**
   String get lent;
 
-  /// No description provided for @myListingsAndNeeds.
-  ///
-  /// In tr, this message translates to:
-  /// **'İhtiyaçlarım ve ilanlarım'**
-  String get myListingsAndNeeds;
-
   /// No description provided for @themeAndLanguage.
   ///
   /// In tr, this message translates to:
@@ -2060,12 +2054,6 @@ abstract class AppLocalizations {
   /// **'Bu ad zaten kullanılıyor.'**
   String get communityNameTaken;
 
-  /// No description provided for @communityIconLabel.
-  ///
-  /// In tr, this message translates to:
-  /// **'Simge'**
-  String get communityIconLabel;
-
   /// No description provided for @communityCreateSubmit.
   ///
   /// In tr, this message translates to:
@@ -2359,6 +2347,726 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'destek@bendevar.app'**
   String get helpContactEmail;
+
+  /// No description provided for @profileVerified.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kurum e-postası doğrulandı'**
+  String get profileVerified;
+
+  /// No description provided for @profileSeeAll.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tümünü gör'**
+  String get profileSeeAll;
+
+  /// No description provided for @profileMenuNeeds.
+  ///
+  /// In tr, this message translates to:
+  /// **'İhtiyaçlarım ve karşılıklar'**
+  String get profileMenuNeeds;
+
+  /// No description provided for @profileMenuHistory.
+  ///
+  /// In tr, this message translates to:
+  /// **'İşlem geçmişi'**
+  String get profileMenuHistory;
+
+  /// No description provided for @profileMessage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mesaj'**
+  String get profileMessage;
+
+  /// No description provided for @profileEditTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Profili düzenle'**
+  String get profileEditTitle;
+
+  /// No description provided for @profileChangePhoto.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğrafı değiştir'**
+  String get profileChangePhoto;
+
+  /// No description provided for @profileDepartment.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bölüm'**
+  String get profileDepartment;
+
+  /// No description provided for @profileBio.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kısa biyografi'**
+  String get profileBio;
+
+  /// No description provided for @profileBioCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} / {max}'**
+  String profileBioCount(int count, int max);
+
+  /// No description provided for @profileDeliveryPoints.
+  ///
+  /// In tr, this message translates to:
+  /// **'Teslim noktaları'**
+  String get profileDeliveryPoints;
+
+  /// No description provided for @profileNameRequired.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adını yaz.'**
+  String get profileNameRequired;
+
+  /// No description provided for @profileSaved.
+  ///
+  /// In tr, this message translates to:
+  /// **'Profilin güncellendi.'**
+  String get profileSaved;
+
+  /// No description provided for @reviewsTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Değerlendirmelerim'**
+  String get reviewsTitle;
+
+  /// No description provided for @reviewCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{n} değerlendirme'**
+  String reviewCount(int n);
+
+  /// No description provided for @reviewLent.
+  ///
+  /// In tr, this message translates to:
+  /// **'{item} ödünç verdi'**
+  String reviewLent(String item);
+
+  /// No description provided for @reviewBorrowed.
+  ///
+  /// In tr, this message translates to:
+  /// **'{item} ödünç aldı'**
+  String reviewBorrowed(String item);
+
+  /// No description provided for @tagOnTime.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zamanında iade'**
+  String get tagOnTime;
+
+  /// No description provided for @tagCareful.
+  ///
+  /// In tr, this message translates to:
+  /// **'Özenli'**
+  String get tagCareful;
+
+  /// No description provided for @tagGoodCommunication.
+  ///
+  /// In tr, this message translates to:
+  /// **'İletişimi iyi'**
+  String get tagGoodCommunication;
+
+  /// No description provided for @tagClean.
+  ///
+  /// In tr, this message translates to:
+  /// **'Eşya temizdi'**
+  String get tagClean;
+
+  /// No description provided for @profileTransactions.
+  ///
+  /// In tr, this message translates to:
+  /// **'{n} işlem'**
+  String profileTransactions(int n);
+
+  /// No description provided for @publicTabItems.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlanları'**
+  String get publicTabItems;
+
+  /// No description provided for @publicTabNeeds.
+  ///
+  /// In tr, this message translates to:
+  /// **'İhtiyaçları'**
+  String get publicTabNeeds;
+
+  /// No description provided for @publicTabReviews.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yorumlar'**
+  String get publicTabReviews;
+
+  /// No description provided for @publicDailyPrice.
+  ///
+  /// In tr, this message translates to:
+  /// **'günlük {price}'**
+  String publicDailyPrice(String price);
+
+  /// No description provided for @publicHaveIt.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bende var'**
+  String get publicHaveIt;
+
+  /// No description provided for @publicNoItems.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz ilanı yok.'**
+  String get publicNoItems;
+
+  /// No description provided for @publicNoNeeds.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açık ihtiyacı yok.'**
+  String get publicNoNeeds;
+
+  /// No description provided for @profileReportUser.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şikâyet et'**
+  String get profileReportUser;
+
+  /// No description provided for @profileBlockUser.
+  ///
+  /// In tr, this message translates to:
+  /// **'Engelle'**
+  String get profileBlockUser;
+
+  /// No description provided for @loansEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Burada gösterilecek ödünç yok.'**
+  String get loansEmpty;
+
+  /// No description provided for @loansNothingToScan.
+  ///
+  /// In tr, this message translates to:
+  /// **'Teslim bekleyen eşya yok.'**
+  String get loansNothingToScan;
+
+  /// No description provided for @dealHandover.
+  ///
+  /// In tr, this message translates to:
+  /// **'Teslim'**
+  String get dealHandover;
+
+  /// No description provided for @dealTakeBack.
+  ///
+  /// In tr, this message translates to:
+  /// **'İade al'**
+  String get dealTakeBack;
+
+  /// No description provided for @dealDueToday.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün iade'**
+  String get dealDueToday;
+
+  /// No description provided for @dealCompleted.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tamamlandı'**
+  String get dealCompleted;
+
+  /// No description provided for @dealCancelled.
+  ///
+  /// In tr, this message translates to:
+  /// **'İptal'**
+  String get dealCancelled;
+
+  /// No description provided for @dealCancelledBefore.
+  ///
+  /// In tr, this message translates to:
+  /// **'Teslimden önce'**
+  String get dealCancelledBefore;
+
+  /// No description provided for @earlyReturnWhen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ne zaman?'**
+  String get earlyReturnWhen;
+
+  /// No description provided for @earlyReturnWhere.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nerede?'**
+  String get earlyReturnWhere;
+
+  /// No description provided for @earlyReturnOther.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başka zaman'**
+  String get earlyReturnOther;
+
+  /// No description provided for @earlyReturnSentSnack.
+  ///
+  /// In tr, this message translates to:
+  /// **'Erken iade isteği gönderildi.'**
+  String get earlyReturnSentSnack;
+
+  /// No description provided for @earlyReturnRequest.
+  ///
+  /// In tr, this message translates to:
+  /// **'Erken iade isteği'**
+  String get earlyReturnRequest;
+
+  /// No description provided for @earlyReturnSent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Erken iade isteğin gönderildi'**
+  String get earlyReturnSent;
+
+  /// No description provided for @earlyReturnAccept.
+  ///
+  /// In tr, this message translates to:
+  /// **'Erken iadeyi kabul et'**
+  String get earlyReturnAccept;
+
+  /// No description provided for @earlyReturnReject.
+  ///
+  /// In tr, this message translates to:
+  /// **'Erken iadeyi reddet'**
+  String get earlyReturnReject;
+
+  /// No description provided for @earlyReturnAccepted.
+  ///
+  /// In tr, this message translates to:
+  /// **'Erken iade kabul edildi.'**
+  String get earlyReturnAccepted;
+
+  /// No description provided for @earlyReturnRejected.
+  ///
+  /// In tr, this message translates to:
+  /// **'Erken iade reddedildi.'**
+  String get earlyReturnRejected;
+
+  /// No description provided for @dealDetailTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'İşlem detayı'**
+  String get dealDetailTitle;
+
+  /// No description provided for @dealDetailShort.
+  ///
+  /// In tr, this message translates to:
+  /// **'Detay'**
+  String get dealDetailShort;
+
+  /// No description provided for @dealNotFound.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu işlem bulunamadı.'**
+  String get dealNotFound;
+
+  /// No description provided for @dealRoleBorrowed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödünç aldın · {name}'**
+  String dealRoleBorrowed(String name);
+
+  /// No description provided for @dealRoleBorrowing.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödünç alıyorsun · {name}'**
+  String dealRoleBorrowing(String name);
+
+  /// No description provided for @dealRoleLent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödünç verdin · {name}'**
+  String dealRoleLent(String name);
+
+  /// No description provided for @dealRoleLending.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödünç veriyorsun · {name}'**
+  String dealRoleLending(String name);
+
+  /// No description provided for @dealLateDays.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gecikti · {n} gün'**
+  String dealLateDays(int n);
+
+  /// No description provided for @dealOnLoanDaysLeft.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödünçte · {n} gün kaldı'**
+  String dealOnLoanDaysLeft(int n);
+
+  /// No description provided for @dealOverdueBanner.
+  ///
+  /// In tr, this message translates to:
+  /// **'İade tarihi geçti'**
+  String get dealOverdueBanner;
+
+  /// No description provided for @dealDays.
+  ///
+  /// In tr, this message translates to:
+  /// **'{n} gün'**
+  String dealDays(int n);
+
+  /// No description provided for @dealPriceDaily.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günlük {price}'**
+  String dealPriceDaily(String price);
+
+  /// No description provided for @dealPaymentCash.
+  ///
+  /// In tr, this message translates to:
+  /// **'elden'**
+  String get dealPaymentCash;
+
+  /// No description provided for @dealPaymentIban.
+  ///
+  /// In tr, this message translates to:
+  /// **'IBAN'**
+  String get dealPaymentIban;
+
+  /// No description provided for @dealStepAgreed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Anlaşıldı'**
+  String get dealStepAgreed;
+
+  /// No description provided for @dealStepHandover.
+  ///
+  /// In tr, this message translates to:
+  /// **'Teslim'**
+  String get dealStepHandover;
+
+  /// No description provided for @dealStepReceived.
+  ///
+  /// In tr, this message translates to:
+  /// **'Teslim alındı'**
+  String get dealStepReceived;
+
+  /// No description provided for @dealStepGiven.
+  ///
+  /// In tr, this message translates to:
+  /// **'Teslim edildi'**
+  String get dealStepGiven;
+
+  /// No description provided for @dealStepReturn.
+  ///
+  /// In tr, this message translates to:
+  /// **'İade'**
+  String get dealStepReturn;
+
+  /// No description provided for @dealReturnedLate.
+  ///
+  /// In tr, this message translates to:
+  /// **'{n} gün geç'**
+  String dealReturnedLate(int n);
+
+  /// No description provided for @dealReminderOn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hatırlatma açık'**
+  String get dealReminderOn;
+
+  /// No description provided for @dealReminderOff.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hatırlatma kapalı'**
+  String get dealReminderOff;
+
+  /// No description provided for @dealRemind.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hatırlat'**
+  String get dealRemind;
+
+  /// No description provided for @dealReminderSent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hatırlatma gönderildi.'**
+  String get dealReminderSent;
+
+  /// No description provided for @quoted.
+  ///
+  /// In tr, this message translates to:
+  /// **'“{text}”'**
+  String quoted(String text);
+
+  /// No description provided for @reportTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sorun bildir'**
+  String get reportTitle;
+
+  /// No description provided for @issueDamaged.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hasarlı / eksik'**
+  String get issueDamaged;
+
+  /// No description provided for @issueLate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gecikti'**
+  String get issueLate;
+
+  /// No description provided for @issueNoShow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gelmedi'**
+  String get issueNoShow;
+
+  /// No description provided for @issueOther.
+  ///
+  /// In tr, this message translates to:
+  /// **'Diğer'**
+  String get issueOther;
+
+  /// No description provided for @reportDescriptionHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açıklama (isteğe bağlı)'**
+  String get reportDescriptionHint;
+
+  /// No description provided for @reportAddPhoto.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraf ekle'**
+  String get reportAddPhoto;
+
+  /// No description provided for @reportSent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bildirimin alındı.'**
+  String get reportSent;
+
+  /// No description provided for @needsTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'İhtiyaçlarım'**
+  String get needsTitle;
+
+  /// No description provided for @needsOpen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açık'**
+  String get needsOpen;
+
+  /// No description provided for @needsClosed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kapandı'**
+  String get needsClosed;
+
+  /// No description provided for @needsEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Burada gösterilecek ihtiyaç yok.'**
+  String get needsEmpty;
+
+  /// No description provided for @needsResponseCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{n} karşılık'**
+  String needsResponseCount(int n);
+
+  /// No description provided for @needsNoResponses.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz karşılık yok'**
+  String get needsNoResponses;
+
+  /// No description provided for @needsNew.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni'**
+  String get needsNew;
+
+  /// No description provided for @needsNegotiating.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pazarlıkta'**
+  String get needsNegotiating;
+
+  /// No description provided for @needsReject.
+  ///
+  /// In tr, this message translates to:
+  /// **'Reddet'**
+  String get needsReject;
+
+  /// No description provided for @needsNegotiate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mesajla pazarlık'**
+  String get needsNegotiate;
+
+  /// No description provided for @needsAccept.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kabul et'**
+  String get needsAccept;
+
+  /// No description provided for @needsRejected.
+  ///
+  /// In tr, this message translates to:
+  /// **'Karşılık reddedildi.'**
+  String get needsRejected;
+
+  /// No description provided for @needsInChat.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mesajda sürüyor'**
+  String get needsInChat;
+
+  /// No description provided for @needsOpenChat.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aç'**
+  String get needsOpenChat;
+
+  /// No description provided for @agreedTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Anlaştınız!'**
+  String get agreedTitle;
+
+  /// No description provided for @agreedGoDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Detaya git'**
+  String get agreedGoDetail;
+
+  /// No description provided for @historyBorrowed.
+  ///
+  /// In tr, this message translates to:
+  /// **'ödünç aldın'**
+  String get historyBorrowed;
+
+  /// No description provided for @historyLent.
+  ///
+  /// In tr, this message translates to:
+  /// **'ödünç verdin'**
+  String get historyLent;
+
+  /// No description provided for @historyCancelled.
+  ///
+  /// In tr, this message translates to:
+  /// **'iptal'**
+  String get historyCancelled;
+
+  /// No description provided for @historyEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz tamamlanan işlem yok.'**
+  String get historyEmpty;
+
+  /// No description provided for @scanInstruction.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kodu çerçeveye al'**
+  String get scanInstruction;
+
+  /// No description provided for @scanFlash.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fener'**
+  String get scanFlash;
+
+  /// No description provided for @scanSampleHandover.
+  ///
+  /// In tr, this message translates to:
+  /// **'Teslim (örnek)'**
+  String get scanSampleHandover;
+
+  /// No description provided for @scanSampleReturn.
+  ///
+  /// In tr, this message translates to:
+  /// **'İade (örnek)'**
+  String get scanSampleReturn;
+
+  /// No description provided for @codeEnterManually.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kodu elle gir'**
+  String get codeEnterManually;
+
+  /// No description provided for @codeConfirm.
+  ///
+  /// In tr, this message translates to:
+  /// **'Onayla'**
+  String get codeConfirm;
+
+  /// No description provided for @codeDelete.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sil'**
+  String get codeDelete;
+
+  /// No description provided for @codeInvalid.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kod geçersiz. Tekrar dene.'**
+  String get codeInvalid;
+
+  /// No description provided for @codeTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Teslim / iade kodu'**
+  String get codeTitle;
+
+  /// No description provided for @codeExpired.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre doldu'**
+  String get codeExpired;
+
+  /// No description provided for @codeRefresh.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kodu yenile'**
+  String get codeRefresh;
+
+  /// No description provided for @codeHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Karşı taraf okutunca tamamlanır'**
+  String get codeHint;
+
+  /// No description provided for @rateAction.
+  ///
+  /// In tr, this message translates to:
+  /// **'Değerlendir'**
+  String get rateAction;
+
+  /// No description provided for @rateEdit.
+  ///
+  /// In tr, this message translates to:
+  /// **'Değerlendirmeyi düzenle'**
+  String get rateEdit;
+
+  /// No description provided for @rateStars.
+  ///
+  /// In tr, this message translates to:
+  /// **'{n} yıldız'**
+  String rateStars(int n);
+
+  /// No description provided for @rateComment.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yorum'**
+  String get rateComment;
+
+  /// No description provided for @rateCommentHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Deneyimini kısaca yaz'**
+  String get rateCommentHint;
+
+  /// No description provided for @rateSaved.
+  ///
+  /// In tr, this message translates to:
+  /// **'Değerlendirmen kaydedildi.'**
+  String get rateSaved;
 
   /// No description provided for @formErrorBanner.
   ///
@@ -2761,6 +3469,12 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'{n} yanıt'**
   String responseCount(int n);
+
+  /// No description provided for @myPublished.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yayınladıklarım'**
+  String get myPublished;
 }
 
 class _AppLocalizationsDelegate

@@ -278,7 +278,6 @@ class MockCommunityRepository implements CommunityRepository {
   final Map<String, CommunityInfo> _all = {
     'yurt': const CommunityInfo(
       id: 'yurt',
-      iconKey: 'house',
       name: 'Yıldız Yurt Topluluğu',
       description: 'Yurtta kalanlar için ödünç alma ve verme.',
       memberCount: 86,
@@ -287,7 +286,6 @@ class MockCommunityRepository implements CommunityRepository {
     ),
     'kamp': const CommunityInfo(
       id: 'kamp',
-      iconKey: 'bike',
       name: 'Kamp Kulübü',
       description: 'Kamp malzemelerini paylaşan herkes.',
       memberCount: 42,
@@ -295,28 +293,24 @@ class MockCommunityRepository implements CommunityRepository {
     ),
     'yoga': const CommunityInfo(
       id: 'yoga',
-      iconKey: 'users',
       name: 'Yoga ve Esneme',
       memberCount: 18,
       visibility: CommunityVisibility.open,
     ),
     'istanbul': const CommunityInfo(
       id: 'istanbul',
-      iconKey: 'coffee',
       name: 'İstanbul Gezginleri',
       memberCount: 27,
       visibility: CommunityVisibility.open,
     ),
     'acik': const CommunityInfo(
       id: 'acik',
-      iconKey: 'trophy',
       name: 'Açık Hava Sporları',
       memberCount: 33,
       visibility: CommunityVisibility.open,
     ),
     'proje': const CommunityInfo(
       id: 'proje',
-      iconKey: 'laptop',
       name: 'Proje Ekibi',
       memberCount: 6,
       visibility: CommunityVisibility.secret,
@@ -382,7 +376,6 @@ class MockCommunityRepository implements CommunityRepository {
         visibility: CommunityVisibility.schoolOnly,
         schoolId: school.id,
         isSchool: true,
-        iconKey: kSchoolCommunityIcon,
       ),
     );
     if (!_members.containsKey(userId)) {
@@ -479,14 +472,12 @@ class MockCommunityRepository implements CommunityRepository {
     required String name,
     required String description,
     required CommunityVisibility visibility,
-    String iconKey = kDefaultCommunityIcon,
   }) async {
     await Future<void>.delayed(_latency);
     _seq++;
     final id = 'c$_seq';
     _all[id] = CommunityInfo(
       id: id,
-      iconKey: iconKey,
       name: name.trim(),
       description: description.trim(),
       memberCount: 1,

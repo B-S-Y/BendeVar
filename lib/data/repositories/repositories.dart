@@ -106,7 +106,6 @@ abstract class CommunityRepository {
     required String name,
     required String description,
     required CommunityVisibility visibility,
-    String iconKey,
   });
 
   /// 1.16d · Bu ada sahip başka topluluk yoksa true (büyük/küçük harf ve Türkçe

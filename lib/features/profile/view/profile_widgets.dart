@@ -415,20 +415,25 @@ class ProfileInfoChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
+    // Yazı kadar genişlik: Wrap içinde satırı kaplamasın, yan yana dizilsin.
     return Container(
       height: ProfileSizes.chip,
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md + 1),
-      alignment: Alignment.center,
       decoration: BoxDecoration(
         borderRadius: AppRadius.buttonSmallR,
         border: Border.all(color: c.divider, width: AppSizes.borderWidth),
       ),
-      child: Text(
-        label,
-        style: AppTypography.label.copyWith(
-          color: c.textSecondary,
-          fontWeight: FontWeight.w400,
-        ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            label,
+            style: AppTypography.label.copyWith(
+              color: c.textSecondary,
+              fontWeight: FontWeight.w400,
+            ),
+          ),
+        ],
       ),
     );
   }

@@ -5,7 +5,6 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../data/models/models.dart';
 import '../../l10n/app_localizations.dart';
 import '../theme/app_colors.dart';
-import '../utils/text_case.dart';
 import '../theme/app_radius.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_typography.dart';
@@ -192,8 +191,11 @@ class AppAvatar extends StatelessWidget {
           width: size,
           height: size,
           fit: BoxFit.cover,
-          errorBuilder: (_, _, _) =>
-              AppAvatar(initials: initials, tone: tone, size: size),
+          errorBuilder: (_, _, _) => AppAvatar(
+            initials: initials,
+            tone: tone,
+            size: size,
+          ),
         ),
       );
     }
@@ -369,7 +371,7 @@ class SectionLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Text(
-    upperForLocale(text, Localizations.localeOf(context).languageCode),
+    text.toUpperCase(),
     style: AppTypography.section.copyWith(color: context.colors.textSecondary),
   );
 }

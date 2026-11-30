@@ -6,34 +6,19 @@ import '../../l10n/app_localizations.dart';
 class Formatters {
   const Formatters._();
 
-  /// Türkçede "150 ₺" (Figma), diğer dillerde "₺150".
+  /// 150 ₺
   static String money(double amount, String locale) {
-    final digits = amount % 1 == 0 ? 0 : 2;
-    if (locale == 'tr') {
-      final n = NumberFormat.decimalPatternDigits(
-        locale: locale,
-        decimalDigits: digits,
-      ).format(amount);
-      return '$n ₺';
-    }
-    return NumberFormat.currency(
+    final f = NumberFormat.currency(
       locale: locale,
       symbol: '₺',
-      decimalDigits: digits,
-    ).format(amount).replaceAll(' ', ' ');
+      decimalDigits: amount % 1 == 0 ? 0 : 2,
+    );
+    return f.format(amount).replaceAll(' ', ' ');
   }
 
   /// 10 Kas
   static String dayMonth(DateTime d, String locale) =>
       DateFormat('d MMM', locale).format(d);
-
-  /// Aynı ay ise "10–24 Kas", değilse "28 Kas – 3 Ara".
-  static String dayRange(DateTime a, DateTime b, String locale) {
-    if (a.year == b.year && a.month == b.month) {
-      return '${a.day}–${dayMonth(b, locale)}';
-    }
-    return '${dayMonth(a, locale)} – ${dayMonth(b, locale)}';
-  }
 
   /// 14:20
   static String time(DateTime d, String locale) =>

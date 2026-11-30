@@ -11,7 +11,6 @@ import '../utils/formatters.dart';
 import '../utils/labels.dart';
 import '../utils/listing_icons.dart';
 import 'app_buttons.dart';
-import 'photo_image.dart';
 import 'small_widgets.dart';
 
 /// Ana sayfa kartı (Emine · Bileşenler v6). İhtiyaç kartında "Bende Var" düğmesi.
@@ -49,20 +48,14 @@ class ListingCard extends StatelessWidget {
             size: AppSizes.thumb,
             child: Icon(LucideIcons.search, size: 32, color: c.textPrimary),
           )
-        : PhotoImage(
-            path: listing.coverPhoto,
+        : Container(
             width: AppSizes.thumb,
             height: AppSizes.thumb,
-            radius: AppRadius.thumbR,
-            fallback: Container(
-              width: AppSizes.thumb,
-              height: AppSizes.thumb,
-              decoration: BoxDecoration(
-                color: c.disabledBg,
-                borderRadius: AppRadius.thumbR,
-              ),
-              child: Icon(listingIcon(listing), size: 32, color: c.silver),
+            decoration: BoxDecoration(
+              color: c.disabledBg,
+              borderRadius: AppRadius.thumbR,
             ),
+            child: Icon(listingIcon(listing), size: 32, color: c.silver),
           );
 
     final owner = Row(

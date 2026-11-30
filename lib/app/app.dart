@@ -41,7 +41,7 @@ class _BendeVarAppState extends State<BendeVarApp> {
   late final NotificationsViewModel _notifications = NotificationsViewModel(
     widget.deps.notifications,
   );
-  late final ProfileViewModel _profile = ProfileViewModel(widget.deps.profile);
+  late final ProfileViewModel _profile = ProfileViewModel(widget.deps.users);
   late final SettingsViewModel _settings = SettingsViewModel(
     widget.deps.settings,
   );
@@ -57,7 +57,6 @@ class _BendeVarAppState extends State<BendeVarApp> {
     _auth.restore();
     _lastUserId = _auth.user?.id;
     _settings.setUser(_lastUserId);
-    _home.setCurrentUser(_auth.user?.shortName);
     _auth.addListener(_onAuthChanged);
   }
 
@@ -69,7 +68,6 @@ class _BendeVarAppState extends State<BendeVarApp> {
     final id = _auth.user?.id;
     if (id == _lastUserId) return;
     _lastUserId = id;
-    _home.setCurrentUser(_auth.user?.shortName);
     _settings.setUser(id);
     _communities.reset();
   }

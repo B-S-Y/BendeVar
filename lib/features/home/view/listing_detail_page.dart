@@ -11,7 +11,6 @@ import '../../../core/utils/formatters.dart';
 import '../../../core/utils/labels.dart';
 import '../../../core/utils/listing_icons.dart';
 import '../../../core/widgets/app_buttons.dart';
-import '../../../core/widgets/photo_image.dart';
 import '../../../core/widgets/small_widgets.dart';
 import '../../../data/models/models.dart';
 import '../../../l10n/app_localizations.dart';
@@ -112,22 +111,16 @@ class ListingDetailPage extends StatelessWidget {
             child: ListView(
               padding: const EdgeInsets.all(AppSpacing.screen),
               children: [
-                PhotoImage(
-                  path: item.coverPhoto,
+                Container(
                   height: AppSizes.thumb * 2 + AppSpacing.md,
-                  width: double.infinity,
-                  radius: AppRadius.cardLargeR,
-                  fallback: Container(
-                    height: AppSizes.thumb * 2 + AppSpacing.md,
-                    decoration: BoxDecoration(
-                      color: c.disabledBg,
-                      borderRadius: AppRadius.cardLargeR,
-                    ),
-                    child: Icon(
-                      isIlan ? listingIcon(item) : LucideIcons.search,
-                      size: AppSizes.avatarLg - AppSpacing.sm,
-                      color: c.silver,
-                    ),
+                  decoration: BoxDecoration(
+                    color: c.disabledBg,
+                    borderRadius: AppRadius.cardLargeR,
+                  ),
+                  child: Icon(
+                    isIlan ? listingIcon(item) : LucideIcons.search,
+                    size: AppSizes.avatarLg - AppSpacing.sm,
+                    color: c.silver,
                   ),
                 ),
                 const SizedBox(height: AppSpacing.md),

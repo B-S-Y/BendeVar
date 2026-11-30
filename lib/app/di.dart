@@ -1,6 +1,4 @@
-import '../data/mock/mock_profile_repository.dart';
 import '../data/mock/mock_repositories.dart';
-import '../data/repositories/profile_repository.dart';
 import '../data/repositories/repositories.dart';
 
 /// Bağımlılık kurulumu. Mock'tan Firebase'e geçiş: aşağıdaki satırlarda
@@ -14,7 +12,6 @@ class AppDependencies {
     UserRepository? users,
     CommunityRepository? communities,
     SettingsRepository? settings,
-    ProfileRepository? profile,
   }) : auth = auth ?? MockAuthRepository(),
        listings = listings ?? MockListingRepository(),
        chats = chats ?? MockChatRepository(),
@@ -22,8 +19,7 @@ class AppDependencies {
        users = users ?? MockUserRepository(),
        communities =
            communities ?? MockCommunityRepository(seedDemoMembership: true),
-       settings = settings ?? MockSettingsRepository(),
-       profile = profile ?? MockProfileRepository();
+       settings = settings ?? MockSettingsRepository();
 
   final AuthRepository auth;
   final ListingRepository listings;
@@ -32,5 +28,4 @@ class AppDependencies {
   final UserRepository users;
   final CommunityRepository communities;
   final SettingsRepository settings;
-  final ProfileRepository profile;
 }

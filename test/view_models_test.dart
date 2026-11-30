@@ -2,6 +2,7 @@ import 'package:bende_var/data/mock/mock_repositories.dart';
 import 'package:bende_var/data/models/models.dart';
 import 'package:bende_var/data/repositories/repositories.dart';
 import 'package:bende_var/features/auth/viewmodel/auth_view_model.dart';
+import 'package:bende_var/features/create_listing/viewmodel/create_listing_view_model.dart';
 import 'package:bende_var/features/home/viewmodel/home_view_model.dart';
 import 'package:bende_var/features/messages/viewmodel/messages_view_models.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -250,10 +251,8 @@ void main() {
     test('satılan ilan Ana Sayfa\'da yok, favorilerde var', () {
       expect(vm.visible.any((l) => l.id == 'l8'), isFalse);
       expect(vm.favorites(ListingKind.ilan).single.isSold, isTrue);
-      expect(
-        vm.activeCountIn('YTÜ'),
-        vm.countOf(ListingKind.ilan) + vm.countOf(ListingKind.ihtiyac),
-      );
+      expect(vm.activeCountIn('YTÜ'), vm.countOf(ListingKind.ilan) +
+          vm.countOf(ListingKind.ihtiyac));
     });
 
     test('topluluk seçimi iki ekranda ortak; başka toplulukta ilan yok', () {
@@ -264,6 +263,71 @@ void main() {
       vm.selectCommunity();
       expect(vm.communityName, isNull);
       expect(vm.visible, isNotEmpty);
+    });
+  });
+
+  group('CreateListingViewModel', () {
+    test('boş form yayınlanmaz, hata gösterilir', () async {
+      final repo = MockListingRepository();
+      final vm = CreateListingViewModel(
+        kind: ListingKind.ilan,
+        repo: repo,
+        ownerName: 'Elif Y.',
+      );
+      expect(await vm.publish(), isNull);
+      expect(vm.titleError, isNotNull);
+      expect(vm.categoryError, isTrue);
+      expect(vm.conditionError, isTrue);
+      expect(vm.datesError, isTrue);
+    });
+
+    test('geçerli ilan yayınlanır ve listenin en üstüne eklenir', () async {
+      final repo = MockListingRepository();
+      final vm =
+          CreateListingViewModel(
+              kind: ListingKind.ilan,
+              repo: repo,
+              ownerName: 'Elif Y.',
+            )
+            ..setTitle('Fizik 1 soru bankası')
+            ..setCategory(ListingCategory.book)
+            ..setCondition(ListingCondition.lightlyUsed)
+            ..setFrom(DateTime(2026, 11, 10))
+            ..setTo(DateTime(2026, 11, 24));
+      final listing = await vm.publish();
+      expect(listing, isNotNull);
+      expect(repo.current.first.id, listing!.id);
+      expect(repo.current.first.title, 'Fizik 1 soru bankası');
+    });
+
+    test('ihtiyaçta ücretli seçilip tutar girilmezse yayınlanmaz', () async {
+      final vm =
+          CreateListingViewModel(
+              kind: ListingKind.ihtiyac,
+              repo: MockListingRepository(),
+              ownerName: 'Elif Y.',
+            )
+            ..setTitle('Calculus')
+            ..setCategory(ListingCategory.book)
+            ..setFrom(DateTime(2026, 12, 1))
+            ..setTo(DateTime(2026, 12, 14))
+            ..setPaid(true);
+      expect(await vm.publish(), isNull);
+      expect(vm.priceError, isTrue);
+      vm.setPriceText('30');
+      expect(await vm.publish(), isNotNull);
+    });
+
+    test('bitiş tarihi başlangıçtan önce olamaz', () {
+      final vm =
+          CreateListingViewModel(
+              kind: ListingKind.ihtiyac,
+              repo: MockListingRepository(),
+              ownerName: 'x',
+            )
+            ..setFrom(DateTime(2026, 12, 10))
+            ..setTo(DateTime(2026, 12, 1));
+      expect(vm.isValid, isFalse);
     });
   });
 

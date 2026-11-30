@@ -544,12 +544,7 @@ class MockCommunityRepository implements CommunityRepository {
 }
 
 class MockListingRepository implements ListingRepository {
-  /// [failPublish]: 3.06a / 3.12a "Yayınlanamadı" durumunu denemek için ilk
-  /// [failPublish] yayın denemesi hata verir.
-  MockListingRepository({this.failPublish = 0})
-    : _items = seedListings().map(_withAvatar).toList();
-
-  int failPublish;
+  MockListingRepository() : _items = seedListings().map(_withAvatar).toList();
 
   /// Örnek kişilerin profil resmi (yeni ilanlarda da).
   static Listing _withAvatar(Listing l) => l.ownerAvatar != null
@@ -587,38 +582,10 @@ class MockListingRepository implements ListingRepository {
   @override
   Future<Listing> add(Listing listing) async {
     await Future<void>.delayed(_latency);
-    if (failPublish > 0) {
-      failPublish--;
-      throw const PublishException();
-    }
     _items.insert(0, _withAvatar(listing));
     _emit();
     return listing;
   }
-
-  @override
-  Future<Listing?> update(Listing listing) async {
-    await Future<void>.delayed(_latency);
-    final i = _items.indexWhere((l) => l.id == listing.id);
-    if (i < 0) return null;
-    if (failPublish > 0) {
-      failPublish--;
-      throw const PublishException();
-    }
-    _items[i] = _withAvatar(listing);
-    _emit();
-    return _items[i];
-  }
-
-  @override
-  Future<void> unpublish(String id) async {
-    await Future<void>.delayed(_latency);
-    _items.removeWhere((l) => l.id == id);
-    _emit();
-  }
-
-  @override
-  List<ListingResponse> responsesFor(String id) => seedResponses(byId(id));
 
   @override
   Future<void> toggleFavorite(String id) async {

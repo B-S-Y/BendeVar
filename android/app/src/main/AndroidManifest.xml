@@ -2,9 +2,6 @@
     <!-- Sesli arama (2.05/2.06): mikrofon ve konuşma tanıma servisi -->
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
     <uses-permission android:name="android.permission.INTERNET"/>
-    <!-- QR ile teslim/iade (5.18): kamera. Kamerasız cihazlarda da kurulabilsin. -->
-    <uses-permission android:name="android.permission.CAMERA"/>
-    <uses-feature android:name="android.hardware.camera" android:required="false"/>
     <application
         android:label="Bende Var"
         android:name="${applicationName}"
@@ -50,10 +47,6 @@
         <!-- Sesli arama: cihazdaki konuşma tanıma servisini bulabilmek için -->
         <intent>
             <action android:name="android.speech.RecognitionService"/>
-        </intent>
-        <!-- Fotoğraf ekle (3.04): kamera uygulamasını bulabilmek için -->
-        <intent>
-            <action android:name="android.media.action.IMAGE_CAPTURE"/>
         </intent>
     </queries>
 </manifest>

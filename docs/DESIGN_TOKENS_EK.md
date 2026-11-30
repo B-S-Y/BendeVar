@@ -49,14 +49,3 @@ STIL_STANDARTLARI.md'de olmayan, ekranlardan ölçülen değerler (PNG 2x → dp
 | Radyo işareti 24, iç nokta 12 (`AppSizes.radio`, `AppSizes.radioDot`) | 1.16d "Kim görebilir?", 1.18 "Ne zaman hatırlatalım?" | Çerçevedeki radyo çapı; seçili halka 2 dp (`focusRing`), seçili değil 1,5 dp (`borderStrong`) |
 | Sheet içi bölüm geçişi 220 ms (`AppMotion.sheetContent`), eğri `AppMotion.standard` | 1.16e kurucu işlemleri (davet kodu bölümü, açıklama) | Kısa, sıçramayan boyut/solma geçişi; sayfa geçişinden (280) biraz kısa |
 | Segment kontrolü: dış çerçeve 1, iç boşluk 4 (`AppSpacing.xs`), segment yüksekliği 48 (`AppSizes.tapTarget`), iç köşe = dış köşe − iç boşluk, kayma 200 ms (`AppMotion.segment`) | 1.16e "Kim görebilir?" | Tek kaplı segment; seçili dolgu kabın içinde eş merkezli köşeyle durur |
-| Profil üst çubuğu 64 (`ProfileSizes.topBar`) | 5.02–5.23 | Durum çubuğu altı başlık çubuğu |
-| Süzgeç / koşul çipi 32, köşe 10 (`ProfileSizes.chip`, `AppRadius.buttonSmall`) | 5.07, 5.09, 5.15, 5.17, 5.23 | Görsel yükseklik; dokunma alanı 48 |
-| Eşya görseli 56 / 72 / 44 (`ProfileSizes.thumb`, `thumbLarge`, `thumbSmall`), köşe 12 | 5.07, 5.10, 5.14/5.17 | Kart, işlem başlığı, küçük satır |
-| Kişi satırı avatarı 40, yorum avatarı 36, başka profil 80, profili düzenle 88 | 5.10, 5.03, 5.04, 5.02 | `ProfileSizes.avatar*` |
-| Başarı dairesi 96, içindeki tik 56 | 5.16, 5.20, 5.22 | `ProfileSizes.successCircle`, `successIcon` |
-| Zaman çizelgesi noktası 12, satır 44 | 5.10–5.13 | `ProfileSizes.timelineDot`, `timelineRow` |
-| Puan dağılımı çubuğu 6, büyük puan 40 | 5.03, 5.06 | `ProfileSizes.ratingBar`, `ratingBig` |
-| Yıldız 12 / 14 / 18 / 36 | 5.03 liste, 5.03 özet, 5.13 kart, 5.23 seçim | `ProfileSizes.star*` |
-| Kod kutusu 44×56, tuş satırı 56 | 5.19 | `ProfileSizes.codeBox*`, `keypadRow` |
-| Kamera alanı 280, QR görseli 240 | 5.18, 5.21 | `ProfileSizes.scanFrame`, `qrImage` |
-| Başka profil eşya görseli oranı 184×120 | 5.04 | `ProfileSizes.itemAspect` |

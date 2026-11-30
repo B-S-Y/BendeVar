@@ -10,7 +10,6 @@ import '../features/auth/view/legal_page.dart';
 import '../features/auth/view/login_page.dart';
 import '../features/auth/view/password_reset_pages.dart';
 import '../features/auth/view/community_pages.dart';
-import '../features/auth/viewmodel/community_view_model.dart';
 import '../features/auth/view/help_page.dart';
 import '../features/auth/view/settings_pages.dart';
 import '../features/auth/view/signup_done_page.dart';
@@ -22,10 +21,6 @@ import '../features/auth/view/signup_sent_page.dart';
 import '../features/auth/view/welcome_page.dart';
 import '../features/auth/viewmodel/auth_view_model.dart';
 import '../features/create_listing/view/create_listing_page.dart';
-import '../features/create_listing/view/my_listings_page.dart';
-import '../features/create_listing/view/owner_listing_page.dart';
-import '../features/create_listing/viewmodel/my_listings_view_model.dart';
-import '../features/create_listing/viewmodel/owner_listing_view_model.dart';
 import '../features/create_listing/view/published_page.dart';
 import '../features/create_listing/viewmodel/create_listing_view_model.dart';
 import '../features/home/view/favorites_page.dart';
@@ -36,8 +31,9 @@ import '../features/messages/view/chat_page.dart';
 import '../features/messages/view/messages_page.dart';
 import '../features/messages/view/notifications_page.dart';
 import '../features/messages/viewmodel/messages_view_models.dart';
-import '../features/profile/profile_routes.dart';
+import '../features/profile/view/loans_page.dart';
 import '../features/profile/view/profile_page.dart';
+import '../features/profile/viewmodel/profile_view_models.dart';
 import 'app_shell.dart';
 import 'di.dart';
 
@@ -121,30 +117,6 @@ const Set<String> _preLoginRoutes = {
   '/forgot/sent',
   '/forgot/new',
 };
-
-/// Form ViewModel'i; topluluk listesi henüz yüklenmediyse yükler ve forma verir.
-CreateListingViewModel _createVm(
-  BuildContext context,
-  AppDependencies deps,
-  AuthViewModel auth, {
-  required ListingKind kind,
-  Listing? editing,
-}) {
-  final communities = context.read<CommunityViewModel>();
-  final user = auth.user;
-  final vm = CreateListingViewModel(
-    kind: kind,
-    repo: deps.listings,
-    ownerName: user?.shortName ?? '',
-    communities: communities.mine,
-    schoolShort: user?.community.shortName ?? '',
-    editing: editing,
-  );
-  if (!communities.loaded && user != null) {
-    communities.load(user).then((_) => vm.setCommunities(communities.mine));
-  }
-  return vm;
-}
 
 /// Uygulama yönlendirmesi. Giriş yoksa Karşılama'ya yönlenir.
 GoRouter buildRouter(AppDependencies deps, AuthViewModel auth) {
@@ -300,38 +272,8 @@ GoRouter buildRouter(AppDependencies deps, AuthViewModel auth) {
       GoRoute(
         path: '/listing/:id',
         parentNavigatorKey: rootKey,
-        builder: (context, state) {
-          final id = state.pathParameters['id']!;
-          final item = context.read<HomeViewModel>().byId(id);
-          // Kendi ilanım / ihtiyacım: sahibin görünümü (3.14 / 3.15).
-          if (item != null && item.ownerName == auth.user?.shortName) {
-            return ChangeNotifierProvider(
-              create: (_) => OwnerListingViewModel(deps.listings, id),
-              child: const OwnerListingPage(),
-            );
-          }
-          return ListingDetailPage(id: id);
-        },
-        routes: [
-          // 3.14a / 3.15a · Düzenle: tek sayfa form.
-          GoRoute(
-            path: 'edit',
-            parentNavigatorKey: rootKey,
-            builder: (context, state) {
-              final item = deps.listings.byId(state.pathParameters['id']!);
-              return ChangeNotifierProvider(
-                create: (_) => _createVm(
-                  context,
-                  deps,
-                  auth,
-                  kind: item?.kind ?? ListingKind.ilan,
-                  editing: item,
-                ),
-                child: const CreateListingPage(),
-              );
-            },
-          ),
-        ],
+        builder: (_, state) =>
+            ListingDetailPage(id: state.pathParameters['id']!),
       ),
       GoRoute(
         path: '/create/:kind',
@@ -341,19 +283,14 @@ GoRouter buildRouter(AppDependencies deps, AuthViewModel auth) {
               ? ListingKind.ihtiyac
               : ListingKind.ilan;
           return ChangeNotifierProvider(
-            create: (_) => _createVm(context, deps, auth, kind: kind),
+            create: (_) => CreateListingViewModel(
+              kind: kind,
+              repo: deps.listings,
+              ownerName: auth.user?.shortName ?? '',
+            ),
             child: const CreateListingPage(),
           );
         },
-      ),
-      GoRoute(
-        path: '/my-listings',
-        parentNavigatorKey: rootKey,
-        builder: (context, state) => ChangeNotifierProvider(
-          create: (_) =>
-              MyListingsViewModel(deps.listings, auth.user?.shortName ?? ''),
-          child: const MyListingsPage(),
-        ),
       ),
       GoRoute(
         path: '/published/:id',
@@ -373,7 +310,19 @@ GoRouter buildRouter(AppDependencies deps, AuthViewModel auth) {
           child: const ChatPage(),
         ),
       ),
-      ...profileRoutes(deps, rootKey),
+      GoRoute(
+        path: '/loans',
+        parentNavigatorKey: rootKey,
+        builder: (context, state) => ChangeNotifierProvider(
+          create: (_) => LoansViewModel(
+            deps.users,
+            initial: state.uri.queryParameters['dir'] == 'lent'
+                ? LoanDirection.lent
+                : LoanDirection.borrowed,
+          ),
+          child: const LoansPage(),
+        ),
+      ),
     ],
   );
 }

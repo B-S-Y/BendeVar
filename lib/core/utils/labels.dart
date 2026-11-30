@@ -34,14 +34,29 @@ class Labels {
     if (x.isFree) return l.priceFree;
     final base = Formatters.money(x.price!, locale);
     return switch (x.priceUnit) {
-      PriceUnit.daily => '$base / ${l.priceDaily.toLowerCase()}',
-      PriceUnit.total => '$base ${l.priceTotal.toLowerCase()}',
+      PriceUnit.daily => '$base${l.priceUnitDay}',
+      PriceUnit.weekly => '$base${l.priceUnitWeek}',
+      PriceUnit.total => '$base ${l.priceUnitTotal}',
       null => base,
     };
   }
 
   /// "Elektronik · Az kullanılmış · Ödünç · Ücretsiz"
   static String meta(AppLocalizations l, Listing x, String locale) {
+    // 3.12 · İhtiyaç: "Lazım: 1–14 Ara · Ödünç · Bütçe: 30 ₺/gün"
+    if (x.kind == ListingKind.ihtiyac && x.availableFrom != null) {
+      return [
+        l.cardNeeded(
+          Formatters.dayRange(
+            x.availableFrom!,
+            x.availableTo ?? x.availableFrom!,
+            locale,
+          ),
+        ),
+        mode(l, x.mode),
+        l.cardBudget(price(l, x, locale)),
+      ].join(' · ');
+    }
     final parts = <String>[
       category(l, x.category),
       if (x.condition != null) condition(l, x.condition!),

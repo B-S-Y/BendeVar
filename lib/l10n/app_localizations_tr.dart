@@ -179,7 +179,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get voiceRetry => 'Tekrar dene';
 
   @override
-  String get voiceUnavailable => 'Sesli arama kullanılamıyor. Mikrofon iznini kontrol et.';
+  String get voiceUnavailable =>
+      'Sesli arama kullanılamıyor. Mikrofon iznini kontrol et.';
 
   @override
   String chatOpenHaveIt(String title) {
@@ -255,7 +256,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get favoritesEmptyTitle => 'Henüz favori ilanın yok';
 
   @override
-  String get favoritesEmptyBody => 'İlgini çeken ilanları kaydet, sonra buradan kolayca ulaş.';
+  String get favoritesEmptyBody =>
+      'İlgini çeken ilanları kaydet, sonra buradan kolayca ulaş.';
 
   @override
   String get favoritesExplore => 'İlanları keşfet';
@@ -271,10 +273,8 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get sortTitle => 'Sırala';
 
-
   @override
   String get sortFreeFirst => 'Ücretsizler önce';
-
 
   @override
   String get filterTitle => 'Filtrele';
@@ -291,7 +291,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get communitySelectTitle => 'Topluluk seç';
 
   @override
-  String get communitySelectBody => 'Ana sayfada yalnızca seçtiğin topluluğun ilanları görünür.';
+  String get communitySelectBody =>
+      'Ana sayfada yalnızca seçtiğin topluluğun ilanları görünür.';
 
   @override
   String get respondHaveIt => 'Bende Var';
@@ -507,7 +508,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get publishedBodyNeed =>
-      'İhtiyacın, topluluğunun İhtiyaçlar sekmesinde görünür. Biri \"Bende Var\" dediğinde bildirim alırsın.';
+      'İhtiyacın, seçilen toplulukların İhtiyaçlar sekmesinde görünür. Biri \"Bende Var\" dediğinde bildirim alırsın.';
 
   @override
   String get view => 'Görüntüle';
@@ -657,9 +658,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get lent => 'Verdiklerim';
-
-  @override
-  String get myListingsAndNeeds => 'İhtiyaçlarım ve ilanlarım';
 
   @override
   String get themeAndLanguage => 'Tema ve dil';
@@ -1229,4 +1227,626 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get helpContactEmail => 'destek@bendevar.app';
+
+  @override
+  String get profileVerified => 'Kurum e-postası doğrulandı';
+
+  @override
+  String get profileSeeAll => 'Tümünü gör';
+
+  @override
+  String get profileMenuNeeds => 'İhtiyaçlarım ve karşılıklar';
+
+  @override
+  String get profileMenuHistory => 'İşlem geçmişi';
+
+  @override
+  String get profileMessage => 'Mesaj';
+
+  @override
+  String get profileEditTitle => 'Profili düzenle';
+
+  @override
+  String get profileChangePhoto => 'Fotoğrafı değiştir';
+
+  @override
+  String get profileDepartment => 'Bölüm';
+
+  @override
+  String get profileBio => 'Kısa biyografi';
+
+  @override
+  String profileBioCount(int count, int max) {
+    return '$count / $max';
+  }
+
+  @override
+  String get profileDeliveryPoints => 'Teslim noktaları';
+
+  @override
+  String get profileNameRequired => 'Adını yaz.';
+
+  @override
+  String get profileSaved => 'Profilin güncellendi.';
+
+  @override
+  String get reviewsTitle => 'Değerlendirmelerim';
+
+  @override
+  String reviewCount(int n) {
+    return '$n değerlendirme';
+  }
+
+  @override
+  String reviewLent(String item) {
+    return '$item ödünç verdi';
+  }
+
+  @override
+  String reviewBorrowed(String item) {
+    return '$item ödünç aldı';
+  }
+
+  @override
+  String get tagOnTime => 'Zamanında iade';
+
+  @override
+  String get tagCareful => 'Özenli';
+
+  @override
+  String get tagGoodCommunication => 'İletişimi iyi';
+
+  @override
+  String get tagClean => 'Eşya temizdi';
+
+  @override
+  String profileTransactions(int n) {
+    return '$n işlem';
+  }
+
+  @override
+  String get publicTabItems => 'İlanları';
+
+  @override
+  String get publicTabNeeds => 'İhtiyaçları';
+
+  @override
+  String get publicTabReviews => 'Yorumlar';
+
+  @override
+  String publicDailyPrice(String price) {
+    return 'günlük $price';
+  }
+
+  @override
+  String get publicHaveIt => 'Bende var';
+
+  @override
+  String get publicNoItems => 'Henüz ilanı yok.';
+
+  @override
+  String get publicNoNeeds => 'Açık ihtiyacı yok.';
+
+  @override
+  String get profileReportUser => 'Şikâyet et';
+
+  @override
+  String get profileBlockUser => 'Engelle';
+
+  @override
+  String get loansEmpty => 'Burada gösterilecek ödünç yok.';
+
+  @override
+  String get loansNothingToScan => 'Teslim bekleyen eşya yok.';
+
+  @override
+  String get dealHandover => 'Teslim';
+
+  @override
+  String get dealTakeBack => 'İade al';
+
+  @override
+  String get dealDueToday => 'Bugün iade';
+
+  @override
+  String get dealCompleted => 'Tamamlandı';
+
+  @override
+  String get dealCancelled => 'İptal';
+
+  @override
+  String get dealCancelledBefore => 'Teslimden önce';
+
+  @override
+  String get earlyReturnWhen => 'Ne zaman?';
+
+  @override
+  String get earlyReturnWhere => 'Nerede?';
+
+  @override
+  String get earlyReturnOther => 'Başka zaman';
+
+  @override
+  String get earlyReturnSentSnack => 'Erken iade isteği gönderildi.';
+
+  @override
+  String get earlyReturnRequest => 'Erken iade isteği';
+
+  @override
+  String get earlyReturnSent => 'Erken iade isteğin gönderildi';
+
+  @override
+  String get earlyReturnAccept => 'Erken iadeyi kabul et';
+
+  @override
+  String get earlyReturnReject => 'Erken iadeyi reddet';
+
+  @override
+  String get earlyReturnAccepted => 'Erken iade kabul edildi.';
+
+  @override
+  String get earlyReturnRejected => 'Erken iade reddedildi.';
+
+  @override
+  String get dealDetailTitle => 'İşlem detayı';
+
+  @override
+  String get dealDetailShort => 'Detay';
+
+  @override
+  String get dealNotFound => 'Bu işlem bulunamadı.';
+
+  @override
+  String dealRoleBorrowed(String name) {
+    return 'Ödünç aldın · $name';
+  }
+
+  @override
+  String dealRoleBorrowing(String name) {
+    return 'Ödünç alıyorsun · $name';
+  }
+
+  @override
+  String dealRoleLent(String name) {
+    return 'Ödünç verdin · $name';
+  }
+
+  @override
+  String dealRoleLending(String name) {
+    return 'Ödünç veriyorsun · $name';
+  }
+
+  @override
+  String dealLateDays(int n) {
+    return 'Gecikti · $n gün';
+  }
+
+  @override
+  String dealOnLoanDaysLeft(int n) {
+    return 'Ödünçte · $n gün kaldı';
+  }
+
+  @override
+  String get dealOverdueBanner => 'İade tarihi geçti';
+
+  @override
+  String dealDays(int n) {
+    return '$n gün';
+  }
+
+  @override
+  String dealPriceDaily(String price) {
+    return 'Günlük $price';
+  }
+
+  @override
+  String get dealPaymentCash => 'elden';
+
+  @override
+  String get dealPaymentIban => 'IBAN';
+
+  @override
+  String get dealStepAgreed => 'Anlaşıldı';
+
+  @override
+  String get dealStepHandover => 'Teslim';
+
+  @override
+  String get dealStepReceived => 'Teslim alındı';
+
+  @override
+  String get dealStepGiven => 'Teslim edildi';
+
+  @override
+  String get dealStepReturn => 'İade';
+
+  @override
+  String dealReturnedLate(int n) {
+    return '$n gün geç';
+  }
+
+  @override
+  String get dealReminderOn => 'Hatırlatma açık';
+
+  @override
+  String get dealReminderOff => 'Hatırlatma kapalı';
+
+  @override
+  String get dealRemind => 'Hatırlat';
+
+  @override
+  String get dealReminderSent => 'Hatırlatma gönderildi.';
+
+  @override
+  String quoted(String text) {
+    return '“$text”';
+  }
+
+  @override
+  String get reportTitle => 'Sorun bildir';
+
+  @override
+  String get issueDamaged => 'Hasarlı / eksik';
+
+  @override
+  String get issueLate => 'Gecikti';
+
+  @override
+  String get issueNoShow => 'Gelmedi';
+
+  @override
+  String get issueOther => 'Diğer';
+
+  @override
+  String get reportDescriptionHint => 'Açıklama (isteğe bağlı)';
+
+  @override
+  String get reportAddPhoto => 'Fotoğraf ekle';
+
+  @override
+  String get reportSent => 'Bildirimin alındı.';
+
+  @override
+  String get needsTitle => 'İhtiyaçlarım';
+
+  @override
+  String get needsOpen => 'Açık';
+
+  @override
+  String get needsClosed => 'Kapandı';
+
+  @override
+  String get needsEmpty => 'Burada gösterilecek ihtiyaç yok.';
+
+  @override
+  String needsResponseCount(int n) {
+    return '$n karşılık';
+  }
+
+  @override
+  String get needsNoResponses => 'Henüz karşılık yok';
+
+  @override
+  String get needsNew => 'Yeni';
+
+  @override
+  String get needsNegotiating => 'Pazarlıkta';
+
+  @override
+  String get needsReject => 'Reddet';
+
+  @override
+  String get needsNegotiate => 'Mesajla pazarlık';
+
+  @override
+  String get needsAccept => 'Kabul et';
+
+  @override
+  String get needsRejected => 'Karşılık reddedildi.';
+
+  @override
+  String get needsInChat => 'Mesajda sürüyor';
+
+  @override
+  String get needsOpenChat => 'Aç';
+
+  @override
+  String get agreedTitle => 'Anlaştınız!';
+
+  @override
+  String get agreedGoDetail => 'Detaya git';
+
+  @override
+  String get historyBorrowed => 'ödünç aldın';
+
+  @override
+  String get historyLent => 'ödünç verdin';
+
+  @override
+  String get historyCancelled => 'iptal';
+
+  @override
+  String get historyEmpty => 'Henüz tamamlanan işlem yok.';
+
+  @override
+  String get scanInstruction => 'Kodu çerçeveye al';
+
+  @override
+  String get scanFlash => 'Fener';
+
+  @override
+  String get scanSampleHandover => 'Teslim (örnek)';
+
+  @override
+  String get scanSampleReturn => 'İade (örnek)';
+
+  @override
+  String get codeEnterManually => 'Kodu elle gir';
+
+  @override
+  String get codeConfirm => 'Onayla';
+
+  @override
+  String get codeDelete => 'Sil';
+
+  @override
+  String get codeInvalid => 'Kod geçersiz. Tekrar dene.';
+
+  @override
+  String get codeTitle => 'Teslim / iade kodu';
+
+  @override
+  String get codeExpired => 'Süre doldu';
+
+  @override
+  String get codeRefresh => 'Kodu yenile';
+
+  @override
+  String get codeHint => 'Karşı taraf okutunca tamamlanır';
+
+  @override
+  String get rateAction => 'Değerlendir';
+
+  @override
+  String get rateEdit => 'Değerlendirmeyi düzenle';
+
+  @override
+  String rateStars(int n) {
+    return '$n yıldız';
+  }
+
+  @override
+  String get rateComment => 'Yorum';
+
+  @override
+  String get rateCommentHint => 'Deneyimini kısaca yaz';
+
+  @override
+  String get rateSaved => 'Değerlendirmen kaydedildi.';
+
+  @override
+  String formErrorBanner(int n) {
+    return '$n alanı kontrol etmen gerekiyor. Kırmızı işaretli alanları düzelt.';
+  }
+
+  @override
+  String get errorPhotoRequired => 'En az 1 fotoğraf ekle.';
+
+  @override
+  String get errorTitleRequired => 'Eşyanın adını yaz.';
+
+  @override
+  String get errorCategoryRequired => 'Bir kategori seç.';
+
+  @override
+  String get errorConditionRequired => 'Ürün durumunu seç.';
+
+  @override
+  String get errorDatesRequired => 'Bir tarih aralığı seç.';
+
+  @override
+  String get errorDatesOrder => 'Bitiş tarihi başlangıçtan sonra olmalı.';
+
+  @override
+  String get errorPriceRequired => 'Ücreti yaz.';
+
+  @override
+  String get errorCommunityRequired => 'En az bir topluluk seç.';
+
+  @override
+  String get hintTitleListing => 'ör. Fizik 1 soru bankası';
+
+  @override
+  String get hintTitleNeed => 'ör. Calculus ders kitabı';
+
+  @override
+  String get fieldMaxLoan => 'En uzun ödünç süresi';
+
+  @override
+  String get hintMaxLoan => 'ör. 7 gün';
+
+  @override
+  String get priceAmountHint => 'Tutar ₺';
+
+  @override
+  String get priceWeekly => 'Haftalık';
+
+  @override
+  String get priceUnitDay => '/gün';
+
+  @override
+  String get priceUnitWeek => '/hafta';
+
+  @override
+  String get priceUnitTotal => 'toplam';
+
+  @override
+  String get sectionShare => 'Paylaşım ve teslim';
+
+  @override
+  String get fieldCommunities => 'Paylaşılacak topluluklar *';
+
+  @override
+  String get fieldPickup => 'Teslim yeri';
+
+  @override
+  String get hintPickup => 'ör. Kütüphane girişi';
+
+  @override
+  String get preview => 'Önizle';
+
+  @override
+  String get previewTitle => 'Önizleme';
+
+  @override
+  String get previewHomeLabel => 'Ana sayfadaki görünüm';
+
+  @override
+  String get previewDetailLabel => 'Detay sayfasındaki görünüm';
+
+  @override
+  String get publishRetry => 'Tekrar dene';
+
+  @override
+  String get publishFailed =>
+      'Yayınlanamadı. İnternet bağlantını kontrol edip tekrar dene.';
+
+  @override
+  String get exitFormTitle => 'Formu yarıda bırakmak istiyor musun?';
+
+  @override
+  String get exitFormLeave => 'Çık';
+
+  @override
+  String get photoSheetTitle => 'Fotoğraf ekle';
+
+  @override
+  String get photoCamera => 'Kamerayla çek';
+
+  @override
+  String get photoGallery => 'Galeriden seç';
+
+  @override
+  String get photoRemove => 'Fotoğrafı kaldır';
+
+  @override
+  String get dateSheetTitle => 'Tarih seç';
+
+  @override
+  String get dateStart => 'Başlangıç';
+
+  @override
+  String get dateEnd => 'Bitiş';
+
+  @override
+  String get dateSave => 'Tarihleri kaydet';
+
+  @override
+  String get datePrevMonth => 'Önceki ay';
+
+  @override
+  String get dateNextMonth => 'Sonraki ay';
+
+  @override
+  String get weekdaysShort => 'Pt,Sa,Ça,Pe,Cu,Ct,Pz';
+
+  @override
+  String get rowNeeded => 'Lazım';
+
+  @override
+  String get rowBudget => 'Bütçe';
+
+  @override
+  String budgetUpTo(String price) {
+    return 'En fazla $price';
+  }
+
+  @override
+  String cardNeeded(String range) {
+    return 'Lazım: $range';
+  }
+
+  @override
+  String cardBudget(String price) {
+    return 'Bütçe: $price';
+  }
+
+  @override
+  String get ownerTitleListing => 'İlanım';
+
+  @override
+  String get ownerTitleNeed => 'İhtiyacım';
+
+  @override
+  String respondersListing(int n) {
+    return 'İhtiyacım Var diyenler ($n)';
+  }
+
+  @override
+  String respondersNeed(int n) {
+    return 'Bende Var diyenler ($n)';
+  }
+
+  @override
+  String get responseStatusPending => 'Beklemede';
+
+  @override
+  String get noResponders => 'Henüz kimse yanıt vermedi.';
+
+  @override
+  String get unpublish => 'Yayından kaldır';
+
+  @override
+  String get unpublishTitle => 'Yayından kaldırılsın mı?';
+
+  @override
+  String get unpublishedSnack => 'Yayından kaldırıldı.';
+
+  @override
+  String get editTitle => 'Düzenle';
+
+  @override
+  String get saveChanges => 'Değişiklikleri kaydet';
+
+  @override
+  String editSavedListing(int n) {
+    return 'Değişiklikler kaydedildi. İhtiyacım Var diyen $n kişiye bildirildi.';
+  }
+
+  @override
+  String editSavedNeed(int n) {
+    return 'Değişiklikler kaydedildi. Bende Var diyen $n kişiye bildirildi.';
+  }
+
+  @override
+  String get editSavedPlain => 'Değişiklikler kaydedildi.';
+
+  @override
+  String get statusOpen => 'Açık';
+
+  @override
+  String get photoFailed =>
+      'Fotoğraf eklenemedi. Kamera ya da galeri izinlerini kontrol edip tekrar dene.';
+
+  @override
+  String get myListingsTab => 'İlanlarım';
+
+  @override
+  String get myNeedsTab => 'İhtiyaçlarım';
+
+  @override
+  String get emptyMyListings =>
+      'Henüz ilanın yok. Alt menüdeki logodan \"Bende var\" diyerek ilan verebilirsin.';
+
+  @override
+  String get emptyMyNeeds =>
+      'Henüz ihtiyacın yok. Alt menüdeki logodan \"İhtiyacım var\" diyerek ihtiyaç oluşturabilirsin.';
+
+  @override
+  String responseCount(int n) {
+    return '$n yanıt';
+  }
+
+  @override
+  String get myPublished => 'Yayınladıklarım';
 }

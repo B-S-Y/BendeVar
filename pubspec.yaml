@@ -17,9 +17,12 @@ dependencies:
   go_router: ^17.0.0
   lucide_icons_flutter: ^3.0.0
   flutter_svg: ^2.0.10
+  image_picker: ^1.1.2
   shared_preferences: ^2.3.0
   # Sesli arama (2.05/2.06): cihazın konuşma tanıma servisi, ücretsiz (BSD-3)
   speech_to_text: ^7.0.0
+  mobile_scanner: ^7.5.0
+  qr_flutter: ^4.1.0
 
 dev_dependencies:
   flutter_test:

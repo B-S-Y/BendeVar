@@ -124,4 +124,34 @@ flutter create (minSdk 23), Inter TTF, logo, açık+koyu tema token'ları, Theme
 - Topluluk ekranları çerçeveye uyarlandı (dal `eda/topluluk-ekranlari`): 1.16d oluşturma formu (simge seçici sonradan kaldırıldı), ad kontrolü, "Kim görebilir?" kartları; 1.16e kurucu sheet'i (davet kodu + Kopyala/Paylaş, görünürlük seçici, Kapat, Sil); 1.16 satırlarında kısaltma kutusu ve 24 saatlik "Yeni" rozeti (`joinedAt`, enjekte `now`); 1.18 düz anahtar satırları + "Ne zaman hatırlatalım?" (duyuru anahtarı kalktı). Sapmalar DEVIATIONS.md'de. Testler: test/community_screens_test.dart.
 - Topluluk ekranları telefon denemesi düzeltmeleri: kurucu sheet'inde görünürlük taslağı + Kaydet (kod Kaydet'te üretilir/silinir), sheet geçişleri AnimatedSize/AnimatedSwitcher (`AppMotion.sheetContent`), oluşturulan topluluk "Yeni" rozeti alır, tek kart iskeleti, mavi çerçeve yalnızca oluşturma/davet koduyla katılma sonrası (`highlightedId`). Testler: test/community_screens_test.dart.
 - Segment kontrolü yeniden çizildi: ortak `AppSegmentedControl` (tek kap, eşit 48 dp segmentler, tek satır yazı, kayan seçili dolgu); kurucu sheet'inde kullanılıyor. Testler: test/segmented_control_test.dart.
+
+## Sena · 3.xx İlan / İhtiyaç oluşturma (dal: sena/ilan-ihtiyac-olusturma)
+
+**Durum:** Kişi 3 modülünün 3.01–3.07, 3.11–3.15c ekranları Figma'ya göre bitti; 3.08–3.10 (İlanlarda ara) yapılmadı. `flutter analyze` temiz, 284 test geçiyor. Commit/push yapılmadı.
+
+**Bitenler**
+- Form: hata bandı ("N alanı kontrol etmen gerekiyor"), alan hataları, fotoğraf (yer tutucu), özel tarih aralığı sheet'i, en uzun süre, Günlük/Haftalık/Toplam fiyat, paylaşılacak topluluklar (onay kutuları), teslim yeri, çıkış onayı.
+- Önizleme (Ana Sayfa kartı + detay), yayınlama hatası ve "Tekrar dene", yayınlandı (ilan: Yayında, ihtiyaç: Açık).
+- Sahibin görünümü (3.14/3.15): yanıt verenler, Düzenle (aynı form), kaydedildi bandı, yayından kaldır onayı.
+- Testler: `test/create_listing_test.dart` (VM, tarih sheet'i, tam akış, hata, ihtiyaç, çıkış onayı, sahip görünümü).
+
+- Kendi ilan/ihtiyaçlarım: Ana Sayfa'dan gizlendi, Profil → "Yayınladıklarım" sayfasında (`/my-listings`).
+
+**Bekleyenler**
+1. 3.08–3.10 İlanlarda ara (Ana Sayfa araması/filtresiyle çakışma; giriş noktası kararı).
+2. Fotoğrafların bulutta saklanması: Firebase ileride eklenecek; Storage Blaze (ücretli) gerektirdiği için Spark'ta seçenekler: küçültülmüş görseli Firestore belgesine base64 koymak (1 MB sınırı, en çok 5 küçük fotoğraf) ya da ücretsiz harici barındırma. Şimdilik yerel yol (`Listing.photos`). Gerçek bildirim ve yanıt kartından sohbete geçiş.
+3. Firebase: `update/unpublish/responsesFor` metodları da `FirebaseListingRepository`'de yazılmalı.
+
+**Bilinenler**
+- `dart format`, Emine'nin birkaç dosyasında yalnızca biçim farkı bıraktı (favorites_page, home_sheets, home_view_model, listing_icons + 2 test) ve `pubspec.lock` değişti; istenmiyorsa geri alın.
+
+
 - Topluluk simgeleri tamamen kaldırıldı: simge seçici, `iconKey`, `community_icons.dart`, `community_icon_tile.dart` ve ilgili ARB metni silindi; her topluluk `CommunityShortBox` ile (okul: shortName, diğerleri: initials) gösterilir.
+
+## Sudem · 5.xx modülü (dal: sudem/profil-islemler)
+- [x] Figma "Profil ve işlem yönetimi · Sudem (Kişi 5)" bölümündeki 5.01–5.23 ekranları uygulandı: Profilim, Profili düzenle, Değerlendirmelerim, Başka profil (İlanları / İhtiyaçları / Yorumlar), Ödünçlerim (Aldıklarım / Verdiklerim), Erken iade sheet'i, İşlem detayı (4 durum), Sorun bildir, İhtiyaçlarım ve karşılıklar, Anlaştınız, İşlem geçmişi, QR okut, Kodu elle gir, Teslim alındı/edildi, Teslim/iade kodu, Tamamlandı, Değerlendir.
+- Veri: `ProfileRepository` + `MockProfileRepository` (DI'da `profile`), modeller `lib/data/models/profile_models.dart`.
+- Rotalar `lib/features/profile/profile_routes.dart` (router.dart'ta tek satır `...profileRoutes(deps, rootKey)`); `/loans` oraya taşındı. Yeni: `/profile/edit`, `/profile/reviews`, `/profile/needs`, `/profile/history`, `/profile/agreed/:id`, `/people/:name`, `/deals/:id` (+ `/report`, `/scan`, `/code-entry`, `/code`, `/done`, `/rate`).
+- Profil dışında değişen tek satırlar: `lib/app/di.dart` (profile deposu), `lib/app/app.dart` (`ProfileViewModel(deps.profile)`), `lib/app/router.dart` (rotalar), ARB'lere yalnızca yeni anahtarlar, `test/screens_test.dart` profil testi (tema/dil ve çıkış artık Ayarlar'dan).
+- Testler: `test/profile_test.dart`. Sapmalar: DEVIATIONS.md "Kişi 5" bölümü.
+- [x] QR ve kamera (ekip kararı): `mobile_scanner` + `qr_flutter`, manifest'e kamera izni, CLAUDE.md paket listesi güncellendi. Kamera gerçek telefonda denenmeli; emülatörde "Kodu elle gir" kullanılır.

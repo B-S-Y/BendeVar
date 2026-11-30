@@ -49,6 +49,19 @@ class HomeViewModel extends ChangeNotifier {
   int get activeFilterCount =>
       (_category == null ? 0 : 1) + (_condition == null ? 0 : 1);
 
+  /// Giriş yapan kullanıcının kısa adı: kendi ilan/ihtiyaçları Ana Sayfa'da
+  /// görünmez ("İlanlarım" ekranında listelenir).
+  String? _currentUser;
+
+  void setCurrentUser(String? shortName) {
+    if (shortName == _currentUser) return;
+    _currentUser = shortName;
+    notifyListeners();
+  }
+
+  bool _isMine(Listing l) =>
+      _currentUser != null && l.ownerName == _currentUser;
+
   bool _inCommunity(Listing l) =>
       _communityId == null || l.communityShort == _communityId;
 
@@ -59,6 +72,7 @@ class HomeViewModel extends ChangeNotifier {
     ListingCondition? condition,
   }) {
     if (l.kind != kind) return false;
+    if (_isMine(l)) return false;
     // Satılan ilan Ana Sayfa'da görünmez (favorilerde kalır).
     if (l.isSold) return false;
     if (!_inCommunity(l)) return false;
@@ -109,7 +123,8 @@ class HomeViewModel extends ChangeNotifier {
     return list;
   }
 
-  static int _byNewest(Listing a, Listing b) => b.postedAt.compareTo(a.postedAt);
+  static int _byNewest(Listing a, Listing b) =>
+      b.postedAt.compareTo(a.postedAt);
 
   static int _byFreeFirst(Listing a, Listing b) {
     if (a.isFree != b.isFree) return a.isFree ? -1 : 1;
@@ -122,8 +137,11 @@ class HomeViewModel extends ChangeNotifier {
   };
 
   /// 2.04 · Topluluk seç: toplulukta yayında olan (satılmamış) ilan + ihtiyaç.
-  int activeCountIn(String communityShort) =>
-      _all.where((l) => !l.isSold && l.communityShort == communityShort).length;
+  int activeCountIn(String communityShort) => _all
+      .where(
+        (l) => !l.isSold && !_isMine(l) && l.communityShort == communityShort,
+      )
+      .length;
 
   // ---------- Favorilerim ----------
 

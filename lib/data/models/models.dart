@@ -11,7 +11,7 @@ enum ListingCondition { brandNew, lightlyUsed, used }
 
 enum Urgency { urgent, thisWeek, flexible }
 
-enum PriceUnit { daily, total }
+enum PriceUnit { daily, weekly, total }
 
 class Community {
   const Community({
@@ -92,6 +92,10 @@ class Listing {
     this.favoriteCount = 0,
     this.soldAt,
     this.ownerAvatar,
+    this.maxLoanDays,
+    this.pickupPlace = '',
+    this.photos = const [],
+    this.sharedCommunityIds = const [],
   });
 
   final String id;
@@ -132,36 +136,98 @@ class Listing {
   /// İlan sahibinin profil resmi (asset yolu); yoksa baş harfli avatar.
   final String? ownerAvatar;
 
+  /// 3.02 · En uzun ödünç süresi (gün); boşsa sınır yok. Yalnızca ilanlarda.
+  final int? maxLoanDays;
+
+  /// 3.02 · Teslim yeri (ör. "Kütüphane girişi"); boş olabilir.
+  final String pickupPlace;
+
+  /// 3.02 · Eklenen fotoğrafların dosya yolları (yalnızca ilanlarda). Boş yol,
+  /// mock verideki yer tutucu fotoğraftır.
+  final List<String> photos;
+
+  int get photoCount => photos.length;
+
+  /// Kapak fotoğrafı: yalnızca ilanlarda ve gerçek dosya yolu varsa.
+  String? get coverPhoto =>
+      kind == ListingKind.ilan && photos.isNotEmpty && photos.first.isNotEmpty
+      ? photos.first
+      : null;
+
+  /// 3.02/3.11 · Paylaşılan toplulukların kimlikleri (`CommunityInfo.id`).
+  final List<String> sharedCommunityIds;
+
   bool get isFree => price == null || price == 0;
 
+  /// [clearPrice]: ücretsize dönünce fiyatı temizler.
   Listing copyWith({
     bool? isFavorite,
     DateTime? favoritedAt,
     bool clearFavoritedAt = false,
     int? favoriteCount,
     String? ownerAvatar,
+    String? title,
+    ListingCategory? category,
+    ListingMode? mode,
+    ListingCondition? condition,
+    double? price,
+    PriceUnit? priceUnit,
+    bool clearPrice = false,
+    String? description,
+    DateTime? availableFrom,
+    DateTime? availableTo,
+    Urgency? urgency,
+    int? maxLoanDays,
+    bool clearMaxLoanDays = false,
+    String? pickupPlace,
+    List<String>? photos,
+    List<String>? sharedCommunityIds,
+    String? communityShort,
   }) => Listing(
     id: id,
     kind: kind,
-    title: title,
-    category: category,
-    mode: mode,
+    title: title ?? this.title,
+    category: category ?? this.category,
+    mode: mode ?? this.mode,
     ownerName: ownerName,
     postedAt: postedAt,
-    condition: condition,
-    price: price,
-    priceUnit: priceUnit,
-    description: description,
-    availableFrom: availableFrom,
-    availableTo: availableTo,
-    urgency: urgency,
-    communityShort: communityShort,
+    condition: condition ?? this.condition,
+    price: clearPrice ? null : (price ?? this.price),
+    priceUnit: clearPrice ? null : (priceUnit ?? this.priceUnit),
+    description: description ?? this.description,
+    availableFrom: availableFrom ?? this.availableFrom,
+    availableTo: availableTo ?? this.availableTo,
+    urgency: urgency ?? this.urgency,
+    maxLoanDays: clearMaxLoanDays ? null : (maxLoanDays ?? this.maxLoanDays),
+    pickupPlace: pickupPlace ?? this.pickupPlace,
+    photos: photos ?? this.photos,
+    sharedCommunityIds: sharedCommunityIds ?? this.sharedCommunityIds,
+    communityShort: communityShort ?? this.communityShort,
     isFavorite: isFavorite ?? this.isFavorite,
     favoritedAt: clearFavoritedAt ? null : (favoritedAt ?? this.favoritedAt),
     favoriteCount: favoriteCount ?? this.favoriteCount,
     soldAt: soldAt,
     ownerAvatar: ownerAvatar ?? this.ownerAvatar,
   );
+}
+
+/// 3.14 / 3.15 · Sahibin görünümünde "İhtiyacım Var" / "Bende Var" diyenler.
+enum ListingResponseStatus { pending }
+
+class ListingResponse {
+  const ListingResponse({
+    required this.id,
+    required this.name,
+    required this.text,
+    required this.at,
+    this.status = ListingResponseStatus.pending,
+  });
+
+  final String id;
+  final String name;
+  final String text;
+  final DateTime at;
+  final ListingResponseStatus status;
 }
 
 enum MessageKind { text, response }

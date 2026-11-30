@@ -65,7 +65,7 @@ class PublishedPage extends StatelessWidget {
                     ),
                     const SizedBox(height: AppSpacing.md),
                     StatusPill(
-                      label: l.statusPublishedShort,
+                      label: isIlan ? l.statusPublishedShort : l.statusOpen,
                       fg: c.successFg,
                       bg: c.successBg,
                       icon: LucideIcons.check,

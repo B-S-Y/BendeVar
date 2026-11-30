@@ -42,6 +42,24 @@ DateTime _ago({int minutes = 0, int hours = 0, int days = 0}) => DateTime.now()
     .subtract(Duration(minutes: minutes, hours: hours, days: days));
 
 List<Listing> seedListings() => [
+  // 3.14 · Giriş yapan kullanıcının kendi ilanı (sahip görünümünü denemek için).
+  Listing(
+    id: 'own1',
+    kind: ListingKind.ilan,
+    title: 'Fizik 1 soru bankası',
+    category: ListingCategory.book,
+    condition: ListingCondition.lightlyUsed,
+    mode: ListingMode.lend,
+    price: 20,
+    priceUnit: PriceUnit.daily,
+    ownerName: 'Elif Y.',
+    postedAt: _ago(days: 6),
+    description: 'Çözümlü soru bankası, temiz kullanıldı.',
+    availableFrom: DateTime(DateTime.now().year, 11, 10),
+    availableTo: DateTime(DateTime.now().year, 11, 24),
+    photos: const [''],
+    pickupPlace: 'Kütüphane girişi',
+  ),
   Listing(
     id: 'l1',
     favoriteCount: 12,
@@ -436,3 +454,45 @@ final List<MockAccount> mockAccounts = [
     user: _teamUser('u-test', 'Test M.', mockMarmara),
   ),
 ];
+
+/// 3.14 / 3.15 · Örnek yanıtlar: yalnızca belirli iki kayıtta (sahibin
+/// görünümünü denemek için) ve yeni açılanlarda boş.
+List<ListingResponse> seedResponses(Listing? l) {
+  if (l == null) return const [];
+  DateTime ago({int minutes = 0, int hours = 0}) =>
+      DateTime.now().subtract(Duration(minutes: minutes, hours: hours));
+  if (l.id == 'own1') {
+    return [
+      ListingResponse(
+        id: 'r1',
+        name: 'Mert Y.',
+        text:
+            'Merhaba Elif, fizik 1 soru bankanla ilgileniyorum, ihtiyacım var.',
+        at: ago(minutes: 20),
+      ),
+      ListingResponse(
+        id: 'r2',
+        name: 'Zeynep A.',
+        text: 'Vize haftası için 1 haftalığına alabilir miyim?',
+        at: ago(hours: 2),
+      ),
+    ];
+  }
+  if (l.kind == ListingKind.ihtiyac && l.title == 'Calculus ders kitabı') {
+    return [
+      ListingResponse(
+        id: 'r3',
+        name: 'Mert Y.',
+        text: 'Merhaba Ayşe, aradığın calculus ders kitabı bende var. Ne zaman uygun olursun?',
+        at: ago(minutes: 35),
+      ),
+      ListingResponse(
+        id: 'r4',
+        name: 'Can D.',
+        text: 'Bende 2. baskısı var, işini görürse yarın getirebilirim.',
+        at: ago(hours: 1),
+      ),
+    ];
+  }
+  return const [];
+}

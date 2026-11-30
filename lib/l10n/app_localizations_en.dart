@@ -178,7 +178,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get voiceRetry => 'Try again';
 
   @override
-  String get voiceUnavailable => 'Voice search isn\'t available. Check the microphone permission.';
+  String get voiceUnavailable =>
+      'Voice search isn\'t available. Check the microphone permission.';
 
   @override
   String chatOpenHaveIt(String title) {
@@ -254,7 +255,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get favoritesEmptyTitle => 'No favorites yet';
 
   @override
-  String get favoritesEmptyBody => 'Save listings you like and find them here later.';
+  String get favoritesEmptyBody =>
+      'Save listings you like and find them here later.';
 
   @override
   String get favoritesExplore => 'Explore listings';
@@ -270,10 +272,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sortTitle => 'Sort';
 
-
   @override
   String get sortFreeFirst => 'Free first';
-
 
   @override
   String get filterTitle => 'Filter';
@@ -290,7 +290,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get communitySelectTitle => 'Choose community';
 
   @override
-  String get communitySelectBody => 'Home shows listings only from the community you choose.';
+  String get communitySelectBody =>
+      'Home shows listings only from the community you choose.';
 
   @override
   String get respondHaveIt => 'I have it';
@@ -506,7 +507,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get publishedBodyNeed =>
-      'Your need appears in the Needs tab of your community. You\'ll get a notification when someone says \"I have it\".';
+      'Your need appears in the Needs tab of the selected communities. You\'ll get a notification when someone says \"I have it\".';
 
   @override
   String get view => 'View';
@@ -1244,4 +1245,251 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get helpContactEmail => 'support@bendevar.app';
+
+  @override
+  String formErrorBanner(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n fields',
+      one: '1 field',
+    );
+    return 'You need to check $_temp0. Fix the fields marked in red.';
+  }
+
+  @override
+  String get errorPhotoRequired => 'Add at least 1 photo.';
+
+  @override
+  String get errorTitleRequired => 'Enter the item\'s name.';
+
+  @override
+  String get errorCategoryRequired => 'Choose a category.';
+
+  @override
+  String get errorConditionRequired => 'Choose the item\'s condition.';
+
+  @override
+  String get errorDatesRequired => 'Choose a date range.';
+
+  @override
+  String get errorDatesOrder => 'The end date must be after the start date.';
+
+  @override
+  String get errorPriceRequired => 'Enter the price.';
+
+  @override
+  String get errorCommunityRequired => 'Choose at least one community.';
+
+  @override
+  String get hintTitleListing => 'e.g. Physics 1 question bank';
+
+  @override
+  String get hintTitleNeed => 'e.g. Calculus textbook';
+
+  @override
+  String get fieldMaxLoan => 'Longest loan period';
+
+  @override
+  String get hintMaxLoan => 'e.g. 7 days';
+
+  @override
+  String get priceAmountHint => 'Amount ₺';
+
+  @override
+  String get priceWeekly => 'Weekly';
+
+  @override
+  String get priceUnitDay => '/day';
+
+  @override
+  String get priceUnitWeek => '/week';
+
+  @override
+  String get priceUnitTotal => 'total';
+
+  @override
+  String get sectionShare => 'Sharing and handover';
+
+  @override
+  String get fieldCommunities => 'Communities to share with *';
+
+  @override
+  String get fieldPickup => 'Handover place';
+
+  @override
+  String get hintPickup => 'e.g. Library entrance';
+
+  @override
+  String get preview => 'Preview';
+
+  @override
+  String get previewTitle => 'Preview';
+
+  @override
+  String get previewHomeLabel => 'How it looks on Home';
+
+  @override
+  String get previewDetailLabel => 'How it looks on the detail page';
+
+  @override
+  String get publishRetry => 'Try again';
+
+  @override
+  String get publishFailed =>
+      'Couldn\'t publish. Check your internet connection and try again.';
+
+  @override
+  String get exitFormTitle => 'Do you want to leave the form unfinished?';
+
+  @override
+  String get exitFormLeave => 'Leave';
+
+  @override
+  String get photoSheetTitle => 'Add a photo';
+
+  @override
+  String get photoCamera => 'Take a photo';
+
+  @override
+  String get photoGallery => 'Choose from gallery';
+
+  @override
+  String get photoRemove => 'Remove photo';
+
+  @override
+  String get dateSheetTitle => 'Pick dates';
+
+  @override
+  String get dateStart => 'Start';
+
+  @override
+  String get dateEnd => 'End';
+
+  @override
+  String get dateSave => 'Save dates';
+
+  @override
+  String get datePrevMonth => 'Previous month';
+
+  @override
+  String get dateNextMonth => 'Next month';
+
+  @override
+  String get weekdaysShort => 'Mo,Tu,We,Th,Fr,Sa,Su';
+
+  @override
+  String get rowNeeded => 'Needed';
+
+  @override
+  String get rowBudget => 'Budget';
+
+  @override
+  String budgetUpTo(String price) {
+    return 'Up to $price';
+  }
+
+  @override
+  String cardNeeded(String range) {
+    return 'Needed: $range';
+  }
+
+  @override
+  String cardBudget(String price) {
+    return 'Budget: $price';
+  }
+
+  @override
+  String get ownerTitleListing => 'My listing';
+
+  @override
+  String get ownerTitleNeed => 'My need';
+
+  @override
+  String respondersListing(int n) {
+    return 'People who said \"I need it\" ($n)';
+  }
+
+  @override
+  String respondersNeed(int n) {
+    return 'People who said \"I have it\" ($n)';
+  }
+
+  @override
+  String get responseStatusPending => 'Pending';
+
+  @override
+  String get noResponders => 'No one has responded yet.';
+
+  @override
+  String get unpublish => 'Unpublish';
+
+  @override
+  String get unpublishTitle => 'Unpublish this?';
+
+  @override
+  String get unpublishedSnack => 'Unpublished.';
+
+  @override
+  String get editTitle => 'Edit';
+
+  @override
+  String get saveChanges => 'Save changes';
+
+  @override
+  String editSavedListing(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Changes saved. $n people who said \"I need it\" were notified.',
+      one: 'Changes saved. 1 person who said \"I need it\" was notified.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String editSavedNeed(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Changes saved. $n people who said \"I have it\" were notified.',
+      one: 'Changes saved. 1 person who said \"I have it\" was notified.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get editSavedPlain => 'Changes saved.';
+
+  @override
+  String get statusOpen => 'Open';
+
+  @override
+  String get photoFailed =>
+      'Couldn\'t add the photo. Check the camera or gallery permissions and try again.';
+
+  @override
+  String get myListingsTab => 'My listings';
+
+  @override
+  String get myNeedsTab => 'My needs';
+
+  @override
+  String get emptyMyListings =>
+      'You have no listings yet. Tap the logo in the bottom bar and choose \"I have it\" to post one.';
+
+  @override
+  String get emptyMyNeeds =>
+      'You have no needs yet. Tap the logo in the bottom bar and choose \"I need it\" to post one.';
+
+  @override
+  String responseCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n responses',
+      one: '1 response',
+    );
+    return '$_temp0';
+  }
 }

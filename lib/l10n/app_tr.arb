@@ -255,7 +255,7 @@
   "publishedTitleListing": "İlanın yayınlandı",
   "publishedBodyListing": "İlanın, seçilen toplulukların İlanlar sekmesinde görünür. Biri \"İhtiyacım Var\" dediğinde bildirim alırsın.",
   "publishedTitleNeed": "İhtiyacın yayınlandı",
-  "publishedBodyNeed": "İhtiyacın, topluluğunun İhtiyaçlar sekmesinde görünür. Biri \"Bende Var\" dediğinde bildirim alırsın.",
+  "publishedBodyNeed": "İhtiyacın, seçilen toplulukların İhtiyaçlar sekmesinde görünür. Biri \"Bende Var\" dediğinde bildirim alırsın.",
   "view": "Görüntüle",
   "backToHome": "Ana sayfaya dön",
   "messagesTitle": "Mesajlar",
@@ -625,5 +625,135 @@
   "helpQ3": "Şifremi unuttum, ne yapmalıyım?",
   "helpA3": "Giriş ekranında \"Şifremi unuttum\"a dokun; e-postana bir yenileme bağlantısı gönderelim.",
   "helpContact": "Hâlâ çözemedin mi? Bize yaz:",
-  "helpContactEmail": "destek@bendevar.app"
+  "helpContactEmail": "destek@bendevar.app",
+  "formErrorBanner": "{n} alanı kontrol etmen gerekiyor. Kırmızı işaretli alanları düzelt.",
+  "@formErrorBanner": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "errorPhotoRequired": "En az 1 fotoğraf ekle.",
+  "errorTitleRequired": "Eşyanın adını yaz.",
+  "errorCategoryRequired": "Bir kategori seç.",
+  "errorConditionRequired": "Ürün durumunu seç.",
+  "errorDatesRequired": "Bir tarih aralığı seç.",
+  "errorDatesOrder": "Bitiş tarihi başlangıçtan sonra olmalı.",
+  "errorPriceRequired": "Ücreti yaz.",
+  "errorCommunityRequired": "En az bir topluluk seç.",
+  "hintTitleListing": "ör. Fizik 1 soru bankası",
+  "hintTitleNeed": "ör. Calculus ders kitabı",
+  "fieldMaxLoan": "En uzun ödünç süresi",
+  "hintMaxLoan": "ör. 7 gün",
+  "priceAmountHint": "Tutar ₺",
+  "priceWeekly": "Haftalık",
+  "priceUnitDay": "/gün",
+  "priceUnitWeek": "/hafta",
+  "priceUnitTotal": "toplam",
+  "sectionShare": "Paylaşım ve teslim",
+  "fieldCommunities": "Paylaşılacak topluluklar *",
+  "fieldPickup": "Teslim yeri",
+  "hintPickup": "ör. Kütüphane girişi",
+  "preview": "Önizle",
+  "previewTitle": "Önizleme",
+  "previewHomeLabel": "Ana sayfadaki görünüm",
+  "previewDetailLabel": "Detay sayfasındaki görünüm",
+  "publishRetry": "Tekrar dene",
+  "publishFailed": "Yayınlanamadı. İnternet bağlantını kontrol edip tekrar dene.",
+  "exitFormTitle": "Formu yarıda bırakmak istiyor musun?",
+  "exitFormLeave": "Çık",
+  "photoSheetTitle": "Fotoğraf ekle",
+  "photoCamera": "Kamerayla çek",
+  "photoGallery": "Galeriden seç",
+  "photoRemove": "Fotoğrafı kaldır",
+  "dateSheetTitle": "Tarih seç",
+  "dateStart": "Başlangıç",
+  "dateEnd": "Bitiş",
+  "dateSave": "Tarihleri kaydet",
+  "datePrevMonth": "Önceki ay",
+  "dateNextMonth": "Sonraki ay",
+  "weekdaysShort": "Pt,Sa,Ça,Pe,Cu,Ct,Pz",
+  "rowNeeded": "Lazım",
+  "rowBudget": "Bütçe",
+  "budgetUpTo": "En fazla {price}",
+  "@budgetUpTo": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "cardNeeded": "Lazım: {range}",
+  "@cardNeeded": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "cardBudget": "Bütçe: {price}",
+  "@cardBudget": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "ownerTitleListing": "İlanım",
+  "ownerTitleNeed": "İhtiyacım",
+  "respondersListing": "İhtiyacım Var diyenler ({n})",
+  "@respondersListing": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "respondersNeed": "Bende Var diyenler ({n})",
+  "@respondersNeed": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "responseStatusPending": "Beklemede",
+  "noResponders": "Henüz kimse yanıt vermedi.",
+  "unpublish": "Yayından kaldır",
+  "unpublishTitle": "Yayından kaldırılsın mı?",
+  "unpublishedSnack": "Yayından kaldırıldı.",
+  "editTitle": "Düzenle",
+  "saveChanges": "Değişiklikleri kaydet",
+  "editSavedListing": "Değişiklikler kaydedildi. İhtiyacım Var diyen {n} kişiye bildirildi.",
+  "@editSavedListing": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "editSavedNeed": "Değişiklikler kaydedildi. Bende Var diyen {n} kişiye bildirildi.",
+  "@editSavedNeed": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "editSavedPlain": "Değişiklikler kaydedildi.",
+  "statusOpen": "Açık",
+  "photoFailed": "Fotoğraf eklenemedi. Kamera ya da galeri izinlerini kontrol edip tekrar dene.",
+  "myListingsTab": "İlanlarım",
+  "myNeedsTab": "İhtiyaçlarım",
+  "emptyMyListings": "Henüz ilanın yok. Alt menüdeki logodan \"Bende var\" diyerek ilan verebilirsin.",
+  "emptyMyNeeds": "Henüz ihtiyacın yok. Alt menüdeki logodan \"İhtiyacım var\" diyerek ihtiyaç oluşturabilirsin.",
+  "responseCount": "{n} yanıt",
+  "@responseCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }

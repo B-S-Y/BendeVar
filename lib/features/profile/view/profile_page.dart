@@ -247,7 +247,7 @@ class ProfilePage extends StatelessWidget {
               _MenuRow(
                 icon: LucideIcons.listChecks,
                 label: l.myListingsAndNeeds,
-                onTap: () => context.push('/coming-soon'),
+                onTap: () => context.push('/my-listings'),
               ),
               _MenuRow(
                 icon: LucideIcons.sunMoon,

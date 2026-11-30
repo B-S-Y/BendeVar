@@ -179,7 +179,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get voiceRetry => 'Tekrar dene';
 
   @override
-  String get voiceUnavailable => 'Sesli arama kullanılamıyor. Mikrofon iznini kontrol et.';
+  String get voiceUnavailable =>
+      'Sesli arama kullanılamıyor. Mikrofon iznini kontrol et.';
 
   @override
   String chatOpenHaveIt(String title) {
@@ -255,7 +256,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get favoritesEmptyTitle => 'Henüz favori ilanın yok';
 
   @override
-  String get favoritesEmptyBody => 'İlgini çeken ilanları kaydet, sonra buradan kolayca ulaş.';
+  String get favoritesEmptyBody =>
+      'İlgini çeken ilanları kaydet, sonra buradan kolayca ulaş.';
 
   @override
   String get favoritesExplore => 'İlanları keşfet';
@@ -271,10 +273,8 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get sortTitle => 'Sırala';
 
-
   @override
   String get sortFreeFirst => 'Ücretsizler önce';
-
 
   @override
   String get filterTitle => 'Filtrele';
@@ -291,7 +291,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get communitySelectTitle => 'Topluluk seç';
 
   @override
-  String get communitySelectBody => 'Ana sayfada yalnızca seçtiğin topluluğun ilanları görünür.';
+  String get communitySelectBody =>
+      'Ana sayfada yalnızca seçtiğin topluluğun ilanları görünür.';
 
   @override
   String get respondHaveIt => 'Bende Var';
@@ -507,7 +508,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get publishedBodyNeed =>
-      'İhtiyacın, topluluğunun İhtiyaçlar sekmesinde görünür. Biri \"Bende Var\" dediğinde bildirim alırsın.';
+      'İhtiyacın, seçilen toplulukların İhtiyaçlar sekmesinde görünür. Biri \"Bende Var\" dediğinde bildirim alırsın.';
 
   @override
   String get view => 'Görüntüle';
@@ -1229,4 +1230,227 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get helpContactEmail => 'destek@bendevar.app';
+
+  @override
+  String formErrorBanner(int n) {
+    return '$n alanı kontrol etmen gerekiyor. Kırmızı işaretli alanları düzelt.';
+  }
+
+  @override
+  String get errorPhotoRequired => 'En az 1 fotoğraf ekle.';
+
+  @override
+  String get errorTitleRequired => 'Eşyanın adını yaz.';
+
+  @override
+  String get errorCategoryRequired => 'Bir kategori seç.';
+
+  @override
+  String get errorConditionRequired => 'Ürün durumunu seç.';
+
+  @override
+  String get errorDatesRequired => 'Bir tarih aralığı seç.';
+
+  @override
+  String get errorDatesOrder => 'Bitiş tarihi başlangıçtan sonra olmalı.';
+
+  @override
+  String get errorPriceRequired => 'Ücreti yaz.';
+
+  @override
+  String get errorCommunityRequired => 'En az bir topluluk seç.';
+
+  @override
+  String get hintTitleListing => 'ör. Fizik 1 soru bankası';
+
+  @override
+  String get hintTitleNeed => 'ör. Calculus ders kitabı';
+
+  @override
+  String get fieldMaxLoan => 'En uzun ödünç süresi';
+
+  @override
+  String get hintMaxLoan => 'ör. 7 gün';
+
+  @override
+  String get priceAmountHint => 'Tutar ₺';
+
+  @override
+  String get priceWeekly => 'Haftalık';
+
+  @override
+  String get priceUnitDay => '/gün';
+
+  @override
+  String get priceUnitWeek => '/hafta';
+
+  @override
+  String get priceUnitTotal => 'toplam';
+
+  @override
+  String get sectionShare => 'Paylaşım ve teslim';
+
+  @override
+  String get fieldCommunities => 'Paylaşılacak topluluklar *';
+
+  @override
+  String get fieldPickup => 'Teslim yeri';
+
+  @override
+  String get hintPickup => 'ör. Kütüphane girişi';
+
+  @override
+  String get preview => 'Önizle';
+
+  @override
+  String get previewTitle => 'Önizleme';
+
+  @override
+  String get previewHomeLabel => 'Ana sayfadaki görünüm';
+
+  @override
+  String get previewDetailLabel => 'Detay sayfasındaki görünüm';
+
+  @override
+  String get publishRetry => 'Tekrar dene';
+
+  @override
+  String get publishFailed =>
+      'Yayınlanamadı. İnternet bağlantını kontrol edip tekrar dene.';
+
+  @override
+  String get exitFormTitle => 'Formu yarıda bırakmak istiyor musun?';
+
+  @override
+  String get exitFormLeave => 'Çık';
+
+  @override
+  String get photoSheetTitle => 'Fotoğraf ekle';
+
+  @override
+  String get photoCamera => 'Kamerayla çek';
+
+  @override
+  String get photoGallery => 'Galeriden seç';
+
+  @override
+  String get photoRemove => 'Fotoğrafı kaldır';
+
+  @override
+  String get dateSheetTitle => 'Tarih seç';
+
+  @override
+  String get dateStart => 'Başlangıç';
+
+  @override
+  String get dateEnd => 'Bitiş';
+
+  @override
+  String get dateSave => 'Tarihleri kaydet';
+
+  @override
+  String get datePrevMonth => 'Önceki ay';
+
+  @override
+  String get dateNextMonth => 'Sonraki ay';
+
+  @override
+  String get weekdaysShort => 'Pt,Sa,Ça,Pe,Cu,Ct,Pz';
+
+  @override
+  String get rowNeeded => 'Lazım';
+
+  @override
+  String get rowBudget => 'Bütçe';
+
+  @override
+  String budgetUpTo(String price) {
+    return 'En fazla $price';
+  }
+
+  @override
+  String cardNeeded(String range) {
+    return 'Lazım: $range';
+  }
+
+  @override
+  String cardBudget(String price) {
+    return 'Bütçe: $price';
+  }
+
+  @override
+  String get ownerTitleListing => 'İlanım';
+
+  @override
+  String get ownerTitleNeed => 'İhtiyacım';
+
+  @override
+  String respondersListing(int n) {
+    return 'İhtiyacım Var diyenler ($n)';
+  }
+
+  @override
+  String respondersNeed(int n) {
+    return 'Bende Var diyenler ($n)';
+  }
+
+  @override
+  String get responseStatusPending => 'Beklemede';
+
+  @override
+  String get noResponders => 'Henüz kimse yanıt vermedi.';
+
+  @override
+  String get unpublish => 'Yayından kaldır';
+
+  @override
+  String get unpublishTitle => 'Yayından kaldırılsın mı?';
+
+  @override
+  String get unpublishedSnack => 'Yayından kaldırıldı.';
+
+  @override
+  String get editTitle => 'Düzenle';
+
+  @override
+  String get saveChanges => 'Değişiklikleri kaydet';
+
+  @override
+  String editSavedListing(int n) {
+    return 'Değişiklikler kaydedildi. İhtiyacım Var diyen $n kişiye bildirildi.';
+  }
+
+  @override
+  String editSavedNeed(int n) {
+    return 'Değişiklikler kaydedildi. Bende Var diyen $n kişiye bildirildi.';
+  }
+
+  @override
+  String get editSavedPlain => 'Değişiklikler kaydedildi.';
+
+  @override
+  String get statusOpen => 'Açık';
+
+  @override
+  String get photoFailed =>
+      'Fotoğraf eklenemedi. Kamera ya da galeri izinlerini kontrol edip tekrar dene.';
+
+  @override
+  String get myListingsTab => 'İlanlarım';
+
+  @override
+  String get myNeedsTab => 'İhtiyaçlarım';
+
+  @override
+  String get emptyMyListings =>
+      'Henüz ilanın yok. Alt menüdeki logodan \"Bende var\" diyerek ilan verebilirsin.';
+
+  @override
+  String get emptyMyNeeds =>
+      'Henüz ihtiyacın yok. Alt menüdeki logodan \"İhtiyacım var\" diyerek ihtiyaç oluşturabilirsin.';
+
+  @override
+  String responseCount(int n) {
+    return '$n yanıt';
+  }
 }

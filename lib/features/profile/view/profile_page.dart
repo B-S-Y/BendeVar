@@ -9,9 +9,8 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../core/widgets/app_buttons.dart';
-import '../../../core/widgets/coming_soon_page.dart';
-import '../../../core/widgets/sheets.dart';
-import '../../../data/models/models.dart';
+import '../../../core/widgets/photo_image.dart';
+import '../../../data/models/profile_models.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/viewmodel/auth_view_model.dart';
 import '../viewmodel/profile_view_models.dart';
@@ -29,20 +28,12 @@ class ProfilePage extends StatelessWidget {
     final vm = context.watch<ProfileViewModel>();
     final user = auth.user;
     if (user == null) return const SizedBox.shrink();
-
-    Future<void> logout() async {
-      final ok = await showConfirmSheet(
-        context,
-        title: l.logoutTitle,
-        messages: [l.logoutLine1],
-        cancelLabel: l.cancel,
-        confirmLabel: l.logout,
-      );
-      if (ok && context.mounted) {
-        await auth.signOut();
-        if (context.mounted) context.go('/welcome');
-      }
-    }
+    // Başka kullanıcı girdiyse önceki kullanıcının verisi sıfırlanır.
+    vm.bindUser(user);
+    final details = vm.details;
+    final name = details?.displayName ?? user.displayName;
+    final department = details?.department ?? user.department;
+    final bio = details?.bio ?? user.bio;
 
     return ListView(
       padding: EdgeInsets.zero,
@@ -82,17 +73,25 @@ class ProfilePage extends StatelessWidget {
               const SizedBox(height: AppSpacing.md),
               Row(
                 children: [
-                  Container(
-                    width: AppSizes.avatarLg * 2 / 1.5,
-                    height: AppSizes.avatarLg * 2 / 1.5,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: c.disabledBg,
-                      shape: BoxShape.circle,
-                    ),
-                    child: Text(
-                      user.initials,
-                      style: AppTypography.brand.copyWith(color: c.textPrimary),
+                  PhotoImage(
+                    path: details?.photoPath,
+                    width: AppSizes.avatarLg,
+                    height: AppSizes.avatarLg,
+                    radius: BorderRadius.circular(AppSizes.avatarLg / 2),
+                    fallback: Container(
+                      width: AppSizes.avatarLg,
+                      height: AppSizes.avatarLg,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: c.disabledBg,
+                        shape: BoxShape.circle,
+                      ),
+                      child: Text(
+                        user.initials,
+                        style: AppTypography.brand.copyWith(
+                          color: c.textPrimary,
+                        ),
+                      ),
                     ),
                   ),
                   const SizedBox(width: AppSpacing.lg),
@@ -104,24 +103,30 @@ class ProfilePage extends StatelessWidget {
                           children: [
                             Flexible(
                               child: Text(
-                                user.displayName,
+                                name,
                                 style: AppTypography.title1.copyWith(
                                   color: c.onAppBar,
                                 ),
                               ),
                             ),
                             const SizedBox(width: AppSpacing.sm),
-                            Icon(
-                              LucideIcons.badgeCheck,
-                              size: AppSizes.iconAppBar + 2,
-                              color: c.accent,
+                            Tooltip(
+                              message: l.profileVerified,
+                              child: Icon(
+                                LucideIcons.badgeCheck,
+                                size: AppSizes.iconAppBar + 2,
+                                color: c.accent,
+                              ),
                             ),
                           ],
                         ),
                         Text(
-                          '${user.department} · ${user.community.shortName}',
+                          [
+                            if (department.isNotEmpty) department,
+                            user.community.shortName,
+                          ].join(' · '),
                           style: AppTypography.bodySmall.copyWith(
-                            color: c.onAppBar.withValues(alpha: 0.8),
+                            color: c.onHeroMuted,
                           ),
                         ),
                       ],
@@ -129,20 +134,23 @@ class ProfilePage extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: AppSpacing.md),
-              Text(
-                user.bio,
-                style: AppTypography.bodySmall.copyWith(
-                  color: c.onAppBar.withValues(alpha: 0.85),
+              if (bio.isNotEmpty) ...[
+                const SizedBox(height: AppSpacing.md),
+                Text(
+                  bio,
+                  style: AppTypography.bodySmall.copyWith(
+                    color: c.onHeroMuted,
+                  ),
                 ),
-              ),
+              ],
               const SizedBox(height: AppSpacing.md),
               Material(
                 color: c.disabledBg,
                 shape: const StadiumBorder(),
                 child: InkWell(
+                  key: const Key('profile-edit'),
                   customBorder: const StadiumBorder(),
-                  onTap: () => showComingSoonSnack(context),
+                  onTap: () => context.push('/profile/edit'),
                   child: SizedBox(
                     height: AppSizes.buttonHeight - AppSpacing.sm,
                     width: double.infinity,
@@ -177,33 +185,39 @@ class ProfilePage extends StatelessWidget {
               Row(
                 children: [
                   _Stat(
+                    key: const Key('profile-stat-rating'),
                     value: Formatters.decimal(user.rating, locale),
                     label: l.statRating,
                     star: true,
+                    onTap: () => context.push('/profile/reviews'),
                   ),
                   const SizedBox(width: AppSpacing.sm),
                   _Stat(
                     value: '${user.transactions}',
                     label: l.statTransactions,
+                    onTap: () => context.push('/profile/history'),
                   ),
                   const SizedBox(width: AppSpacing.sm),
                   _Stat(
                     value: Formatters.percent(user.onTimeRate, locale),
                     label: l.statOnTime,
+                    onTap: () => context.push('/profile/reviews'),
                   ),
                 ],
               ),
-              const SizedBox(height: AppSpacing.lg),
-              Text(
-                l.sectionPending,
-                style: AppTypography.title2.copyWith(color: c.textPrimary),
-              ),
-              const SizedBox(height: AppSpacing.md),
-              for (final p in vm.pending)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-                  child: _PendingCard(item: p),
+              if (vm.pending.isNotEmpty) ...[
+                const SizedBox(height: AppSpacing.lg),
+                Text(
+                  l.sectionPending,
+                  style: AppTypography.title2.copyWith(color: c.textPrimary),
                 ),
+                const SizedBox(height: AppSpacing.md),
+                for (final p in vm.pending)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                    child: _PendingCard(item: p),
+                  ),
+              ],
               const SizedBox(height: AppSpacing.md),
               Row(
                 children: [
@@ -217,7 +231,7 @@ class ProfilePage extends StatelessWidget {
                   ),
                   AppIconButton(
                     icon: LucideIcons.arrowRight,
-                    tooltip: l.loansTitle,
+                    tooltip: l.profileSeeAll,
                     onPressed: () => context.push('/loans'),
                   ),
                 ],
@@ -226,6 +240,7 @@ class ProfilePage extends StatelessWidget {
                 children: [
                   Expanded(
                     child: _LoanTile(
+                      key: const Key('profile-borrowed'),
                       icon: LucideIcons.arrowDownLeft,
                       label: l.borrowed,
                       count: vm.borrowedCount,
@@ -235,6 +250,7 @@ class ProfilePage extends StatelessWidget {
                   const SizedBox(width: AppSpacing.md),
                   Expanded(
                     child: _LoanTile(
+                      key: const Key('profile-lent'),
                       icon: LucideIcons.arrowUpRight,
                       label: l.lent,
                       count: vm.lentCount,
@@ -243,22 +259,34 @@ class ProfilePage extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: AppSpacing.sm),
-              _MenuRow(
-                icon: LucideIcons.listChecks,
-                label: l.myListingsAndNeeds,
-                onTap: () => context.push('/my-listings'),
-              ),
-              _MenuRow(
-                icon: LucideIcons.sunMoon,
-                label: l.themeAndLanguage,
-                onTap: () => showThemeLanguageSheet(context),
-              ),
-              _MenuRow(
-                icon: LucideIcons.logOut,
-                label: l.logout,
-                onTap: logout,
-                destructive: true,
+              const SizedBox(height: AppSpacing.md),
+              _MenuGroup(
+                rows: [
+                  _MenuRow(
+                    key: const Key('profile-menu-needs'),
+                    icon: LucideIcons.listChecks,
+                    label: l.profileMenuNeeds,
+                    onTap: () => context.push('/profile/needs'),
+                  ),
+                  _MenuRow(
+                    key: const Key('profile-menu-published'),
+                    icon: LucideIcons.package,
+                    label: l.myPublished,
+                    onTap: () => context.push('/my-listings'),
+                  ),
+                  _MenuRow(
+                    key: const Key('profile-menu-history'),
+                    icon: LucideIcons.history,
+                    label: l.profileMenuHistory,
+                    onTap: () => context.push('/profile/history'),
+                  ),
+                  _MenuRow(
+                    key: const Key('profile-menu-favorites'),
+                    icon: LucideIcons.heart,
+                    label: l.favoritesTitle,
+                    onTap: () => context.push('/favorites'),
+                  ),
+                ],
               ),
             ],
           ),
@@ -269,46 +297,63 @@ class ProfilePage extends StatelessWidget {
 }
 
 class _Stat extends StatelessWidget {
-  const _Stat({required this.value, required this.label, this.star = false});
+  const _Stat({
+    super.key,
+    required this.value,
+    required this.label,
+    required this.onTap,
+    this.star = false,
+  });
   final String value;
   final String label;
   final bool star;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     return Expanded(
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
-        decoration: BoxDecoration(
-          color: c.card,
+      child: Material(
+        color: c.card,
+        shape: RoundedRectangleBorder(
           borderRadius: AppRadius.cardLargeR,
-          border: Border.all(color: c.cardBorder),
+          side: BorderSide(color: c.cardBorder),
         ),
-        child: Column(
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+        child: InkWell(
+          borderRadius: AppRadius.cardLargeR,
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
+            child: Column(
               children: [
-                Text(
-                  value,
-                  style: AppTypography.title1.copyWith(color: c.textPrimary),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      value,
+                      style: AppTypography.title1.copyWith(
+                        color: c.textPrimary,
+                      ),
+                    ),
+                    if (star) ...[
+                      const SizedBox(width: AppSpacing.xs),
+                      Icon(
+                        LucideIcons.star,
+                        size: AppSizes.iconRow,
+                        color: c.warningFg,
+                      ),
+                    ],
+                  ],
                 ),
-                if (star) ...[
-                  const SizedBox(width: AppSpacing.xs),
-                  Icon(
-                    LucideIcons.star,
-                    size: AppSizes.iconRow,
-                    color: c.warningFg,
+                Text(
+                  label,
+                  style: AppTypography.caption.copyWith(
+                    color: c.textSecondary,
                   ),
-                ],
+                ),
               ],
             ),
-            Text(
-              label,
-              style: AppTypography.caption.copyWith(color: c.textSecondary),
-            ),
-          ],
+          ),
         ),
       ),
     );
@@ -317,7 +362,7 @@ class _Stat extends StatelessWidget {
 
 class _PendingCard extends StatelessWidget {
   const _PendingCard({required this.item});
-  final PendingItem item;
+  final ProfilePending item;
 
   @override
   Widget build(BuildContext context) {
@@ -325,34 +370,40 @@ class _PendingCard extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context).languageCode;
     final (fg, bg, icon, title, sub) = switch (item.kind) {
-      PendingKind.newResponses => (
+      PendingProfileKind.newResponses => (
         c.infoFg,
         c.infoBg,
         LucideIcons.inbox,
         l.pendingNewResponses(item.count),
         item.itemTitle,
       ),
-      PendingKind.overdue => (
+      PendingProfileKind.overdue => (
         c.errorFg,
         c.errorBg,
         LucideIcons.calendarX,
-        l.daysLate(1),
+        l.daysLate(item.daysLate),
         item.itemTitle,
       ),
-      PendingKind.handover => (
+      PendingProfileKind.handover => (
         c.warningFg,
         c.warningBg,
         LucideIcons.qrCode,
         l.pendingHandover,
-        '${item.itemTitle} · ${Formatters.weekdayLong(item.when!, locale)}',
+        item.when == null
+            ? item.itemTitle
+            : '${item.itemTitle} · '
+                  '${Formatters.weekdayLong(item.when!, locale)}',
       ),
     };
+    final target = item.targetId;
     return Material(
       color: bg,
       borderRadius: AppRadius.cardLargeR,
       child: InkWell(
         borderRadius: AppRadius.cardLargeR,
-        onTap: () => context.push('/loans'),
+        onTap: () => target == null
+            ? context.push('/profile/needs')
+            : context.push('/deals/$target'),
         child: Padding(
           padding: const EdgeInsets.all(AppSpacing.lg),
           child: Row(
@@ -389,6 +440,7 @@ class _PendingCard extends StatelessWidget {
 
 class _LoanTile extends StatelessWidget {
   const _LoanTile({
+    super.key,
     required this.icon,
     required this.label,
     required this.count,
@@ -417,8 +469,8 @@ class _LoanTile extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                width: AppSizes.avatar + AppSpacing.sm,
-                height: AppSizes.avatar + AppSpacing.sm,
+                width: AppSizes.avatar - AppSpacing.sm,
+                height: AppSizes.avatar - AppSpacing.sm,
                 decoration: BoxDecoration(
                   color: c.disabledBg,
                   shape: BoxShape.circle,
@@ -446,54 +498,68 @@ class _LoanTile extends StatelessWidget {
   }
 }
 
-class _MenuRow extends StatelessWidget {
-  const _MenuRow({
-    required this.icon,
-    required this.label,
-    required this.onTap,
-    this.destructive = false,
-  });
-  final IconData icon;
-  final String label;
-  final VoidCallback onTap;
-  final bool destructive;
+/// Tek kart içinde ayraçlı menü (5.01 alt kısım).
+class _MenuGroup extends StatelessWidget {
+  const _MenuGroup({required this.rows});
+  final List<Widget> rows;
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final fg = destructive ? c.errorFg : c.textPrimary;
-    return Padding(
-      padding: const EdgeInsets.only(top: AppSpacing.sm),
-      child: Material(
-        color: c.card,
-        shape: RoundedRectangleBorder(
-          borderRadius: AppRadius.cardLargeR,
-          side: BorderSide(color: c.cardBorder),
-        ),
-        child: InkWell(
-          borderRadius: AppRadius.cardLargeR,
-          onTap: onTap,
-          child: Container(
-            constraints: const BoxConstraints(minHeight: AppSizes.buttonHeight),
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
-            child: Row(
-              children: [
-                Icon(icon, size: AppSizes.iconAppBar, color: fg),
-                const SizedBox(width: AppSpacing.lg),
-                Expanded(
-                  child: Text(
-                    label,
-                    style: AppTypography.bodyStrong.copyWith(color: fg),
-                  ),
-                ),
-                Icon(
-                  LucideIcons.chevronRight,
-                  size: AppSizes.iconAppBar,
-                  color: c.textSecondary,
-                ),
-              ],
+    return Material(
+      color: c.card,
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        borderRadius: AppRadius.cardLargeR,
+        side: BorderSide(color: c.cardBorder),
+      ),
+      child: Column(
+        children: [
+          for (var i = 0; i < rows.length; i++) ...[
+            if (i > 0) Divider(height: 1, color: c.cardBorder),
+            rows[i],
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _MenuRow extends StatelessWidget {
+  const _MenuRow({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return InkWell(
+      onTap: onTap,
+      child: Container(
+        constraints: const BoxConstraints(minHeight: AppSizes.buttonHeight),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+        child: Row(
+          children: [
+            Icon(icon, size: AppSizes.iconAppBar, color: c.textPrimary),
+            const SizedBox(width: AppSpacing.lg),
+            Expanded(
+              child: Text(
+                label,
+                style: AppTypography.bodyStrong.copyWith(color: c.textPrimary),
+              ),
             ),
-          ),
+            Icon(
+              LucideIcons.chevronRight,
+              size: AppSizes.iconAppBar,
+              color: c.textSecondary,
+            ),
+          ],
         ),
       ),
     );

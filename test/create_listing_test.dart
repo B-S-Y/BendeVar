@@ -7,6 +7,7 @@ import 'package:bende_var/features/create_listing/view/create_listing_page.dart'
 import 'package:bende_var/features/create_listing/viewmodel/create_listing_view_model.dart';
 import 'package:bende_var/features/create_listing/viewmodel/my_listings_view_model.dart';
 import 'package:bende_var/features/home/viewmodel/home_view_model.dart';
+import 'package:bende_var/features/profile/view/profile_page.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
@@ -320,14 +321,24 @@ void main() {
     Future<void> openMyListings(WidgetTester tester) async {
       await tester.tap(find.byIcon(LucideIcons.user));
       await tester.pumpAndSettle();
-      await tester.scrollUntilVisible(
-        find.text('İhtiyaçlarım ve ilanlarım'),
-        200,
-        scrollable: find.byType(Scrollable).first,
-      );
-      await tester.drag(find.byType(Scrollable).first, const Offset(0, -150));
+      // Profil verisi (mock gecikmesi) yüklensin.
+      await tester.pump(const Duration(seconds: 1));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('İhtiyaçlarım ve ilanlarım'));
+      final row = find.byKey(const Key('profile-menu-published'));
+      await tester.scrollUntilVisible(
+        row,
+        200,
+        scrollable: find
+            .descendant(
+              of: find.byType(ProfilePage),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+      // Kenarı görünür olunca durur; satır alt menünün altında kalmasın.
+      await tester.ensureVisible(row);
+      await tester.pumpAndSettle();
+      await tester.tap(row);
       await tester.pumpAndSettle();
     }
 

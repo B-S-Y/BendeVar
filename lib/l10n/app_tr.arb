@@ -350,7 +350,6 @@
   "loansTitle": "Ödünçlerim",
   "borrowed": "Aldıklarım",
   "lent": "Verdiklerim",
-  "myListingsAndNeeds": "İhtiyaçlarım ve ilanlarım",
   "themeAndLanguage": "Tema ve dil",
   "logout": "Çıkış yap",
   "logoutTitle": "Çıkış yapılsın mı?",
@@ -626,6 +625,255 @@
   "helpA3": "Giriş ekranında \"Şifremi unuttum\"a dokun; e-postana bir yenileme bağlantısı gönderelim.",
   "helpContact": "Hâlâ çözemedin mi? Bize yaz:",
   "helpContactEmail": "destek@bendevar.app",
+  "profileVerified": "Kurum e-postası doğrulandı",
+  "profileSeeAll": "Tümünü gör",
+  "profileMenuNeeds": "İhtiyaçlarım ve karşılıklar",
+  "profileMenuHistory": "İşlem geçmişi",
+  "profileMessage": "Mesaj",
+  "profileEditTitle": "Profili düzenle",
+  "profileChangePhoto": "Fotoğrafı değiştir",
+  "profileDepartment": "Bölüm",
+  "profileBio": "Kısa biyografi",
+  "profileBioCount": "{count} / {max}",
+  "@profileBioCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "profileDeliveryPoints": "Teslim noktaları",
+  "profileNameRequired": "Adını yaz.",
+  "profileSaved": "Profilin güncellendi.",
+  "reviewsTitle": "Değerlendirmelerim",
+  "reviewCount": "{n} değerlendirme",
+  "@reviewCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewLent": "{item} ödünç verdi",
+  "@reviewLent": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewBorrowed": "{item} ödünç aldı",
+  "@reviewBorrowed": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "tagOnTime": "Zamanında iade",
+  "tagCareful": "Özenli",
+  "tagGoodCommunication": "İletişimi iyi",
+  "tagClean": "Eşya temizdi",
+  "profileTransactions": "{n} işlem",
+  "@profileTransactions": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "publicTabItems": "İlanları",
+  "publicTabNeeds": "İhtiyaçları",
+  "publicTabReviews": "Yorumlar",
+  "publicDailyPrice": "günlük {price}",
+  "@publicDailyPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "publicHaveIt": "Bende var",
+  "publicNoItems": "Henüz ilanı yok.",
+  "publicNoNeeds": "Açık ihtiyacı yok.",
+  "profileReportUser": "Şikâyet et",
+  "profileBlockUser": "Engelle",
+  "loansEmpty": "Burada gösterilecek ödünç yok.",
+  "loansNothingToScan": "Teslim bekleyen eşya yok.",
+  "dealHandover": "Teslim",
+  "dealTakeBack": "İade al",
+  "dealDueToday": "Bugün iade",
+  "dealCompleted": "Tamamlandı",
+  "dealCancelled": "İptal",
+  "dealCancelledBefore": "Teslimden önce",
+  "earlyReturnWhen": "Ne zaman?",
+  "earlyReturnWhere": "Nerede?",
+  "earlyReturnOther": "Başka zaman",
+  "earlyReturnSentSnack": "Erken iade isteği gönderildi.",
+  "earlyReturnRequest": "Erken iade isteği",
+  "earlyReturnSent": "Erken iade isteğin gönderildi",
+  "earlyReturnAccept": "Erken iadeyi kabul et",
+  "earlyReturnReject": "Erken iadeyi reddet",
+  "earlyReturnAccepted": "Erken iade kabul edildi.",
+  "earlyReturnRejected": "Erken iade reddedildi.",
+  "dealDetailTitle": "İşlem detayı",
+  "dealDetailShort": "Detay",
+  "dealNotFound": "Bu işlem bulunamadı.",
+  "dealRoleBorrowed": "Ödünç aldın · {name}",
+  "@dealRoleBorrowed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dealRoleBorrowing": "Ödünç alıyorsun · {name}",
+  "@dealRoleBorrowing": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dealRoleLent": "Ödünç verdin · {name}",
+  "@dealRoleLent": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dealRoleLending": "Ödünç veriyorsun · {name}",
+  "@dealRoleLending": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dealLateDays": "Gecikti · {n} gün",
+  "@dealLateDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dealOnLoanDaysLeft": "Ödünçte · {n} gün kaldı",
+  "@dealOnLoanDaysLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dealOverdueBanner": "İade tarihi geçti",
+  "dealDays": "{n} gün",
+  "@dealDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dealPriceDaily": "Günlük {price}",
+  "@dealPriceDaily": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "dealPaymentCash": "elden",
+  "dealPaymentIban": "IBAN",
+  "dealStepAgreed": "Anlaşıldı",
+  "dealStepHandover": "Teslim",
+  "dealStepReceived": "Teslim alındı",
+  "dealStepGiven": "Teslim edildi",
+  "dealStepReturn": "İade",
+  "dealReturnedLate": "{n} gün geç",
+  "@dealReturnedLate": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dealReminderOn": "Hatırlatma açık",
+  "dealReminderOff": "Hatırlatma kapalı",
+  "dealRemind": "Hatırlat",
+  "dealReminderSent": "Hatırlatma gönderildi.",
+  "quoted": "“{text}”",
+  "@quoted": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "reportTitle": "Sorun bildir",
+  "issueDamaged": "Hasarlı / eksik",
+  "issueLate": "Gecikti",
+  "issueNoShow": "Gelmedi",
+  "issueOther": "Diğer",
+  "reportDescriptionHint": "Açıklama (isteğe bağlı)",
+  "reportAddPhoto": "Fotoğraf ekle",
+  "reportSent": "Bildirimin alındı.",
+  "needsTitle": "İhtiyaçlarım",
+  "needsOpen": "Açık",
+  "needsClosed": "Kapandı",
+  "needsEmpty": "Burada gösterilecek ihtiyaç yok.",
+  "needsResponseCount": "{n} karşılık",
+  "@needsResponseCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "needsNoResponses": "Henüz karşılık yok",
+  "needsNew": "Yeni",
+  "needsNegotiating": "Pazarlıkta",
+  "needsReject": "Reddet",
+  "needsNegotiate": "Mesajla pazarlık",
+  "needsAccept": "Kabul et",
+  "needsRejected": "Karşılık reddedildi.",
+  "needsInChat": "Mesajda sürüyor",
+  "needsOpenChat": "Aç",
+  "agreedTitle": "Anlaştınız!",
+  "agreedGoDetail": "Detaya git",
+  "historyBorrowed": "ödünç aldın",
+  "historyLent": "ödünç verdin",
+  "historyCancelled": "iptal",
+  "historyEmpty": "Henüz tamamlanan işlem yok.",
+  "scanInstruction": "Kodu çerçeveye al",
+  "scanFlash": "Fener",
+  "scanSampleHandover": "Teslim (örnek)",
+  "scanSampleReturn": "İade (örnek)",
+  "codeEnterManually": "Kodu elle gir",
+  "codeConfirm": "Onayla",
+  "codeDelete": "Sil",
+  "codeInvalid": "Kod geçersiz. Tekrar dene.",
+  "codeTitle": "Teslim / iade kodu",
+  "codeExpired": "Süre doldu",
+  "codeRefresh": "Kodu yenile",
+  "codeHint": "Karşı taraf okutunca tamamlanır",
+  "rateAction": "Değerlendir",
+  "rateEdit": "Değerlendirmeyi düzenle",
+  "rateStars": "{n} yıldız",
+  "@rateStars": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "rateComment": "Yorum",
+  "rateCommentHint": "Deneyimini kısaca yaz",
+  "rateSaved": "Değerlendirmen kaydedildi.",
   "formErrorBanner": "{n} alanı kontrol etmen gerekiyor. Kırmızı işaretli alanları düzelt.",
   "@formErrorBanner": {
     "placeholders": {
@@ -755,5 +1003,12 @@
         "type": "int"
       }
     }
-  }
+  },
+  "myPublished": "Yayınladıklarım",
+  "reportRemovePhoto": "Fotoğrafı kaldır",
+  "reportUserTitle": "Kullanıcıyı şikâyet et",
+  "reportUserInappropriate": "Uygunsuz davranış",
+  "reportUserFake": "Sahte profil",
+  "reportUserHarassment": "Taciz / rahatsız etme",
+  "reportUserSent": "Şikâyetin alındı, inceleyeceğiz."
 }

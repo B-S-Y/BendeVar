@@ -147,3 +147,12 @@ flutter create (minSdk 23), Inter TTF, logo, açık+koyu tema token'ları, Theme
 **Bilinenler**
 - `dart format`, Emine'nin birkaç dosyasında yalnızca biçim farkı bıraktı (favorites_page, home_sheets, home_view_model, listing_icons + 2 test) ve `pubspec.lock` değişti; istenmiyorsa geri alın.
 
+
+## Sudem · 5.xx modülü (dal: sudem/profil-islemler)
+- [x] Figma "Profil ve işlem yönetimi · Sudem (Kişi 5)" bölümündeki 5.01–5.23 ekranları uygulandı: Profilim, Profili düzenle, Değerlendirmelerim, Başka profil (İlanları / İhtiyaçları / Yorumlar), Ödünçlerim (Aldıklarım / Verdiklerim), Erken iade sheet'i, İşlem detayı (4 durum), Sorun bildir, İhtiyaçlarım ve karşılıklar, Anlaştınız, İşlem geçmişi, QR okut, Kodu elle gir, Teslim alındı/edildi, Teslim/iade kodu, Tamamlandı, Değerlendir.
+- Veri: `ProfileRepository` + `MockProfileRepository` (DI'da `profile`), modeller `lib/data/models/profile_models.dart`.
+- Rotalar `lib/features/profile/profile_routes.dart` (router.dart'ta tek satır `...profileRoutes(deps, rootKey)`); `/loans` oraya taşındı. Yeni: `/profile/edit`, `/profile/reviews`, `/profile/needs`, `/profile/history`, `/profile/agreed/:id`, `/people/:name`, `/deals/:id` (+ `/report`, `/scan`, `/code-entry`, `/code`, `/done`, `/rate`).
+- Profil dışında değişen tek satırlar: `lib/app/di.dart` (profile deposu), `lib/app/app.dart` (`ProfileViewModel(deps.profile)`), `lib/app/router.dart` (rotalar), ARB'lere yalnızca yeni anahtarlar, `test/screens_test.dart` profil testi (tema/dil ve çıkış artık Ayarlar'dan).
+- Testler: `test/profile_test.dart`. Sapmalar: DEVIATIONS.md "Kişi 5" bölümü.
+- [x] QR ve kamera (ekip kararı): `mobile_scanner` + `qr_flutter`, manifest'e kamera izni, CLAUDE.md paket listesi güncellendi. Kamera gerçek telefonda denenmeli; emülatörde "Kodu elle gir" kullanılır.
+- [x] Firebase'den önce (A grubu): profil fotoğrafı, Sorun bildir fotoğrafları, başka profilde gerçek ilan/ihtiyaçlar, Şikâyet et ekranı. Sonraki adımlar (B/C grubu ve Firebase sonrası) PR açıklamasında.

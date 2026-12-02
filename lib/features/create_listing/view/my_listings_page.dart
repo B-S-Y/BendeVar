@@ -55,7 +55,7 @@ class MyListingsPage extends StatelessWidget {
                 ),
                 Expanded(
                   child: Text(
-                    l.myListingsAndNeeds,
+                    l.myPublished,
                     style: AppTypography.title1.copyWith(color: c.onAppBar),
                   ),
                 ),

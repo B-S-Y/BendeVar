@@ -1010,5 +1010,40 @@
   "reportUserInappropriate": "Uygunsuz davranış",
   "reportUserFake": "Sahte profil",
   "reportUserHarassment": "Taciz / rahatsız etme",
-  "reportUserSent": "Şikâyetin alındı, inceleyeceğiz."
+  "reportUserSent": "Şikâyetin alındı, inceleyeceğiz.",
+  "chatMenuTitle": "Sohbet",
+  "menuReport": "Bildir",
+  "menuBlock": "Engelle",
+  "menuDeleteChat": "Sohbeti sil",
+  "chatReportTitle": "Neden bildiriyorsun?",
+  "reportReasonItem": "Uygunsuz eşya",
+  "reportReasonScam": "Dolandırıcılık",
+  "reportReasonOffensive": "Rahatsız edici mesaj",
+  "reportSentSnack": "Bildirimin alındı.",
+  "blockTitle": "{name} engellensin mi?",
+  "@blockTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "blockBody": "Sana mesaj gönderemez.",
+  "blockedSnack": "Kişi engellendi",
+  "deleteChatTitle": "Sohbet silinsin mi?",
+  "deleteChatBody": "Sadece senin listenden kalkar.",
+  "deleteAction": "Sil",
+  "chatDeletedSnack": "Sohbet silindi",
+  "acceptAction": "Kabul et",
+  "rejectAction": "Reddet",
+  "rejected": "Reddedildi",
+  "pending": "Bekleniyor",
+  "returnReportedSnack": "İade bildirildi, {name} onaylayacak.",
+  "@returnReportedSnack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

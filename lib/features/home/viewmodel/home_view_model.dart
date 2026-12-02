@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
+import '../../../core/utils/fuzzy_search.dart';
 import '../../../data/models/models.dart';
 import '../../../data/repositories/repositories.dart';
 
@@ -83,8 +84,11 @@ class HomeViewModel extends ChangeNotifier {
         l.condition != condition) {
       return false;
     }
-    final q = _query.trim().toLowerCase();
-    if (q.isNotEmpty && !l.title.toLowerCase().contains(q)) return false;
+    // Benzerlik araması: başlık + kategori/durum/veriliş + açıklama +
+    // teslim yeri/kişi; puanı %75 ve üstü olanlar (FuzzySearch).
+    if (_query.trim().isNotEmpty && !FuzzySearch.matches(_query, l)) {
+      return false;
+    }
     return true;
   }
 

@@ -167,6 +167,15 @@ class AppLocalizationsTr extends AppLocalizations {
   String get favoriteRemove => 'Favorilerden çıkar';
 
   @override
+  String get favoritesEmptyTitleNeeds => 'Henüz favori ihtiyacın yok';
+
+  @override
+  String get favoritesEmptyBodyNeeds => 'İlgini çeken ihtiyaçları kaydet, sonra buradan kolayca ulaş.';
+
+  @override
+  String get favoritesExploreNeeds => 'İhtiyaçları keşfet';
+
+  @override
   String get voiceListening => 'Dinleniyor…';
 
   @override

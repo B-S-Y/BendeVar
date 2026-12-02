@@ -77,6 +77,19 @@ class ChatViewModel extends ChangeNotifier {
     return true;
   }
 
+  /// Gelen karşılığı kabul / ret (yalnızca karşı taraftan gelen, bekleyen).
+  Future<void> respond(Message m, {required bool accept}) async {
+    if (m.fromMe || !m.isPending) return;
+    await _repo.respond(chatId, m.id, accept: accept);
+  }
+
+  /// Bildir: MVP'de sunucu yok; seçilen neden kaydedilmiş sayılır.
+  Future<void> report(int reasonIndex) async {}
+
+  Future<void> block() => _repo.blockPeer(chatId);
+
+  Future<void> delete() => _repo.removeChat(chatId);
+
   @override
   void dispose() {
     _sub?.cancel();
@@ -85,7 +98,7 @@ class ChatViewModel extends ChangeNotifier {
 }
 
 class NotificationsViewModel extends ChangeNotifier {
-  NotificationsViewModel(this._repo) {
+  NotificationsViewModel(this._repo, [this._chats]) {
     _items = _repo.current;
     _sub = _repo.watchNotifications().listen((n) {
       _items = n;
@@ -94,6 +107,7 @@ class NotificationsViewModel extends ChangeNotifier {
   }
 
   final NotificationRepository _repo;
+  final ChatRepository? _chats;
   StreamSubscription<List<AppNotification>>? _sub;
   List<AppNotification> _items = const [];
 
@@ -125,6 +139,12 @@ class NotificationsViewModel extends ChangeNotifier {
 
   Future<void> markAllRead() => _repo.markAllRead();
   Future<void> markRead(String id) => _repo.markRead(id);
+
+  /// "İade ettim": kart kalkar, karşı taraf onaylayacak.
+  Future<void> markReturned(String id) => _repo.markReturned(id);
+
+  /// Bildirimdeki kişiyle sohbet varsa id'si (yoksa null).
+  String? chatIdFor(AppNotification n) => _chats?.chatIdForPeer(n.peerName);
 
   @override
   void dispose() {

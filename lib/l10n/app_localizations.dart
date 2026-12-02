@@ -3511,6 +3511,132 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Şikâyetin alındı, inceleyeceğiz.'**
   String get reportUserSent;
+
+  /// No description provided for @chatMenuTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sohbet'**
+  String get chatMenuTitle;
+
+  /// No description provided for @menuReport.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bildir'**
+  String get menuReport;
+
+  /// No description provided for @menuBlock.
+  ///
+  /// In tr, this message translates to:
+  /// **'Engelle'**
+  String get menuBlock;
+
+  /// No description provided for @menuDeleteChat.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sohbeti sil'**
+  String get menuDeleteChat;
+
+  /// No description provided for @chatReportTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Neden bildiriyorsun?'**
+  String get chatReportTitle;
+
+  /// No description provided for @reportReasonItem.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uygunsuz eşya'**
+  String get reportReasonItem;
+
+  /// No description provided for @reportReasonScam.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dolandırıcılık'**
+  String get reportReasonScam;
+
+  /// No description provided for @reportReasonOffensive.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rahatsız edici mesaj'**
+  String get reportReasonOffensive;
+
+  /// No description provided for @reportSentSnack.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bildirimin alındı.'**
+  String get reportSentSnack;
+
+  /// No description provided for @blockTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} engellensin mi?'**
+  String blockTitle(String name);
+
+  /// No description provided for @blockBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sana mesaj gönderemez.'**
+  String get blockBody;
+
+  /// No description provided for @blockedSnack.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kişi engellendi'**
+  String get blockedSnack;
+
+  /// No description provided for @deleteChatTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sohbet silinsin mi?'**
+  String get deleteChatTitle;
+
+  /// No description provided for @deleteChatBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sadece senin listenden kalkar.'**
+  String get deleteChatBody;
+
+  /// No description provided for @deleteAction.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sil'**
+  String get deleteAction;
+
+  /// No description provided for @chatDeletedSnack.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sohbet silindi'**
+  String get chatDeletedSnack;
+
+  /// No description provided for @acceptAction.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kabul et'**
+  String get acceptAction;
+
+  /// No description provided for @rejectAction.
+  ///
+  /// In tr, this message translates to:
+  /// **'Reddet'**
+  String get rejectAction;
+
+  /// No description provided for @rejected.
+  ///
+  /// In tr, this message translates to:
+  /// **'Reddedildi'**
+  String get rejected;
+
+  /// No description provided for @pending.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bekleniyor'**
+  String get pending;
+
+  /// No description provided for @returnReportedSnack.
+  ///
+  /// In tr, this message translates to:
+  /// **'İade bildirildi, {name} onaylayacak.'**
+  String returnReportedSnack(String name);
 }
 
 class _AppLocalizationsDelegate

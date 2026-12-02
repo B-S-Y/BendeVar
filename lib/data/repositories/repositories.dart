@@ -157,6 +157,18 @@ abstract class ChatRepository {
   Future<void> sendMessage(String chatId, String text);
   Future<void> markRead(String chatId);
 
+  /// Gelen "Bende Var" / "İhtiyacım Var" karşılığını kabul ya da reddeder.
+  Future<void> respond(String chatId, String messageId, {required bool accept});
+
+  /// Sohbeti listeden kaldırır (sil ya da engelle).
+  Future<void> removeChat(String chatId);
+
+  /// Kişiyi engeller; sohbeti de listeden kaldırır.
+  Future<void> blockPeer(String chatId);
+
+  /// Bildirimden sohbete gitmek için: kişinin sohbeti varsa id'si.
+  String? chatIdForPeer(String peerName);
+
   /// İlana ("İhtiyacım var") ya da ihtiyaca ("Bende var") karşılık verince
   /// sahibiyle sohbet açar; aynı kişi ve ilan için sohbet varsa onu döndürür.
   Future<Chat> startChat({
@@ -172,6 +184,9 @@ abstract class NotificationRepository {
   List<AppNotification> get current;
   Future<void> markAllRead();
   Future<void> markRead(String id);
+
+  /// "İade ettim": iade kartını listeden kaldırır (karşı taraf onaylayacak).
+  Future<void> markReturned(String id);
 }
 
 abstract class UserRepository {

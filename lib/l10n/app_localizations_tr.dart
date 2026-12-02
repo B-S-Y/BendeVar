@@ -1867,4 +1867,71 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get reportUserSent => 'Şikâyetin alındı, inceleyeceğiz.';
+
+  @override
+  String get chatMenuTitle => 'Sohbet';
+
+  @override
+  String get menuReport => 'Bildir';
+
+  @override
+  String get menuBlock => 'Engelle';
+
+  @override
+  String get menuDeleteChat => 'Sohbeti sil';
+
+  @override
+  String get chatReportTitle => 'Neden bildiriyorsun?';
+
+  @override
+  String get reportReasonItem => 'Uygunsuz eşya';
+
+  @override
+  String get reportReasonScam => 'Dolandırıcılık';
+
+  @override
+  String get reportReasonOffensive => 'Rahatsız edici mesaj';
+
+  @override
+  String get reportSentSnack => 'Bildirimin alındı.';
+
+  @override
+  String blockTitle(String name) {
+    return '$name engellensin mi?';
+  }
+
+  @override
+  String get blockBody => 'Sana mesaj gönderemez.';
+
+  @override
+  String get blockedSnack => 'Kişi engellendi';
+
+  @override
+  String get deleteChatTitle => 'Sohbet silinsin mi?';
+
+  @override
+  String get deleteChatBody => 'Sadece senin listenden kalkar.';
+
+  @override
+  String get deleteAction => 'Sil';
+
+  @override
+  String get chatDeletedSnack => 'Sohbet silindi';
+
+  @override
+  String get acceptAction => 'Kabul et';
+
+  @override
+  String get rejectAction => 'Reddet';
+
+  @override
+  String get rejected => 'Reddedildi';
+
+  @override
+  String get pending => 'Bekleniyor';
+
+  @override
+  String returnReportedSnack(String name) {
+    return 'İade bildirildi, $name onaylayacak.';
+  }
 }

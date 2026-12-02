@@ -156,3 +156,11 @@ flutter create (minSdk 23), Inter TTF, logo, açık+koyu tema token'ları, Theme
 - Testler: `test/profile_test.dart`. Sapmalar: DEVIATIONS.md "Kişi 5" bölümü.
 - [x] QR ve kamera (ekip kararı): `mobile_scanner` + `qr_flutter`, manifest'e kamera izni, CLAUDE.md paket listesi güncellendi. Kamera gerçek telefonda denenmeli; emülatörde "Kodu elle gir" kullanılır.
 - [x] Firebase'den önce (A grubu): profil fotoğrafı, Sorun bildir fotoğrafları, başka profilde gerçek ilan/ihtiyaçlar, Şikâyet et ekranı. Sonraki adımlar (B/C grubu ve Firebase sonrası) PR açıklamasında.
+
+## Kişi 4 · İletişim ve Bildirim (branch: kisi4-mesajlar-bildirimler)
+- [x] Sohbet: gelen "Bende Var" / "İhtiyacım Var" karşılığında Kabul et / Reddet; durum etiketi Bekleniyor / Kabul edildi / Reddedildi.
+- [x] Sohbet ⋮ menüsü: Bildir (neden seçimi + Gönder), Engelle (onay), Sohbeti sil (onay). Engelle/sil sonrası sohbet listeden kalkar, SnackBar.
+- [x] Bildirimler: "İade ettim" kartı kaldırır (karşı taraf onaylayacak SnackBar'ı); "Mesaj at" ve bildirim satırları ilgili sohbete gider, geri tuşu Bildirimler'e döner.
+- [x] Repository arayüzüne eklenenler: `ChatRepository.respond / removeChat / blockPeer / chatIdForPeer`, `NotificationRepository.markReturned` (mock'ta uygulandı; Firebase'e geçince aynı imzalarla yazılır).
+- [x] Yeni metinler ARB'de (TR/EN), 3 yeni ViewModel testi.
+- Kontrol: `flutter pub get`, `flutter analyze`, `flutter test`, `flutter run`.

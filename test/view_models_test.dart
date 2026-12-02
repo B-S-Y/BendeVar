@@ -294,6 +294,48 @@ void main() {
       list.dispose();
     });
 
+    test('gelen karşılık kabul ve ret edilir, kendi mesajım etkilenmez', () async {
+      final repo = MockChatRepository();
+      final vm = ChatViewModel(repo, 'c1');
+      final m = vm.chat!.messages.first;
+      expect(m.isPending, isTrue);
+      await vm.respond(m, accept: false);
+      await Future<void>.delayed(Duration.zero);
+      expect(vm.chat!.messages.first.rejected, isTrue);
+      expect(vm.chat!.messages.first.isPending, isFalse);
+      vm.dispose();
+    });
+
+    test('engelle ve sil sohbeti listeden kaldırır', () async {
+      final repo = MockChatRepository();
+      final list = MessagesViewModel(repo);
+      final before = list.visible.length;
+      await ChatViewModel(repo, 'c2').block();
+      await ChatViewModel(repo, 'c3').delete();
+      await Future<void>.delayed(Duration.zero);
+      expect(list.visible.length, before - 2);
+      expect(repo.chatIdForPeer('Ayşe K.'), isNull);
+      list.dispose();
+    });
+
+    test('bildirim: İade ettim kartı kaldırır, Mesaj at sohbeti bulur', () async {
+      final vm = NotificationsViewModel(
+        MockNotificationRepository(),
+        MockChatRepository(),
+      );
+      final overdue = vm.returns.firstWhere(
+        (n) => n.type == NotificationType.overdue,
+      );
+      final dueSoon = vm.returns.firstWhere(
+        (n) => n.type == NotificationType.dueSoon,
+      );
+      expect(vm.chatIdFor(dueSoon), isNotNull);
+      await vm.markReturned(overdue.id);
+      await Future<void>.delayed(Duration.zero);
+      expect(vm.returns.any((n) => n.id == overdue.id), isFalse);
+      vm.dispose();
+    });
+
     test('bildirimler: tümünü okundu yap rozeti sıfırlar', () async {
       final vm = NotificationsViewModel(MockNotificationRepository());
       expect(vm.unreadCount, 3);

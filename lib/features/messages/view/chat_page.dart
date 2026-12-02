@@ -10,12 +10,13 @@ import '../../../core/theme/app_typography.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../core/widgets/app_buttons.dart';
 import '../../../core/widgets/coming_soon_page.dart';
+import '../../../core/widgets/sheets.dart';
 import '../../../core/widgets/small_widgets.dart';
 import '../../../data/models/models.dart';
 import '../../../l10n/app_localizations.dart';
 import '../viewmodel/messages_view_models.dart';
 
-/// 4.05 · Sohbet · anlaşıldı
+/// 4.03–4.05 · Sohbet (karşılık kartı, kabul/ret, anlaşma özeti, ⋮ menüsü)
 class ChatPage extends StatefulWidget {
   const ChatPage({super.key});
 
@@ -94,7 +95,7 @@ class _ChatPageState extends State<ChatPage> {
                 AppIconButton(
                   icon: LucideIcons.ellipsisVertical,
                   tooltip: l.more,
-                  onPressed: () => showComingSoonSnack(context),
+                  onPressed: () => _openChatMenu(context, vm, chat),
                 ),
               ],
             ),
@@ -151,7 +152,13 @@ class _ChatPageState extends State<ChatPage> {
               controller: _scroll,
               padding: const EdgeInsets.all(AppSpacing.screen),
               children: [
-                for (final m in chat.messages) _Bubble(chat: chat, message: m),
+                for (final m in chat.messages)
+                  _Bubble(
+                    chat: chat,
+                    message: m,
+                    onAccept: () => vm.respond(m, accept: true),
+                    onReject: () => vm.respond(m, accept: false),
+                  ),
                 if (chat.agreement != null)
                   _AgreementCard(agreement: chat.agreement!),
               ],
@@ -232,9 +239,16 @@ class _ChatPageState extends State<ChatPage> {
 }
 
 class _Bubble extends StatelessWidget {
-  const _Bubble({required this.chat, required this.message});
+  const _Bubble({
+    required this.chat,
+    required this.message,
+    required this.onAccept,
+    required this.onReject,
+  });
   final Chat chat;
   final Message message;
+  final VoidCallback onAccept;
+  final VoidCallback onReject;
 
   @override
   Widget build(BuildContext context) {
@@ -270,13 +284,51 @@ class _Bubble extends StatelessWidget {
             message.text,
             style: AppTypography.body.copyWith(color: c.textPrimary),
           ),
-          if (message.accepted) ...[
-            const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: AppSpacing.sm),
+          if (message.accepted)
             StatusPill(
               label: l.accepted,
               fg: c.successFg,
               bg: c.successBg,
               icon: LucideIcons.circleCheck,
+            )
+          else if (message.rejected)
+            StatusPill(
+              label: l.rejected,
+              fg: c.errorFg,
+              bg: c.errorBg,
+              icon: LucideIcons.ban,
+            )
+          else
+            StatusPill(
+              label: l.pending,
+              fg: c.warningFg,
+              bg: c.warningBg,
+              icon: LucideIcons.clock,
+            ),
+          // Karşı taraftan gelen, bekleyen karşılık: ilan/ihtiyaç sahibi yanıtlar.
+          if (!mine && message.isPending) ...[
+            const SizedBox(height: AppSpacing.md),
+            Row(
+              children: [
+                Expanded(
+                  child: PrimaryButton(
+                    key: Key('accept-${message.id}'),
+                    label: l.acceptAction,
+                    small: true,
+                    onPressed: onAccept,
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.sm),
+                Expanded(
+                  child: SecondaryButton(
+                    key: Key('reject-${message.id}'),
+                    label: l.rejectAction,
+                    small: true,
+                    onPressed: onReject,
+                  ),
+                ),
+              ],
             ),
           ],
         ],
@@ -380,6 +432,277 @@ class _AgreementCard extends StatelessWidget {
               label: l.agreementDetail,
               small: true,
               onPressed: () => showComingSoonSnack(context),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// ⋮ menüsü: Bildir · Engelle · Sohbeti sil
+
+enum _MenuChoice { report, block, delete }
+
+void _snack(BuildContext context, String text) {
+  ScaffoldMessenger.of(context)
+    ..hideCurrentSnackBar()
+    ..showSnackBar(SnackBar(content: Text(text)));
+}
+
+Future<void> _openChatMenu(
+  BuildContext context,
+  ChatViewModel vm,
+  Chat chat,
+) async {
+  final choice = await showModalBottomSheet<_MenuChoice>(
+    context: context,
+    useRootNavigator: true,
+    builder: (_) => const _ChatMenuSheet(),
+  );
+  if (choice == null || !context.mounted) return;
+  switch (choice) {
+    case _MenuChoice.report:
+      await _report(context, vm);
+    case _MenuChoice.block:
+      await _block(context, vm, chat);
+    case _MenuChoice.delete:
+      await _delete(context, vm);
+  }
+}
+
+Future<void> _report(BuildContext context, ChatViewModel vm) async {
+  final l = AppLocalizations.of(context);
+  final reason = await showModalBottomSheet<int>(
+    context: context,
+    useRootNavigator: true,
+    isScrollControlled: true,
+    builder: (_) => const _ReportSheet(),
+  );
+  if (reason == null || !context.mounted) return;
+  await vm.report(reason);
+  if (!context.mounted) return;
+  _snack(context, l.reportSentSnack);
+}
+
+Future<void> _block(BuildContext context, ChatViewModel vm, Chat chat) async {
+  final l = AppLocalizations.of(context);
+  final ok = await showConfirmSheet(
+    context,
+    title: l.blockTitle(chat.peerName),
+    messages: [l.blockBody],
+    cancelLabel: l.cancel,
+    confirmLabel: l.menuBlock,
+    destructive: true,
+  );
+  if (!ok || !context.mounted) return;
+  final messenger = ScaffoldMessenger.of(context);
+  context.pop();
+  await vm.block();
+  messenger
+    ..hideCurrentSnackBar()
+    ..showSnackBar(SnackBar(content: Text(l.blockedSnack)));
+}
+
+Future<void> _delete(BuildContext context, ChatViewModel vm) async {
+  final l = AppLocalizations.of(context);
+  final ok = await showConfirmSheet(
+    context,
+    title: l.deleteChatTitle,
+    messages: [l.deleteChatBody],
+    cancelLabel: l.cancel,
+    confirmLabel: l.deleteAction,
+    destructive: true,
+  );
+  if (!ok || !context.mounted) return;
+  final messenger = ScaffoldMessenger.of(context);
+  context.pop();
+  await vm.delete();
+  messenger
+    ..hideCurrentSnackBar()
+    ..showSnackBar(SnackBar(content: Text(l.chatDeletedSnack)));
+}
+
+class _ChatMenuSheet extends StatelessWidget {
+  const _ChatMenuSheet();
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final l = AppLocalizations.of(context);
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.screen,
+          0,
+          AppSpacing.screen,
+          AppSpacing.lg,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SheetHandle(),
+            Text(
+              l.chatMenuTitle,
+              style: AppTypography.title2.copyWith(color: c.textPrimary),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            _MenuRow(
+              icon: LucideIcons.flag,
+              label: l.menuReport,
+              color: c.textPrimary,
+              onTap: () => Navigator.pop(context, _MenuChoice.report),
+            ),
+            _MenuRow(
+              icon: LucideIcons.ban,
+              label: l.menuBlock,
+              color: c.errorFg,
+              onTap: () => Navigator.pop(context, _MenuChoice.block),
+            ),
+            _MenuRow(
+              icon: LucideIcons.trash2,
+              label: l.menuDeleteChat,
+              color: c.errorFg,
+              onTap: () => Navigator.pop(context, _MenuChoice.delete),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _MenuRow extends StatelessWidget {
+  const _MenuRow({
+    required this.icon,
+    required this.label,
+    required this.color,
+    required this.onTap,
+  });
+  final IconData icon;
+  final String label;
+  final Color color;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Semantics(
+      button: true,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: AppRadius.buttonSmallR,
+        child: Container(
+          constraints: const BoxConstraints(minHeight: AppSizes.tapTarget),
+          decoration: BoxDecoration(
+            border: Border(bottom: BorderSide(color: c.divider)),
+          ),
+          padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
+          child: Row(
+            children: [
+              Icon(icon, size: AppSizes.iconAppBar, color: color),
+              const SizedBox(width: AppSpacing.md),
+              Expanded(
+                child: Text(
+                  label,
+                  style: AppTypography.body.copyWith(color: color),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// "Neden bildiriyorsun?" alt sayfası. Seçilen nedenin sırasını döndürür.
+class _ReportSheet extends StatefulWidget {
+  const _ReportSheet();
+
+  @override
+  State<_ReportSheet> createState() => _ReportSheetState();
+}
+
+class _ReportSheetState extends State<_ReportSheet> {
+  int? _selected;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final l = AppLocalizations.of(context);
+    final reasons = [
+      l.reportReasonItem,
+      l.reportReasonScam,
+      l.reportReasonOffensive,
+    ];
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.screen,
+          0,
+          AppSpacing.screen,
+          AppSpacing.lg,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SheetHandle(),
+            Text(
+              l.chatReportTitle,
+              style: AppTypography.title2.copyWith(color: c.textPrimary),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            for (var i = 0; i < reasons.length; i++)
+              Semantics(
+                selected: _selected == i,
+                button: true,
+                child: InkWell(
+                  onTap: () => setState(() => _selected = i),
+                  borderRadius: AppRadius.buttonSmallR,
+                  child: Container(
+                    constraints: const BoxConstraints(
+                      minHeight: AppSizes.tapTarget,
+                    ),
+                    decoration: BoxDecoration(
+                      border: Border(bottom: BorderSide(color: c.divider)),
+                    ),
+                    padding: const EdgeInsets.symmetric(
+                      vertical: AppSpacing.md,
+                    ),
+                    child: Row(
+                      children: [
+                        Icon(
+                          _selected == i
+                              ? LucideIcons.circleDot
+                              : LucideIcons.circle,
+                          size: AppSizes.iconAppBar,
+                          color: _selected == i ? c.primary : c.silver,
+                        ),
+                        const SizedBox(width: AppSpacing.md),
+                        Expanded(
+                          child: Text(
+                            reasons[i],
+                            style: AppTypography.body.copyWith(
+                              color: c.textPrimary,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            const SizedBox(height: AppSpacing.lg),
+            PrimaryButton(
+              key: const Key('report-send'),
+              label: l.send,
+              onPressed: _selected == null
+                  ? null
+                  : () => Navigator.pop(context, _selected),
             ),
           ],
         ),

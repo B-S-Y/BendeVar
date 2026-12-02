@@ -701,6 +701,49 @@ class MockChatRepository implements ChatRepository {
   }
 
   @override
+  Future<void> respond(
+    String chatId,
+    String messageId, {
+    required bool accept,
+  }) async {
+    final i = _chats.indexWhere((c) => c.id == chatId);
+    if (i < 0) return;
+    final chat = _chats[i];
+    _chats[i] = chat.copyWith(
+      messages: [
+        for (final m in chat.messages)
+          m.id == messageId
+              ? m.copyWith(accepted: accept, rejected: !accept)
+              : m,
+      ],
+    );
+    _emit();
+  }
+
+  final Set<String> _blocked = <String>{};
+
+  @override
+  Future<void> removeChat(String chatId) async {
+    _chats.removeWhere((c) => c.id == chatId);
+    _emit();
+  }
+
+  @override
+  Future<void> blockPeer(String chatId) async {
+    final chat = byId(chatId);
+    if (chat != null) _blocked.add(chat.peerName);
+    await removeChat(chatId);
+  }
+
+  @override
+  String? chatIdForPeer(String peerName) {
+    for (final c in _chats) {
+      if (c.peerName == peerName) return c.id;
+    }
+    return null;
+  }
+
+  @override
   Future<Chat> startChat({
     required String peerName,
     required String listingTitle,
@@ -765,6 +808,12 @@ class MockNotificationRepository implements NotificationRepository {
     final i = _items.indexWhere((n) => n.id == id);
     if (i < 0) return;
     _items[i] = _items[i].copyWith(isRead: true);
+    _emit();
+  }
+
+  @override
+  Future<void> markReturned(String id) async {
+    _items.removeWhere((n) => n.id == id);
     _emit();
   }
 }

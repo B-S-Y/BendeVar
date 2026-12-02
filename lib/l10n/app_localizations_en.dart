@@ -1954,4 +1954,71 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportUserSent => 'Your report was received. We will review it.';
+
+  @override
+  String get chatMenuTitle => 'Chat';
+
+  @override
+  String get menuReport => 'Report';
+
+  @override
+  String get menuBlock => 'Block';
+
+  @override
+  String get menuDeleteChat => 'Delete chat';
+
+  @override
+  String get chatReportTitle => 'Why are you reporting?';
+
+  @override
+  String get reportReasonItem => 'Inappropriate item';
+
+  @override
+  String get reportReasonScam => 'Scam';
+
+  @override
+  String get reportReasonOffensive => 'Offensive message';
+
+  @override
+  String get reportSentSnack => 'Your report was sent.';
+
+  @override
+  String blockTitle(String name) {
+    return 'Block $name?';
+  }
+
+  @override
+  String get blockBody => 'They won’t be able to message you.';
+
+  @override
+  String get blockedSnack => 'User blocked';
+
+  @override
+  String get deleteChatTitle => 'Delete this chat?';
+
+  @override
+  String get deleteChatBody => 'It is only removed from your list.';
+
+  @override
+  String get deleteAction => 'Delete';
+
+  @override
+  String get chatDeletedSnack => 'Chat deleted';
+
+  @override
+  String get acceptAction => 'Accept';
+
+  @override
+  String get rejectAction => 'Reject';
+
+  @override
+  String get rejected => 'Rejected';
+
+  @override
+  String get pending => 'Pending';
+
+  @override
+  String returnReportedSnack(String name) {
+    return 'Return reported, $name will confirm.';
+  }
 }

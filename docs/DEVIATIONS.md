@@ -358,3 +358,9 @@ Kaynak: Figma "Mockups" sayfası, Kişi 3 bölümü (3.01–3.15c). Katman metin
 - **Düzeltmeler:** `SectionLabel` Türkçe büyük harf (i→İ, ı→I) kullanır ("ANA SAYFADAKİ GÖRÜNÜM"); `Listing.copyWith` düzenleme alanlarıyla genişledi (geriye uyumlu).
 - **Kendi ilanlarım Ana Sayfa'da görünmez (kullanıcı isteği):** `HomeViewModel.setCurrentUser` ile giriş yapanın ilan/ihtiyaçları Ana Sayfa listesinden, sayaçlardan ve filtre önizlemesinden çıkarıldı (detay rotası etkilenmez). Kendi kayıtların yeri: Profil → "İhtiyaçlarım ve ilanlarım" (`/my-listings`, `MyListingsPage`): İlanlarım / İhtiyaçlarım sekmeleri, karta dokununca sahibin görünümü. Profil'deki satır artık "Yakında" değil bu sayfaya gider (`profile_page.dart` tek satır, Kişi 5'in dosyası).
 
+
+## Emine · düzeltmeler (dal: emine/duzeltmeler)
+- **Benzerlik araması (2.01):** Arama yalnız başlıkta değil; kategori/ürün durumu/veriliş şekli (TR+EN eş anlamlılarıyla), açıklama, teslim yeri, kişi ve toplulukta. Her sorgu kelimesine ilandaki en benzer kelime bulunur (kelime başı 1.0, içinde geçme 0.9, yoksa Levenshtein oranı; Türkçe ekler için kelimenin başıyla da karşılaştırılır), alan ağırlığıyla çarpılır (başlık 1.0, özellik 0.95, açıklama 0.90, diğer 0.85), ortalaması %75 ve üstüyse sonuçta görünür. `lib/core/utils/fuzzy_search.dart`, `test/fuzzy_search_test.dart`. Sonuçlar seçili sıralamayla (En yeni / Ücretsizler önce) dizilir.
+- **Filtrede "Diğer" yok** (kullanıcı isteği); `ListingCategory.other` formda (Kişi 3) duruyor.
+- **İlan detayı (2.14):** Alttaki "Favorile" düğmesi kaldırıldı; favori yalnız sağ üstteki kalpten. Altta tek eylem düğmesi (Ödünç iste / Satın al / Bende Var).
+- **Boş Favorilerim:** İhtiyaçlar sekmesinde "Henüz favori ihtiyacın yok" + "İhtiyaçları keşfet"; düğme Ana Sayfa'yı İhtiyaçlar sekmesinde açar.

@@ -228,18 +228,10 @@ class ListingDetailPage extends StatelessWidget {
               color: c.card,
               border: Border(top: BorderSide(color: c.divider)),
             ),
+            // Favori yalnız sağ üstteki kalpten; altta tek eylem düğmesi.
             child: Row(
               children: [
                 Expanded(
-                  flex: 2,
-                  child: SecondaryButton(
-                    label: item.isFavorite ? l.favorited : l.favorite,
-                    onPressed: () => vm.toggleFavorite(item.id),
-                  ),
-                ),
-                const SizedBox(width: AppSpacing.lg),
-                Expanded(
-                  flex: 3,
                   child: PrimaryButton(
                     label: isIlan
                         ? (item.mode == ListingMode.lend

@@ -392,6 +392,24 @@ abstract class AppLocalizations {
   /// **'Favorilerden çıkar'**
   String get favoriteRemove;
 
+  /// No description provided for @favoritesEmptyTitleNeeds.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz favori ihtiyacın yok'**
+  String get favoritesEmptyTitleNeeds;
+
+  /// No description provided for @favoritesEmptyBodyNeeds.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlgini çeken ihtiyaçları kaydet, sonra buradan kolayca ulaş.'**
+  String get favoritesEmptyBodyNeeds;
+
+  /// No description provided for @favoritesExploreNeeds.
+  ///
+  /// In tr, this message translates to:
+  /// **'İhtiyaçları keşfet'**
+  String get favoritesExploreNeeds;
+
   /// No description provided for @voiceListening.
   ///
   /// In tr, this message translates to:

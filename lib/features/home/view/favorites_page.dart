@@ -119,9 +119,9 @@ class FavoritesPage extends StatelessWidget {
                   ),
                 ),
                 if (items.isEmpty)
-                  const SliverFillRemaining(
+                  SliverFillRemaining(
                     hasScrollBody: false,
-                    child: _EmptyFavorites(),
+                    child: _EmptyFavorites(kind: kind),
                   )
                 else
                   SliverPadding(
@@ -165,13 +165,18 @@ class FavoritesPage extends StatelessWidget {
   }
 }
 
+/// Boş durum. İhtiyaçlar sekmesindeyse metin ihtiyaçlara göre ve düğme
+/// Ana Sayfa'nın İhtiyaçlar sekmesini açar.
 class _EmptyFavorites extends StatelessWidget {
-  const _EmptyFavorites();
+  const _EmptyFavorites({required this.kind});
+
+  final ListingKind kind;
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     final l = AppLocalizations.of(context);
+    final isNeed = kind == ListingKind.ihtiyac;
     return Padding(
       padding: const EdgeInsets.all(AppSpacing.xxxl),
       child: Column(
@@ -189,23 +194,25 @@ class _EmptyFavorites extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.lg),
           Text(
-            l.favoritesEmptyTitle,
+            isNeed ? l.favoritesEmptyTitleNeeds : l.favoritesEmptyTitle,
             textAlign: TextAlign.center,
             style: AppTypography.title2.copyWith(color: c.textPrimary),
           ),
           const SizedBox(height: AppSpacing.sm),
           Text(
-            l.favoritesEmptyBody,
+            isNeed ? l.favoritesEmptyBodyNeeds : l.favoritesEmptyBody,
             textAlign: TextAlign.center,
             style: AppTypography.body.copyWith(color: c.textSecondary),
           ),
           const SizedBox(height: AppSpacing.xl),
           PrimaryButton(
             key: const Key('favorites-explore'),
-            label: l.favoritesExplore,
+            label: isNeed ? l.favoritesExploreNeeds : l.favoritesExplore,
             expand: false,
-            onPressed: () =>
-                context.canPop() ? context.pop() : context.go('/home'),
+            onPressed: () {
+              context.read<HomeViewModel>().setKind(kind);
+              context.canPop() ? context.pop() : context.go('/home');
+            },
           ),
         ],
       ),

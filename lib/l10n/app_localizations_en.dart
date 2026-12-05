@@ -166,6 +166,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get favoriteRemove => 'Remove from favorites';
 
   @override
+  String get favoritesEmptyTitleNeeds => 'No favourite needs yet';
+
+  @override
+  String get favoritesEmptyBodyNeeds => 'Save needs you can help with and find them here later.';
+
+  @override
+  String get favoritesExploreNeeds => 'Explore needs';
+
+  @override
   String get voiceListening => 'Listening…';
 
   @override

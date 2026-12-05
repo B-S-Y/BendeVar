@@ -294,7 +294,10 @@ Future<void> showFilterSheet(BuildContext context) {
               spacing: AppSpacing.sm,
               runSpacing: AppSpacing.sm,
               children: [
-                for (final cat in ListingCategory.values)
+                // "Diğer" filtrede yok (kullanıcı isteği).
+                for (final cat in ListingCategory.values.where(
+                  (c) => c != ListingCategory.other,
+                ))
                   CategoryChip(
                     label: Labels.category(l, cat),
                     selected: category == cat,

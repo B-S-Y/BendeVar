@@ -40,8 +40,9 @@ class _BendeVarAppState extends State<BendeVarApp> {
   late final MessagesViewModel _messages = MessagesViewModel(widget.deps.chats);
   late final NotificationsViewModel _notifications = NotificationsViewModel(
     widget.deps.notifications,
+    widget.deps.chats,
   );
-  late final ProfileViewModel _profile = ProfileViewModel(widget.deps.users);
+  late final ProfileViewModel _profile = ProfileViewModel(widget.deps.profile);
   late final SettingsViewModel _settings = SettingsViewModel(
     widget.deps.settings,
   );

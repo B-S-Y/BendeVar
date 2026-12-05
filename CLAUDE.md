@@ -42,7 +42,7 @@ Kaynaklarda olmayan şeyi uydurma; en yakın örneği kullan, `docs/DEVIATIONS.m
 - Navigasyon: `go_router`, alt menü `StatefulShellRoute.indexedStack`; ortadaki logo sekme değil, 3.01 bottom sheet'i açar. Giriş yoksa redirect → Karşılama.
 - Mock repository'ler bellekte (kısa `Future.delayed`).
 - Yazı tipi Inter, `google_fonts` YOK; statik TTF (400/500/600/700) `assets/fonts/`, `pubspec.yaml` `fonts:`, tema `fontFamily: 'Inter'`. ğ ş ı İ doğru görünmeli.
-- Paketler: provider, go_router, lucide_icons_flutter, flutter_svg, flutter_localizations, intl, shared_preferences, flutter_lints. Gereksiz paket ekleme.
+- Paketler: provider, go_router, lucide_icons_flutter, flutter_svg, flutter_localizations, intl, shared_preferences, flutter_lints, mobile_scanner (QR okutma, 5.18), qr_flutter (QR gösterme, 5.21). Gereksiz paket ekleme.
 
 ## Kod kuralları
 - Kodda sabit renk/metin yok. `Color(0x` ve `Colors.` yalnızca `app_colors.dart`'ta (`Colors.transparent` hariç). Kullanıcıya görünen metin Dart'ta string olmaz, ARB'den gelir. Ölçüler token'dan, sihirli sayı yok.

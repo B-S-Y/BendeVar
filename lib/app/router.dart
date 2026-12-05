@@ -36,9 +36,8 @@ import '../features/messages/view/chat_page.dart';
 import '../features/messages/view/messages_page.dart';
 import '../features/messages/view/notifications_page.dart';
 import '../features/messages/viewmodel/messages_view_models.dart';
-import '../features/profile/view/loans_page.dart';
+import '../features/profile/profile_routes.dart';
 import '../features/profile/view/profile_page.dart';
-import '../features/profile/viewmodel/profile_view_models.dart';
 import 'app_shell.dart';
 import 'di.dart';
 
@@ -374,19 +373,7 @@ GoRouter buildRouter(AppDependencies deps, AuthViewModel auth) {
           child: const ChatPage(),
         ),
       ),
-      GoRoute(
-        path: '/loans',
-        parentNavigatorKey: rootKey,
-        builder: (context, state) => ChangeNotifierProvider(
-          create: (_) => LoansViewModel(
-            deps.users,
-            initial: state.uri.queryParameters['dir'] == 'lent'
-                ? LoanDirection.lent
-                : LoanDirection.borrowed,
-          ),
-          child: const LoansPage(),
-        ),
-      ),
+      ...profileRoutes(deps, rootKey),
     ],
   );
 }

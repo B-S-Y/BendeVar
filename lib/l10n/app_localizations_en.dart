@@ -680,9 +680,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lent => 'Lent';
 
   @override
-  String get myListingsAndNeeds => 'My needs and listings';
-
-  @override
   String get themeAndLanguage => 'Theme and language';
 
   @override
@@ -1256,6 +1253,450 @@ class AppLocalizationsEn extends AppLocalizations {
   String get helpContactEmail => 'support@bendevar.app';
 
   @override
+  String get profileVerified => 'Institution email verified';
+
+  @override
+  String get profileSeeAll => 'See all';
+
+  @override
+  String get profileMenuNeeds => 'My needs and responses';
+
+  @override
+  String get profileMenuHistory => 'Transaction history';
+
+  @override
+  String get profileMessage => 'Message';
+
+  @override
+  String get profileEditTitle => 'Edit profile';
+
+  @override
+  String get profileChangePhoto => 'Change photo';
+
+  @override
+  String get profileDepartment => 'Department';
+
+  @override
+  String get profileBio => 'Short bio';
+
+  @override
+  String profileBioCount(int count, int max) {
+    return '$count / $max';
+  }
+
+  @override
+  String get profileDeliveryPoints => 'Meeting points';
+
+  @override
+  String get profileNameRequired => 'Enter your name.';
+
+  @override
+  String get profileSaved => 'Your profile was updated.';
+
+  @override
+  String get reviewsTitle => 'My reviews';
+
+  @override
+  String reviewCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n reviews',
+      one: '1 review',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reviewLent(String item) {
+    return 'lent: $item';
+  }
+
+  @override
+  String reviewBorrowed(String item) {
+    return 'borrowed: $item';
+  }
+
+  @override
+  String get tagOnTime => 'Returned on time';
+
+  @override
+  String get tagCareful => 'Careful';
+
+  @override
+  String get tagGoodCommunication => 'Good communication';
+
+  @override
+  String get tagClean => 'Item was clean';
+
+  @override
+  String profileTransactions(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n transactions',
+      one: '1 transaction',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get publicTabItems => 'Listings';
+
+  @override
+  String get publicTabNeeds => 'Needs';
+
+  @override
+  String get publicTabReviews => 'Reviews';
+
+  @override
+  String publicDailyPrice(String price) {
+    return '$price a day';
+  }
+
+  @override
+  String get publicHaveIt => 'I have it';
+
+  @override
+  String get publicNoItems => 'No listings yet.';
+
+  @override
+  String get publicNoNeeds => 'No open needs.';
+
+  @override
+  String get profileReportUser => 'Report';
+
+  @override
+  String get profileBlockUser => 'Block';
+
+  @override
+  String get loansEmpty => 'No loans to show here.';
+
+  @override
+  String get loansNothingToScan => 'Nothing is waiting for pickup.';
+
+  @override
+  String get dealHandover => 'Hand over';
+
+  @override
+  String get dealTakeBack => 'Take back';
+
+  @override
+  String get dealDueToday => 'Due today';
+
+  @override
+  String get dealCompleted => 'Completed';
+
+  @override
+  String get dealCancelled => 'Cancelled';
+
+  @override
+  String get dealCancelledBefore => 'Before handover';
+
+  @override
+  String get earlyReturnWhen => 'When?';
+
+  @override
+  String get earlyReturnWhere => 'Where?';
+
+  @override
+  String get earlyReturnOther => 'Another time';
+
+  @override
+  String get earlyReturnSentSnack => 'Early return request sent.';
+
+  @override
+  String get earlyReturnRequest => 'Early return request';
+
+  @override
+  String get earlyReturnSent => 'Your early return request was sent';
+
+  @override
+  String get earlyReturnAccept => 'Accept early return';
+
+  @override
+  String get earlyReturnReject => 'Decline early return';
+
+  @override
+  String get earlyReturnAccepted => 'Early return accepted.';
+
+  @override
+  String get earlyReturnRejected => 'Early return declined.';
+
+  @override
+  String get dealDetailTitle => 'Transaction details';
+
+  @override
+  String get dealDetailShort => 'Details';
+
+  @override
+  String get dealNotFound => 'This transaction was not found.';
+
+  @override
+  String dealRoleBorrowed(String name) {
+    return 'You borrowed · $name';
+  }
+
+  @override
+  String dealRoleBorrowing(String name) {
+    return 'You are borrowing · $name';
+  }
+
+  @override
+  String dealRoleLent(String name) {
+    return 'You lent · $name';
+  }
+
+  @override
+  String dealRoleLending(String name) {
+    return 'You are lending · $name';
+  }
+
+  @override
+  String dealLateDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Late · $n days',
+      one: 'Late · 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dealOnLoanDaysLeft(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'On loan · $n days left',
+      one: 'On loan · 1 day left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dealOverdueBanner => 'The return date has passed';
+
+  @override
+  String dealDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dealPriceDaily(String price) {
+    return '$price a day';
+  }
+
+  @override
+  String get dealPaymentCash => 'in person';
+
+  @override
+  String get dealPaymentIban => 'IBAN';
+
+  @override
+  String get dealStepAgreed => 'Agreed';
+
+  @override
+  String get dealStepHandover => 'Handover';
+
+  @override
+  String get dealStepReceived => 'Received';
+
+  @override
+  String get dealStepGiven => 'Handed over';
+
+  @override
+  String get dealStepReturn => 'Return';
+
+  @override
+  String dealReturnedLate(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days late',
+      one: '1 day late',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dealReminderOn => 'Reminder on';
+
+  @override
+  String get dealReminderOff => 'Reminder off';
+
+  @override
+  String get dealRemind => 'Remind';
+
+  @override
+  String get dealReminderSent => 'Reminder sent.';
+
+  @override
+  String quoted(String text) {
+    return '“$text”';
+  }
+
+  @override
+  String get reportTitle => 'Report a problem';
+
+  @override
+  String get issueDamaged => 'Damaged / missing parts';
+
+  @override
+  String get issueLate => 'Late';
+
+  @override
+  String get issueNoShow => 'Did not show up';
+
+  @override
+  String get issueOther => 'Other';
+
+  @override
+  String get reportDescriptionHint => 'Description (optional)';
+
+  @override
+  String get reportAddPhoto => 'Add photo';
+
+  @override
+  String get reportSent => 'Your report was received.';
+
+  @override
+  String get needsTitle => 'My needs';
+
+  @override
+  String get needsOpen => 'Open';
+
+  @override
+  String get needsClosed => 'Closed';
+
+  @override
+  String get needsEmpty => 'No needs to show here.';
+
+  @override
+  String needsResponseCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n responses',
+      one: '1 response',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get needsNoResponses => 'No responses yet';
+
+  @override
+  String get needsNew => 'New';
+
+  @override
+  String get needsNegotiating => 'Negotiating';
+
+  @override
+  String get needsReject => 'Decline';
+
+  @override
+  String get needsNegotiate => 'Negotiate in chat';
+
+  @override
+  String get needsAccept => 'Accept';
+
+  @override
+  String get needsRejected => 'Response declined.';
+
+  @override
+  String get needsInChat => 'Continuing in chat';
+
+  @override
+  String get needsOpenChat => 'Open';
+
+  @override
+  String get agreedTitle => 'It’s a deal!';
+
+  @override
+  String get agreedGoDetail => 'Go to details';
+
+  @override
+  String get historyBorrowed => 'borrowed';
+
+  @override
+  String get historyLent => 'lent';
+
+  @override
+  String get historyCancelled => 'cancelled';
+
+  @override
+  String get historyEmpty => 'No completed transactions yet.';
+
+  @override
+  String get scanInstruction => 'Fit the code in the frame';
+
+  @override
+  String get scanFlash => 'Flashlight';
+
+  @override
+  String get scanSampleHandover => 'Handover (sample)';
+
+  @override
+  String get scanSampleReturn => 'Return (sample)';
+
+  @override
+  String get codeEnterManually => 'Enter code manually';
+
+  @override
+  String get codeConfirm => 'Confirm';
+
+  @override
+  String get codeDelete => 'Delete';
+
+  @override
+  String get codeInvalid => 'Invalid code. Try again.';
+
+  @override
+  String get codeTitle => 'Handover / return code';
+
+  @override
+  String get codeExpired => 'Expired';
+
+  @override
+  String get codeRefresh => 'Refresh code';
+
+  @override
+  String get codeHint => 'Completes when the other person scans it';
+
+  @override
+  String get rateAction => 'Rate';
+
+  @override
+  String get rateEdit => 'Edit review';
+
+  @override
+  String rateStars(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n stars',
+      one: '1 star',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rateComment => 'Comment';
+
+  @override
+  String get rateCommentHint => 'Describe your experience briefly';
+
+  @override
+  String get rateSaved => 'Your review was saved.';
+
+  @override
   String formErrorBanner(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
@@ -1500,5 +1941,93 @@ class AppLocalizationsEn extends AppLocalizations {
       one: '1 response',
     );
     return '$_temp0';
+  }
+
+  @override
+  String get myPublished => 'My posts';
+
+  @override
+  String get reportRemovePhoto => 'Remove photo';
+
+  @override
+  String get reportUserTitle => 'Report user';
+
+  @override
+  String get reportUserInappropriate => 'Inappropriate behavior';
+
+  @override
+  String get reportUserFake => 'Fake profile';
+
+  @override
+  String get reportUserHarassment => 'Harassment';
+
+  @override
+  String get reportUserSent => 'Your report was received. We will review it.';
+
+  @override
+  String get chatMenuTitle => 'Chat';
+
+  @override
+  String get menuReport => 'Report';
+
+  @override
+  String get menuBlock => 'Block';
+
+  @override
+  String get menuDeleteChat => 'Delete chat';
+
+  @override
+  String get chatReportTitle => 'Why are you reporting?';
+
+  @override
+  String get reportReasonItem => 'Inappropriate item';
+
+  @override
+  String get reportReasonScam => 'Scam';
+
+  @override
+  String get reportReasonOffensive => 'Offensive message';
+
+  @override
+  String get reportSentSnack => 'Your report was sent.';
+
+  @override
+  String blockTitle(String name) {
+    return 'Block $name?';
+  }
+
+  @override
+  String get blockBody => 'They won’t be able to message you.';
+
+  @override
+  String get blockedSnack => 'User blocked';
+
+  @override
+  String get deleteChatTitle => 'Delete this chat?';
+
+  @override
+  String get deleteChatBody => 'It is only removed from your list.';
+
+  @override
+  String get deleteAction => 'Delete';
+
+  @override
+  String get chatDeletedSnack => 'Chat deleted';
+
+  @override
+  String get acceptAction => 'Accept';
+
+  @override
+  String get rejectAction => 'Reject';
+
+  @override
+  String get rejected => 'Rejected';
+
+  @override
+  String get pending => 'Pending';
+
+  @override
+  String returnReportedSnack(String name) {
+    return 'Return reported, $name will confirm.';
   }
 }

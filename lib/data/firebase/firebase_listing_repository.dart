@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
 
 import '../models/models.dart';
 import '../repositories/repositories.dart';
@@ -56,6 +57,9 @@ class FirebaseListingRepository implements ListingRepository {
   DocumentReference<Map<String, dynamic>> get _userRef =>
       _db.collection(FirePaths.users).doc(_uid);
 
+  static void _logError(Object e) =>
+      debugPrint('[listings] dinleyici hatası: $e');
+
   // ── Oturum ve dinleyiciler ────────────────────────────────────────────────
 
   void _onAuth(User? user) {
@@ -69,7 +73,7 @@ class FirebaseListingRepository implements ListingRepository {
       if (_sameIds(ids, _communityIds)) return;
       _communityIds = ids;
       _listenListings();
-    }, onError: (Object _) {});
+    }, onError: _logError);
     _favSub = _userRef.collection(ListingPaths.favorites).snapshots().listen((
       snap,
     ) {
@@ -78,7 +82,7 @@ class FirebaseListingRepository implements ListingRepository {
           d.id: FavoriteMark(dateOf(d.data()['addedAt'])),
       };
       _rebuild();
-    }, onError: (Object _) {});
+    }, onError: _logError);
   }
 
   static bool _sameIds(List<String> a, List<String> b) =>
@@ -103,7 +107,7 @@ class FirebaseListingRepository implements ListingRepository {
         .listen((snap) {
           _docs = {for (final d in snap.docs) d.id: d};
           _rebuild();
-        }, onError: (Object _) {});
+        }, onError: _logError);
   }
 
   void _stopAll() {
@@ -177,7 +181,7 @@ class FirebaseListingRepository implements ListingRepository {
             ]..sort((a, b) => b.at.compareTo(a.at));
             _responses[id] = list;
             if (!_ctrl.isClosed) _ctrl.add(_items);
-          }, onError: (Object _) {});
+          }, onError: _logError);
     }
     return _responses[id] ?? const [];
   }

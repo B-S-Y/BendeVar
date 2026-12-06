@@ -400,5 +400,5 @@ Kaynak: Figma "Mockups" sayfası, Kişi 3 bölümü (3.01–3.15c). Katman metin
 - **Görünürlük enum'u:** `CommunityVisibility` adları şemadakiyle aynı (`open`, `schoolOnly`, `secret`); eşleme gerekmedi.
 - **Topluluk araması:** `open` (ve kullanıcının okuluna ait `schoolOnly`) topluluklar en çok 200'er adet çekilip `TextSearch` ile uygulamada süzülür. 200'ü aşan topluluk sayısında sonuç eksik kalır.
 - **Topluluk silme:** Kurucu üye belgelerini ve topluluğu siler; öbür üyelerin `users.communityIds`'i istemciden temizlenemez. `myCommunities` var olmayan kimlikleri kendi listesinden düşürür.
-- **Profil alanları:** `AppUser`'ın `department`, `bio`, `ratingAvg`, `transactions`, `onTimeRate` alanları users belgesinden okunur (yoksa 0/boş); yazan taraf Kişi 5. `transactions` ve `onTimeRate` adları şemada kesin değildi, uyarlanmalı.
+- **Profil alanları:** `AppUser`'ın `department`, `bio`, `ratingAvg`, `transactions`, `onTimeRate` alanları users belgesinden okunur (yoksa 0/boş); yazan taraf Kişi 5. `onTimeRate` adı şemada kesin değil, uyarlanmalı.
 - **Rakam davet kodu:** 6 haneli, `Random.secure`; başka toplulukta kullanılmayan kod bulunana kadar (en çok 10 kez) denenir.

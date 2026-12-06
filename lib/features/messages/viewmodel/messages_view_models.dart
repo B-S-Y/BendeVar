@@ -37,6 +37,8 @@ class MessagesViewModel extends ChangeNotifier {
   /// (Ana Sayfa "Bende Var", detay "Ödünç iste" / "Satın al").
   Future<String> startChat(Listing listing, String firstMessage) async {
     final chat = await _repo.startChat(
+      peerId: listing.ownerId,
+      listingId: listing.id,
       peerName: listing.ownerName,
       listingTitle: listing.title,
       listingKind: listing.kind,
@@ -143,8 +145,14 @@ class NotificationsViewModel extends ChangeNotifier {
   /// "İade ettim": kart kalkar, karşı taraf onaylayacak.
   Future<void> markReturned(String id) => _repo.markReturned(id);
 
-  /// Bildirimdeki kişiyle sohbet varsa id'si (yoksa null).
-  String? chatIdFor(AppNotification n) => _chats?.chatIdForPeer(n.peerName);
+  /// Bildirimin sohbeti (ya da bildirimdeki kişiyle sohbet) varsa id'si,
+  /// yoksa null.
+  String? chatIdFor(AppNotification n) {
+    final chats = _chats;
+    if (chats == null) return null;
+    if (n.chatId.isNotEmpty && chats.byId(n.chatId) != null) return n.chatId;
+    return chats.chatIdForPeer(n.peerName);
+  }
 
   @override
   void dispose() {

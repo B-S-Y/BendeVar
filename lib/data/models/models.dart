@@ -319,9 +319,17 @@ class Chat {
     required this.messages,
     this.unread = 0,
     this.agreement,
+    this.peerId = '',
+    this.listingId = '',
   });
 
   final String id;
+
+  /// Karşı tarafın kimliği (Firebase'de uid). Mock örneklerde boş olabilir.
+  final String peerId;
+
+  /// Sohbetin açıldığı ilan/ihtiyaç ([Listing.id]); bilinmiyorsa boş.
+  final String listingId;
   final String peerName;
   final String peerInitials;
   final AvatarTone peerTone;
@@ -343,6 +351,8 @@ class Chat {
     messages: messages ?? this.messages,
     unread: unread ?? this.unread,
     agreement: agreement,
+    peerId: peerId,
+    listingId: listingId,
   );
 }
 
@@ -386,9 +396,17 @@ class AppNotification {
     this.messageText = '',
     this.daysLate = 0,
     this.isRead = false,
+    this.peerId = '',
+    this.chatId = '',
   });
 
   final String id;
+
+  /// Bildirimi doğuran kişinin kimliği (Firebase'de uid); mock'ta boş olabilir.
+  final String peerId;
+
+  /// Bildirim bir sohbete aitse kimliği; dokununca o sohbet açılır.
+  final String chatId;
   final NotificationType type;
   final DateTime createdAt;
   final String peerName;
@@ -410,6 +428,8 @@ class AppNotification {
     messageText: messageText,
     daysLate: daysLate,
     isRead: isRead ?? this.isRead,
+    peerId: peerId,
+    chatId: chatId,
   );
 }
 

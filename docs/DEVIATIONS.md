@@ -426,3 +426,17 @@ Kaynak: Figma "Mockups" sayfası, Kişi 3 bölümü (3.01–3.15c). Katman metin
 - İlan topluluğu: formdan seçilenlerden kullanıcının üyesi olmayanlar atılır; hiç seçim yoksa okul (ilk) topluluğu.
 - `responsesFor` yanıtları `listings/{id}/responses` altından okur; yazan taraf Elif'in sohbet modülü (şimdilik yalnızca okuma).
 - Henüz güvenlik kuralı yok (test modu); kuralları yazmak ortak son adım.
+
+## Elif · Mesajlar ve bildirimler Firebase'e geçişi (4.xx)
+- `lib/data/firebase/firebase_chat_repository.dart`, `firebase_notification_repository.dart`, `firebase_chat_mappers.dart`, ortak `notification_writer.dart`; `di.dart`'ta `kUseFirebaseMessages` (varsayılan false; hesap ve ilanlar da Firebase'de olmalı). Şema ve güvenlik kuralı önerisi: `docs/FIRESTORE_KISI4.md`.
+- **Sohbet kimliği:** `chats/{ilanId}_{uidA}_{uidB}` (uid'ler sıralı). Aynı ilan için iki kişinin tek sohbeti olur; "Bende var"a ikinci basışta yeni sohbet açılmaz, sorgu ve bileşik dizin gerekmez.
+- **Modele eklenenler:** `Chat.peerId`, `Chat.listingId`, `AppNotification.peerId`, `AppNotification.chatId` (varsayılan boş; mock örnekler değişmedi). `ChatRepository.startChat`'e `peerId` (= `Listing.ownerId`) ve `listingId` eklendi (isteğe bağlı, varsayılan boş).
+- **Arayüz eşzamanlı okuma ister** (`current`, `byId`, `chatIdForPeer`): sohbetler (`members` arrayContains uid) ve her sohbetin son 200 mesajı canlı dinlenip bellekte tutulur. Mesajları gelmemiş sohbet listede gösterilmez (`Chat.last` boş listede çalışmaz).
+- **Yazmalar beklenmez:** Firestore değişikliği hemen yerelde gösterir, ağ yoksa sıraya alır; hata yalnızca günlüğe yazılır. Gönder düğmesi ağ yüzünden takılmaz.
+- **Sohbeti sil:** belge silinmez, kullanıcının uid'si `hiddenFor`'a eklenir (karşı tarafın sohbeti durur). Yeni mesaj gelince sohbet iki tarafta da geri gelir.
+- **Engelle:** `users/{uid}/blocked/{peerUid}` belgesine `name`, `communityName` (kişinin okul topluluğunun adı; okunamazsa boş) ve `blockedAt` (sunucu saati) yazılır; Kişi 1'in Engellenenler ekranı bunları okur. Engellenen kişinin sohbetleri listede gösterilmez; engel kaldırılınca yeni mesajla geri gelir.
+- **Bildirimler:** Sunucu kodu ücretli olduğu için bildirimi olayı yapanın uygulaması `NotificationWriter` ile karşı tarafın `users/{uid}/notifications` koleksiyonuna yazar. Kişi 4 yazanlar: yeni mesaj (sohbet başına tek belge `msg_{sohbetId}`, her mesajda güncellenir), karşılık (`resp_{sohbetId}`), kabul. İade yaklaşıyor/gecikti Kişi 5'te, aynı sınıfla. Alıcının bildirim tercihleri (`users/{uid}/private/settings`) özel olduğu için gönderen okuyamaz; tercihe göre süzme ayrı iş.
+- **İlan yanıtı:** "Bende var" ile sohbet açılınca `listings/{ilanId}/responses/{uid}` belgesine `responderName`, `text`, `createdAt` (+ `responderId`, `chatId`) yazılır; Kişi 3'ün `responsesFor`'u okur.
+- **"İade ettim":** bildirim belgesi silinir; iadenin onayı Kişi 5'in QR akışında.
+- **Bildir (sohbet ⋮):** hâlâ yerel; `reports` koleksiyonuna yazmak Kişi 5'in Şikâyet et akışıyla birlikte ayrı iş.
+- Testler: `test/firebase_chat_mappers_test.dart` (dönüştürücüler, Engellenenler biçim uyumu, ilan yanıtı alanları, mock'ta peerId ile tek sohbet, bildirimdeki chatId).

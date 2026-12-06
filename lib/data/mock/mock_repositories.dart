@@ -756,12 +756,22 @@ class MockChatRepository implements ChatRepository {
     required String listingTitle,
     required ListingKind listingKind,
     required String firstMessage,
+    String peerId = '',
+    String listingId = '',
   }) async {
     for (final c in _chats) {
-      if (c.peerName == peerName && c.listingTitle == listingTitle) return c;
+      final samePeer = peerId.isNotEmpty && c.peerId.isNotEmpty
+          ? c.peerId == peerId
+          : c.peerName == peerName;
+      final sameItem = listingId.isNotEmpty && c.listingId.isNotEmpty
+          ? c.listingId == listingId
+          : c.listingTitle == listingTitle;
+      if (samePeer && sameItem) return c;
     }
     final chat = Chat(
       id: 'chat-${_seq++}',
+      peerId: peerId,
+      listingId: listingId,
       peerName: peerName,
       peerInitials: initialsOf(peerName),
       peerTone: toneFor(peerName),

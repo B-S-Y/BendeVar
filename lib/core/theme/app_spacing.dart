@@ -76,4 +76,18 @@ class AppSizes {
   static const double radioDot = 12;
   static const double dot = 8;
   static const double headerHeight = 96;
+
+  // Tanıtım (onboarding; Figma'da yok, DESIGN_TOKENS_EK.md).
+  /// Dış halka çapı (Karşılama halkalarının küçük hali).
+  static const double onboardingRing = 168;
+
+  /// İç daire çapı ve içindeki ikon.
+  static const double onboardingDisc = 112;
+  static const double onboardingIcon = 52;
+
+  /// Alt panel yüksekliği (başlık 2 satır + metin 3 satır + nokta + düğme).
+  static const double onboardingPanel = 316;
+
+  /// Etkin sayfa noktası genişliği (pasif nokta: [dot]).
+  static const double dotActive = 24;
 }

@@ -1,3 +1,5 @@
+import 'package:go_router/go_router.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_colors.dart';
@@ -34,6 +36,13 @@ class HelpPage extends StatelessWidget {
           const SizedBox(height: AppSpacing.sm),
           for (final (i, (q, a)) in faqs.indexed)
             _FaqTile(key: Key('faq-$i'), question: q, answer: a),
+          // İlk açılış tanıtımını yeniden izle (bitince buraya döner).
+          SettingsRow(
+            key: const Key('help-replay-onboarding'),
+            icon: LucideIcons.bookOpen,
+            label: l.helpReplayOnboarding,
+            onTap: () => context.push('/onboarding'),
+          ),
           const SizedBox(height: AppSpacing.xxl),
           Text(
             l.helpContact,

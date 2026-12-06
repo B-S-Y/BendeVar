@@ -36,6 +36,7 @@ import '../features/messages/view/chat_page.dart';
 import '../features/messages/view/messages_page.dart';
 import '../features/messages/view/notifications_page.dart';
 import '../features/messages/viewmodel/messages_view_models.dart';
+import '../features/onboarding/view/onboarding_page.dart';
 import '../features/profile/profile_routes.dart';
 import '../features/profile/view/profile_page.dart';
 import 'app_shell.dart';
@@ -43,6 +44,7 @@ import 'di.dart';
 
 const Set<String> _publicRoutes = {
   '/splash',
+  '/onboarding',
   '/welcome',
   '/login',
   '/signup',
@@ -172,6 +174,12 @@ GoRouter buildRouter(AppDependencies deps, AuthViewModel auth) {
         path: '/splash',
         pageBuilder: (_, state) =>
             _authEntryPage(state, const SplashPage(), auth),
+      ),
+      // İlk açılış tanıtımı; Yardım ve destek'ten de açılır (girişli de olur).
+      GoRoute(
+        path: '/onboarding',
+        pageBuilder: (_, state) =>
+            _authEntryPage(state, const OnboardingPage(), auth),
       ),
       GoRoute(
         path: '/welcome',

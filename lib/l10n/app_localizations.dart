@@ -3655,6 +3655,84 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'İade bildirildi, {name} onaylayacak.'**
   String returnReportedSnack(String name);
+
+  /// No description provided for @onboardingSkip.
+  ///
+  /// In tr, this message translates to:
+  /// **'Atla'**
+  String get onboardingSkip;
+
+  /// No description provided for @onboardingNext.
+  ///
+  /// In tr, this message translates to:
+  /// **'İleri'**
+  String get onboardingNext;
+
+  /// No description provided for @onboardingStart.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başla'**
+  String get onboardingStart;
+
+  /// No description provided for @onboarding1Title.
+  ///
+  /// In tr, this message translates to:
+  /// **'İhtiyacın topluluğunda'**
+  String get onboarding1Title;
+
+  /// No description provided for @onboarding1Body.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kurum e-postanla kayıt ol, okulunun topluluğuna otomatik katıl.'**
+  String get onboarding1Body;
+
+  /// No description provided for @onboarding2Title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bende var'**
+  String get onboarding2Title;
+
+  /// No description provided for @onboarding2Body.
+  ///
+  /// In tr, this message translates to:
+  /// **'Elindeki eşya için ilan aç; ödünç ver ya da sat.'**
+  String get onboarding2Body;
+
+  /// No description provided for @onboarding3Title.
+  ///
+  /// In tr, this message translates to:
+  /// **'İhtiyacım var'**
+  String get onboarding3Title;
+
+  /// No description provided for @onboarding3Body.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aradığın eşyayı paylaş; elinde olan “Bende Var” diyerek sana ulaşsın.'**
+  String get onboarding3Body;
+
+  /// No description provided for @onboarding4Title.
+  ///
+  /// In tr, this message translates to:
+  /// **'Anlaş, teslim et, puanla'**
+  String get onboarding4Title;
+
+  /// No description provided for @onboarding4Body.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mesajlaşıp anlaşın, teslim ve iadeyi QR ile onaylayın, sonra birbirinizi puanlayın.'**
+  String get onboarding4Body;
+
+  /// No description provided for @onboardingPageLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'{current}. sayfa, toplam {total}'**
+  String onboardingPageLabel(int current, int total);
+
+  /// No description provided for @helpReplayOnboarding.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tanıtımı tekrar göster'**
+  String get helpReplayOnboarding;
 }
 
 class _AppLocalizationsDelegate

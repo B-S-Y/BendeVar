@@ -4,6 +4,7 @@ import 'package:bende_var/app/locale_controller.dart';
 import 'package:bende_var/app/theme_controller.dart';
 import 'package:bende_var/core/theme/app_theme.dart';
 import 'package:bende_var/data/school_directory.dart';
+import 'package:bende_var/features/onboarding/viewmodel/onboarding_view_model.dart';
 import 'package:bende_var/l10n/app_localizations.dart';
 import 'package:flutter/services.dart' show FontLoader, rootBundle;
 import 'package:flutter_test/flutter_test.dart';
@@ -44,6 +45,7 @@ Future<void> pumpApp(
   AppDependencies? deps,
   bool animations = false,
   bool settle = true,
+  bool onboardingSeen = true,
 }) async {
   useAndroidScreen(tester);
   SharedPreferences.setMockInitialValues(prefsValues);
@@ -65,6 +67,8 @@ Future<void> pumpApp(
       deps: appDeps,
       themeController: themeCtrl,
       localeController: localeCtrl,
+      // Var olan testler doğrudan Karşılama'dan başlar; tanıtım testi kapatır.
+      onboarding: onboardingSeen ? null : (OnboardingViewModel(prefs)..load()),
     ),
   );
   // Animasyonlar açıksa sürekli animasyon (yıldızlar) settle'ı bekletir.

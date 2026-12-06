@@ -7,6 +7,7 @@ import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_logo.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../onboarding/viewmodel/onboarding_view_model.dart';
 import '../viewmodel/auth_view_model.dart';
 import 'auth_backdrop.dart';
 import 'auth_burst.dart';
@@ -53,6 +54,8 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
   ).animate(_ctrl);
 
   late final AuthViewModel _auth = context.read<AuthViewModel>();
+  late final OnboardingViewModel _onboarding = context
+      .read<OnboardingViewModel>();
   bool _started = false;
   bool _reduce = false;
   bool _left = false;
@@ -96,9 +99,9 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
   void _decide() {
     if (_left || !mounted || !_auth.restored) return;
     if (!_auth.isSignedIn) {
-      // Oturum yok: bekletme, Karşılama'ya geç.
+      // Oturum yok: bekletme; ilk açılışsa tanıtıma, değilse Karşılama'ya.
       _left = true;
-      context.go('/welcome');
+      context.go(_onboarding.seen ? '/welcome' : '/onboarding');
       return;
     }
     if (_reduce) {

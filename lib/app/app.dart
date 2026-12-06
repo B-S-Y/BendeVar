@@ -8,6 +8,7 @@ import '../features/auth/viewmodel/community_view_model.dart';
 import '../features/auth/viewmodel/settings_view_model.dart';
 import '../features/home/viewmodel/home_view_model.dart';
 import '../features/messages/viewmodel/messages_view_models.dart';
+import '../features/onboarding/viewmodel/onboarding_view_model.dart';
 import '../features/profile/viewmodel/profile_view_models.dart';
 import '../l10n/app_localizations.dart';
 import 'di.dart';
@@ -21,11 +22,15 @@ class BendeVarApp extends StatefulWidget {
     required this.deps,
     required this.themeController,
     required this.localeController,
+    this.onboarding,
   });
 
   final AppDependencies deps;
   final ThemeController themeController;
   final LocaleController localeController;
+
+  /// İlk açılış tanıtımı. Verilmezse görülmüş sayılır (testler).
+  final OnboardingViewModel? onboarding;
 
   @override
   State<BendeVarApp> createState() => _BendeVarAppState();
@@ -49,6 +54,8 @@ class _BendeVarAppState extends State<BendeVarApp> {
   late final CommunityViewModel _communities = CommunityViewModel(
     widget.deps.communities,
   );
+  late final OnboardingViewModel _onboarding =
+      widget.onboarding ?? OnboardingViewModel.seen();
   late final GoRouter _router = buildRouter(widget.deps, _auth);
 
   @override
@@ -95,6 +102,7 @@ class _BendeVarAppState extends State<BendeVarApp> {
       providers: [
         ChangeNotifierProvider.value(value: widget.themeController),
         ChangeNotifierProvider.value(value: widget.localeController),
+        ChangeNotifierProvider.value(value: _onboarding),
         ChangeNotifierProvider.value(value: _auth),
         ChangeNotifierProvider.value(value: _home),
         ChangeNotifierProvider.value(value: _messages),

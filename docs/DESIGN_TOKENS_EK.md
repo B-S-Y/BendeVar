@@ -24,6 +24,9 @@ STIL_STANDARTLARI.md'de olmayan, ekranlardan ölçülen değerler (PNG 2x → dp
 | Okunmamış satır zemini (açık) #F3F7FE | 4.01, 4.07 | Çok açık mavi satır vurgusu |
 | Karşılama başlığı/alt yazı rengi lacivert üstünde #D5DCEB | 1.01 slogan | Beyazın yumuşak hali |
 | Scrim (açık) #0B1220 %60 | 3.01, 1.15b | Alt sayfa arka perdesi |
+| Tanıtım halkası 168, iç daire 112, ikon 52 | Figma'da yok; 1.01 halkalarından küçültüldü | Onboarding görseli |
+| Tanıtım alt paneli 316 (+ alt güvenli alan) | Figma'da yok; başlık 2 + metin 3 satır + nokta + düğme | Onboarding paneli |
+| Etkin sayfa noktası 24×8 (pasif 8×8) | Figma'da yok | Onboarding sayfa göstergesi |
 
 ## Belgede koyu karşılığı olmayan roller (geçici)
 `app_colors.dart` içinde `// TODO(koyu-tema): belgede yok, geçici` ile işaretli: birincil basılı hal, gümüş (pasif ikon), ikincil düğme yazı/kenar/basılı zemin, karşılama zemini, üst bar içi alan zemini/kenarı, scrim, okunmamış satır zemini. Ayrıntı: DEVIATIONS.md.

@@ -2030,4 +2030,49 @@ class AppLocalizationsEn extends AppLocalizations {
   String returnReportedSnack(String name) {
     return 'Return reported, $name will confirm.';
   }
+
+  @override
+  String get onboardingSkip => 'Skip';
+
+  @override
+  String get onboardingNext => 'Next';
+
+  @override
+  String get onboardingStart => 'Get started';
+
+  @override
+  String get onboarding1Title => 'Your community has it';
+
+  @override
+  String get onboarding1Body =>
+      'Sign up with your institution email and join your school\'s community automatically.';
+
+  @override
+  String get onboarding2Title => 'I have it';
+
+  @override
+  String get onboarding2Body =>
+      'Post a listing for something you have, then lend it or sell it.';
+
+  @override
+  String get onboarding3Title => 'I need it';
+
+  @override
+  String get onboarding3Body =>
+      'Share what you\'re looking for; whoever has it reaches you with “I have it”.';
+
+  @override
+  String get onboarding4Title => 'Agree, hand over, rate';
+
+  @override
+  String get onboarding4Body =>
+      'Chat to agree, confirm handover and return with a QR code, then rate each other.';
+
+  @override
+  String onboardingPageLabel(int current, int total) {
+    return 'Page $current of $total';
+  }
+
+  @override
+  String get helpReplayOnboarding => 'Show the intro again';
 }

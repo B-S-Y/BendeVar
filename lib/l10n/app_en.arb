@@ -832,5 +832,18 @@
   "rejectAction": "Reject",
   "rejected": "Rejected",
   "pending": "Pending",
-  "returnReportedSnack": "Return reported, {name} will confirm."
+  "returnReportedSnack": "Return reported, {name} will confirm.",
+  "onboardingSkip": "Skip",
+  "onboardingNext": "Next",
+  "onboardingStart": "Get started",
+  "onboarding1Title": "Your community has it",
+  "onboarding1Body": "Sign up with your institution email and join your school's community automatically.",
+  "onboarding2Title": "I have it",
+  "onboarding2Body": "Post a listing for something you have, then lend it or sell it.",
+  "onboarding3Title": "I need it",
+  "onboarding3Body": "Share what you're looking for; whoever has it reaches you with “I have it”.",
+  "onboarding4Title": "Agree, hand over, rate",
+  "onboarding4Body": "Chat to agree, confirm handover and return with a QR code, then rate each other.",
+  "onboardingPageLabel": "Page {current} of {total}",
+  "helpReplayOnboarding": "Show the intro again"
 }

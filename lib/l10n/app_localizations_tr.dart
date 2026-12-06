@@ -1943,4 +1943,49 @@ class AppLocalizationsTr extends AppLocalizations {
   String returnReportedSnack(String name) {
     return 'İade bildirildi, $name onaylayacak.';
   }
+
+  @override
+  String get onboardingSkip => 'Atla';
+
+  @override
+  String get onboardingNext => 'İleri';
+
+  @override
+  String get onboardingStart => 'Başla';
+
+  @override
+  String get onboarding1Title => 'İhtiyacın topluluğunda';
+
+  @override
+  String get onboarding1Body =>
+      'Kurum e-postanla kayıt ol, okulunun topluluğuna otomatik katıl.';
+
+  @override
+  String get onboarding2Title => 'Bende var';
+
+  @override
+  String get onboarding2Body =>
+      'Elindeki eşya için ilan aç; ödünç ver ya da sat.';
+
+  @override
+  String get onboarding3Title => 'İhtiyacım var';
+
+  @override
+  String get onboarding3Body =>
+      'Aradığın eşyayı paylaş; elinde olan “Bende Var” diyerek sana ulaşsın.';
+
+  @override
+  String get onboarding4Title => 'Anlaş, teslim et, puanla';
+
+  @override
+  String get onboarding4Body =>
+      'Mesajlaşıp anlaşın, teslim ve iadeyi QR ile onaylayın, sonra birbirinizi puanlayın.';
+
+  @override
+  String onboardingPageLabel(int current, int total) {
+    return '$current. sayfa, toplam $total';
+  }
+
+  @override
+  String get helpReplayOnboarding => 'Tanıtımı tekrar göster';
 }

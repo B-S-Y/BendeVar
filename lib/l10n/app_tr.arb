@@ -1048,5 +1048,28 @@
         "type": "String"
       }
     }
-  }
+  },
+  "onboardingSkip": "Atla",
+  "onboardingNext": "İleri",
+  "onboardingStart": "Başla",
+  "onboarding1Title": "İhtiyacın topluluğunda",
+  "onboarding1Body": "Kurum e-postanla kayıt ol, okulunun topluluğuna otomatik katıl.",
+  "onboarding2Title": "Bende var",
+  "onboarding2Body": "Elindeki eşya için ilan aç; ödünç ver ya da sat.",
+  "onboarding3Title": "İhtiyacım var",
+  "onboarding3Body": "Aradığın eşyayı paylaş; elinde olan “Bende Var” diyerek sana ulaşsın.",
+  "onboarding4Title": "Anlaş, teslim et, puanla",
+  "onboarding4Body": "Mesajlaşıp anlaşın, teslim ve iadeyi QR ile onaylayın, sonra birbirinizi puanlayın.",
+  "onboardingPageLabel": "{current}. sayfa, toplam {total}",
+  "@onboardingPageLabel": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "helpReplayOnboarding": "Tanıtımı tekrar göster"
 }

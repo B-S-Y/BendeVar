@@ -395,3 +395,20 @@ Kaynak: Figma "Mockups" sayfası, Kişi 3 bölümü (3.01–3.15c). Katman metin
 - **4 sayfa:** İhtiyacın topluluğunda (logo) · Bende var (`package`) · İhtiyacım var (`search`) · Anlaş, teslim et, puanla (`qr-code`). Metinler CLAUDE.md'deki uygulama tanımından kısaltıldı.
 - **Yardım ve destek:** "Tanıtımı tekrar göster" satırı eklendi (`book-open`); tanıtım `push` ile açılır, bitince Yardım'a döner.
 - **Testler:** `pumpApp` varsayılanda tanıtımı görülmüş sayar (var olan testler Karşılama'dan başlar); tanıtım testleri `onboardingSeen: false` ile açar.
+
+## Eda · Firebase geçişi, 1.xx (dal: eda/firebase-hesap)
+- **Aç/kapa:** `lib/app/di.dart` içinde `kUseFirebaseAccount` (varsayılan `false`). `true` olunca yalnızca `AuthRepository`, `CommunityRepository` ve `SettingsRepository` Firebase olur; öbürleri mock kalır. Mock repository'lere ve eski testlere dokunulmadı.
+- **Okul topluluğu belge kimliği = okul kimliği (şemadan tek sapma):** `communities/yildiz` gibi. İki kişi aynı anda kayıt olunca topluluk çift açılmasın diye "yoksa oluştur, varsa katıl" transaction içinde yapılır (`firebase_school.dart`). Kimlik rehberdeki asıl okul kimliğidir (alias gelirse çözülür).
+- **Doğrulama:** Ekranlar zaten bağlantı mantığıyla çalıştığı için ekran değişmedi. `signUp` hesabı açıp bağlantıyı yollar, `checkVerification` kullanıcıyı yenileyip `emailVerified`'a bakar (doğrulanınca token da yenilenir), "Yeniden gönder" `sendEmailVerification`. Firebase bağlantının "süresi doldu" bilgisini vermez: `expired` yalnızca oturum kaybolmuşsa döner (1.12'ye gider); bağlantı süresi dolmuşsa kullanıcı 1.09'da bekler, "Tekrar gönder" ile yenisini ister.
+- **Doğrulanmamış hesap:** Giriş `notVerified` ile reddedilir ama Firebase oturumu açık bırakılır; 1.04'teki "Bağlantıyı tekrar gönder" bununla çalışır. Kayıt yarım bırakılıp aynı e-postayla tekrar kayıt denenirse Firebase `emailInUse` verir; çıkış yolu Giriş → 1.04 → tekrar gönder.
+- **Kayıt 1.10'a varmadan bırakılırsa:** Giriş sırasında `users/{uid}` yoksa ad e-postadan çıkarılır, okul topluluğuna katılınır ve belge yazılır.
+- **Şifre sıfırlama:** `sendPasswordResetEmail`. Firebase yeni şifreyi kendi web sayfasında aldığı için **1.07 bu modda kullanılmaz** (rota duruyor, mock'ta çalışır). 1.06 bilgilendirmeye çevrildi: "Bağlantıya tıkla, yeni şifreni orada belirle, sonra giriş yap." ve düğme "Girişe dön" (öne dönünce otomatik kontrol de yok). Karar `AuthViewModel.passwordResetInApp` ile; yeni metinler `resetSentInstructionFirebase`, `backToLogin` (TR/EN).
+- **Giriş hataları:** Firebase kodları `AuthFailure`'a çevrilir. Hesap sızdırmama korumasında "kayıtsız hesap" ile "yanlış şifre" aynı kodla gelir; ikisi `wrongPassword` gösterilir (`accountNotFound` yalnızca koruma kapalıysa). Mock'taki 30 sn'lik uygulama içi kilit yok; Firebase `too-many-requests` verince `tooManyAttempts` gösterilir.
+- **Beni hatırla:** Firebase oturumu kendisi saklar. İşaret (`firebase_remember`, shared_preferences) yoksa açılışta oturum kapatılır.
+- **Görünürlük enum'u:** `CommunityVisibility` adları şemadakiyle aynı (`open`, `schoolOnly`, `secret`); eşleme gerekmedi.
+- **Topluluk araması:** `open` (ve kullanıcının okuluna ait `schoolOnly`) topluluklar en çok 200'er adet çekilip `TextSearch` ile uygulamada süzülür. 200'ü aşan topluluk sayısında sonuç eksik kalır.
+- **Topluluk silme:** Kurucu üye belgelerini ve topluluğu siler; öbür üyelerin `users.communityIds`'i istemciden temizlenemez. `myCommunities` var olmayan kimlikleri kendi listesinden düşürür.
+- **Profil alanları:** `AppUser`'ın `department`, `bio`, `ratingAvg`, `transactions`, `onTimeRate` alanları users belgesinden okunur (yoksa 0/boş); yazan taraf Kişi 5. `onTimeRate` adı şemada kesin değil, uyarlanmalı.
+- **Rakam davet kodu:** 6 haneli, `Random.secure`; başka toplulukta kullanılmayan kod bulunana kadar (en çok 10 kez) denenir.
+
+- **"Mail uygulaması bulunamadı." (`noMailApp`):** 1.06 ve 1.09'daki "Mail uygulamasını aç" düğmesi mail uygulaması yoksa bunu SnackBar'da gösterir. Bu metin Figma'da yok; en yakın örnek olarak diğer SnackBar metinleri gibi kısa tutuldu.

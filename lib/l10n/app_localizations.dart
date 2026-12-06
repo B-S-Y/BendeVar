@@ -1736,6 +1736,24 @@ abstract class AppLocalizations {
   /// **'Bağlantıya tıkla, sonra buraya dön.'**
   String get resetSentInstruction;
 
+  /// No description provided for @resetSentInstructionFirebase.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağlantıya tıkla, yeni şifreni orada belirle, sonra giriş yap.'**
+  String get resetSentInstructionFirebase;
+
+  /// No description provided for @backToLogin.
+  ///
+  /// In tr, this message translates to:
+  /// **'Girişe dön'**
+  String get backToLogin;
+
+  /// No description provided for @noMailApp.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mail uygulaması bulunamadı.'**
+  String get noMailApp;
+
   /// No description provided for @resetExpired.
   ///
   /// In tr, this message translates to:

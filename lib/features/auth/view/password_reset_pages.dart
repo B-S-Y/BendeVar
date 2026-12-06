@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/utils/mail_launcher.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/utils/validators.dart';
 import '../../../core/widgets/app_buttons.dart';
@@ -136,7 +137,10 @@ class _ResetSentPageState extends State<ResetSentPage>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) _check(manual: false);
+    if (state == AppLifecycleState.resumed &&
+        context.read<AuthViewModel>().passwordResetInApp) {
+      _check(manual: false);
+    }
   }
 
   Future<void> _check({required bool manual}) async {
@@ -157,6 +161,15 @@ class _ResetSentPageState extends State<ResetSentPage>
         if (manual) {
           messenger.showSnackBar(SnackBar(content: Text(l.notVerifiedYet)));
         }
+    }
+  }
+
+  Future<void> _openMail() async {
+    final l = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final opened = await const MailLauncher().openMailApp();
+    if (!opened) {
+      messenger.showSnackBar(SnackBar(content: Text(l.noMailApp)));
     }
   }
 
@@ -184,14 +197,13 @@ class _ResetSentPageState extends State<ResetSentPage>
       footer: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          PrimaryButton(
-            label: l.openMailApp,
-            onPressed: () => context.push('/coming-soon'),
-          ),
+          PrimaryButton(label: l.openMailApp, onPressed: _openMail),
           const SizedBox(height: AppSpacing.compactGap),
           SecondaryButton(
-            label: l.clickedLink,
-            onPressed: () => _check(manual: true),
+            label: vm.passwordResetInApp ? l.clickedLink : l.backToLogin,
+            onPressed: vm.passwordResetInApp
+                ? () => _check(manual: true)
+                : () => context.go('/login'),
           ),
           Wrap(
             alignment: WrapAlignment.spaceBetween,
@@ -246,7 +258,9 @@ class _ResetSentPageState extends State<ResetSentPage>
               ),
               const SizedBox(height: AppSpacing.sentGap),
               Text(
-                l.resetSentInstruction,
+                vm.passwordResetInApp
+                    ? l.resetSentInstruction
+                    : l.resetSentInstructionFirebase,
                 textAlign: TextAlign.center,
                 style: AppTypography.label.copyWith(
                   fontWeight: FontWeight.w400,

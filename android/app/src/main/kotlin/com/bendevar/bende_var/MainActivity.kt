@@ -1,5 +1,6 @@
 package com.bendevar.bende_var
 
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -21,6 +22,24 @@ class MainActivity : FlutterActivity() {
                     }
                     startActivity(Intent.createChooser(send, title))
                     result.success(true)
+                } else {
+                    result.notImplemented()
+                }
+            }
+        // Mail uygulamasını açar. Dart tarafı: lib/core/utils/mail_launcher.dart
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.bendevar.bende_var/mail")
+            .setMethodCallHandler { call, result ->
+                if (call.method == "openMailApp") {
+                    val intent = Intent(Intent.ACTION_MAIN).apply {
+                        addCategory(Intent.CATEGORY_APP_EMAIL)
+                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    }
+                    try {
+                        startActivity(intent)
+                        result.success(true)
+                    } catch (e: ActivityNotFoundException) {
+                        result.success(false)
+                    }
                 } else {
                     result.notImplemented()
                 }

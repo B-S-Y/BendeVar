@@ -2,6 +2,7 @@ import '../data/firebase/firebase_auth_repository.dart';
 import '../data/firebase/firebase_community_repository.dart';
 import '../data/firebase/firebase_settings_repository.dart';
 import '../data/mock/mock_profile_repository.dart';
+import '../data/mock/mock_data.dart';
 import '../data/mock/mock_repositories.dart';
 import '../data/repositories/profile_repository.dart';
 import '../data/repositories/repositories.dart';
@@ -35,7 +36,7 @@ class AppDependencies {
            communities ??
            (kUseFirebaseAccount
                ? FirebaseCommunityRepository()
-               : MockCommunityRepository(seedDemoMembership: true)),
+               : MockCommunityRepository(seedDemoMembership: MockSeed.enabled)),
        settings =
            settings ??
            (kUseFirebaseAccount

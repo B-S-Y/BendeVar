@@ -3,6 +3,14 @@ library;
 
 import '../models/models.dart';
 
+/// Örnek (sahte) veri anahtarı. Uygulama varsayılan olarak BOŞ başlar:
+/// ilan, mesaj, bildirim, ödünç, işlem, yorum ve puan örnekleri yoktur.
+/// Örnek veriyle çalıştırmak için: `flutter run --dart-define=SAMPLE_DATA=true`.
+/// Testler `MockSeed.enabled = true` yapar (test_helpers.dart).
+abstract final class MockSeed {
+  static bool enabled = const bool.fromEnvironment('SAMPLE_DATA');
+}
+
 const Community mockCommunity = Community(
   id: 'yildiz',
   name: 'Yıldız Teknik Üniversitesi',

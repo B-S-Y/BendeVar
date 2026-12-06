@@ -1,4 +1,3 @@
-import 'dart:io';
 
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
@@ -10,6 +9,7 @@ import '../../../core/theme/app_typography.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../core/utils/labels.dart';
 import '../../../core/utils/listing_icons.dart';
+import '../../../core/utils/photo_data.dart';
 import '../../../core/widgets/small_widgets.dart';
 import '../../../data/models/models.dart';
 import '../../../l10n/app_localizations.dart';
@@ -44,8 +44,8 @@ class ListingHeader extends StatelessWidget {
             listing.photos.first.isNotEmpty)
           ClipRRect(
             borderRadius: AppRadius.cardLargeR,
-            child: Image.file(
-              File(listing.photos.first),
+            child: Image(
+              image: photoProvider(listing.photos.first),
               height: AppSizes.thumb * 2 + AppSpacing.md,
               width: double.infinity,
               fit: BoxFit.cover,

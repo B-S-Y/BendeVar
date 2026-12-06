@@ -42,7 +42,7 @@ void main() {
       expect(m['communityIds'], ['c1']);
       expect(m['status'], ListingStatus.active);
       expect(m['photoCount'], 2);
-      expect(m.containsKey('photos'), isFalse);
+      expect(m['photos'], isA<List<String>>());
       expect(m['favoriteCount'], 0);
       expect(m.containsKey('postedAt'), isTrue);
     });
@@ -100,12 +100,13 @@ void main() {
       expect(l.favoritedAt, at);
     });
 
-    test('yerel fotoğraf yolları yalnızca sayı tutuyorsa kullanılır', () {
-      expect(listingFromMap('x', data, localPhotos: ['/a', '/b']).photos, [
-        '/a',
-        '/b',
-      ]);
-      expect(listingFromMap('x', data, localPhotos: ['/a']).photos, ['', '']);
+    test('fotoğraflar belgedeki photos dizisinden gelir', () {
+      final l = listingFromMap('x', {...data, 'photos': ['data:a', 'data:b']});
+      expect(l.photos, ['data:a', 'data:b']);
+    });
+
+    test('photos yoksa (eski belge) photoCount kadar yer tutucu', () {
+      expect(listingFromMap('x', data).photos, ['', '']);
     });
 
     test('bilinmeyen sayı ve eksik alan çökmez', () {

@@ -1,6 +1,6 @@
-import 'dart:io';
-
 import 'package:material_ui/material_ui.dart';
+
+import '../utils/photo_data.dart';
 
 /// Fotoğraf dosyasını gösterir; yol yoksa ya da dosya okunamazsa [fallback]
 /// (kategori simgeli yer tutucu) görünür.
@@ -26,8 +26,8 @@ class PhotoImage extends StatelessWidget {
     if (p == null || p.isEmpty) return fallback;
     return ClipRRect(
       borderRadius: radius,
-      child: Image.file(
-        File(p),
+      child: Image(
+        image: photoProvider(p),
         width: width,
         height: height,
         fit: BoxFit.cover,

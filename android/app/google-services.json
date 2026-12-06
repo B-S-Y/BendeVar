@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "563647106968",
+    "project_id": "bendevar-54fd3",
+    "storage_bucket": "bendevar-54fd3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:563647106968:android:307f72e2b491295d4be5ed",
+        "android_client_info": {
+          "package_name": "com.bendevar.bende_var"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "563647106968-abeee33jcou7hov9e5bjl9k539ifbmsb.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCTwATbt9cM4OUk7CVrdShnQRcSVB003SU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "563647106968-abeee33jcou7hov9e5bjl9k539ifbmsb.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

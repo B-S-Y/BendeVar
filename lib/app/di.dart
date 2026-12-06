@@ -1,5 +1,6 @@
 import '../data/firebase/firebase_auth_repository.dart';
 import '../data/firebase/firebase_community_repository.dart';
+import '../data/firebase/firebase_listing_repository.dart';
 import '../data/firebase/firebase_settings_repository.dart';
 import '../data/mock/mock_profile_repository.dart';
 import '../data/mock/mock_data.dart';
@@ -10,6 +11,11 @@ import '../data/repositories/repositories.dart';
 /// true: hesap tarafı (giriş/kayıt, topluluklar, ayarlar) Firebase'e bağlanır.
 /// Öbür repository'ler mock kalır.
 const bool kUseFirebaseAccount = false;
+
+/// true: ilanlar ve ihtiyaçlar (3.xx) Firestore'a bağlanır. Hesap kısmı da
+/// Firebase'de olmalı (`kUseFirebaseAccount`), çünkü ilanlar `uid` ve topluluk
+/// kimliğine bağlıdır.
+const bool kUseFirebaseListings = false;
 
 /// Bağımlılık kurulumu. Mock'tan Firebase'e geçiş: aşağıdaki satırlarda
 /// `Mock*Repository` yerine `Firebase*Repository` verilir (README).
@@ -28,7 +34,11 @@ class AppDependencies {
            (kUseFirebaseAccount
                ? FirebaseAuthRepository()
                : MockAuthRepository()),
-       listings = listings ?? MockListingRepository(),
+       listings =
+           listings ??
+           (kUseFirebaseListings
+               ? FirebaseListingRepository()
+               : MockListingRepository()),
        chats = chats ?? MockChatRepository(),
        notifications = notifications ?? MockNotificationRepository(),
        users = users ?? MockUserRepository(),

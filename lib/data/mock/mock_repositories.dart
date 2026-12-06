@@ -20,6 +20,11 @@ class _PendingSignUp {
 }
 
 class MockAuthRepository implements AuthRepository {
+  /// Örnek veri kapalıyken hesabın örnek puanı/işlem sayısı/biyografisi sıfırlanır.
+  static AppUser _view(AppUser u) => MockSeed.enabled
+      ? u
+      : u.copyWith(bio: '', rating: 0, transactions: 0, onTimeRate: 0);
+
   MockAuthRepository({
     List<MockAccount>? accounts,
     this.verifyAfter = const Duration(seconds: 8),
@@ -78,7 +83,7 @@ class MockAuthRepository implements AuthRepository {
       await prefs?.remove(rememberKey);
       return null;
     }
-    return _user = account.user;
+    return _user = _view(account.user);
   }
 
   @override
@@ -116,7 +121,7 @@ class MockAuthRepository implements AuthRepository {
     if (account == null || !account.verified) {
       throw const AuthException(AuthFailure.notVerified);
     }
-    _user = account.user;
+    _user = _view(account.user);
     // Doğrulanmamış hesap yukarıda reddedildi; buraya yalnızca doğrulanmış
     // hesap gelir. Hatırlama kapalıysa eski kayıt da silinir.
     final prefs = await _prefs();
@@ -125,7 +130,7 @@ class MockAuthRepository implements AuthRepository {
     } else {
       await prefs?.remove(rememberKey);
     }
-    return account.user;
+    return _user!;
   }
 
   @override
@@ -547,7 +552,9 @@ class MockListingRepository implements ListingRepository {
   /// [failPublish]: 3.06a / 3.12a "Yayınlanamadı" durumunu denemek için ilk
   /// [failPublish] yayın denemesi hata verir.
   MockListingRepository({this.failPublish = 0})
-    : _items = seedListings().map(_withAvatar).toList();
+    : _items = (MockSeed.enabled ? seedListings() : <Listing>[])
+          .map(_withAvatar)
+          .toList();
 
   int failPublish;
 
@@ -649,7 +656,7 @@ class MockListingRepository implements ListingRepository {
 }
 
 class MockChatRepository implements ChatRepository {
-  MockChatRepository() : _chats = seedChats();
+  MockChatRepository() : _chats = MockSeed.enabled ? seedChats() : <Chat>[];
 
   final List<Chat> _chats;
   final StreamController<List<Chat>> _ctrl =
@@ -777,7 +784,8 @@ class MockChatRepository implements ChatRepository {
 }
 
 class MockNotificationRepository implements NotificationRepository {
-  MockNotificationRepository() : _items = seedNotifications();
+  MockNotificationRepository()
+    : _items = MockSeed.enabled ? seedNotifications() : <AppNotification>[];
 
   final List<AppNotification> _items;
   final StreamController<List<AppNotification>> _ctrl =
@@ -819,7 +827,7 @@ class MockNotificationRepository implements NotificationRepository {
 }
 
 class MockUserRepository implements UserRepository {
-  final List<Loan> _loans = seedLoans();
+  final List<Loan> _loans = MockSeed.enabled ? seedLoans() : <Loan>[];
 
   @override
   Future<List<Loan>> loans(LoanDirection direction) async {
@@ -871,8 +879,10 @@ class MockSettingsRepository implements SettingsRepository {
   final Map<String, NotificationPrefs> _prefs = {};
   final Map<String, List<BlockedUser>> _blocked = {};
 
-  List<BlockedUser> _blockedOf(String userId) =>
-      _blocked.putIfAbsent(userId, () => List.of(_seedBlocked));
+  List<BlockedUser> _blockedOf(String userId) => _blocked.putIfAbsent(
+    userId,
+    () => MockSeed.enabled ? List.of(_seedBlocked) : <BlockedUser>[],
+  );
 
   @override
   Future<NotificationPrefs> notificationPrefs(String userId) async {

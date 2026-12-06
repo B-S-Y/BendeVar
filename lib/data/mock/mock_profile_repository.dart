@@ -4,14 +4,16 @@ import 'dart:math';
 import '../models/models.dart';
 import '../models/profile_models.dart';
 import '../repositories/profile_repository.dart';
+import 'mock_data.dart';
 
 /// Bellekte profil ve işlem verisi (Kişi 5). Tarihler bugüne göre kurulur;
 /// içerik (eşya, kişi, yer) kullanıcı içeriği sayılır ve çevrilmez.
 class MockProfileRepository implements ProfileRepository {
   MockProfileRepository({DateTime Function()? clock})
     : _now = clock ?? DateTime.now {
-    _deals = List.of(_seedDeals(_now()));
-    _needs = List.of(_seedNeeds());
+    // Örnek veri kapalıyken (varsayılan) işlem ve ihtiyaç listesi boş başlar.
+    _deals = MockSeed.enabled ? List.of(_seedDeals(_now())) : <Deal>[];
+    _needs = MockSeed.enabled ? List.of(_seedNeeds()) : <MyNeed>[];
   }
 
   static const Duration _latency = Duration(milliseconds: 200);
@@ -42,9 +44,11 @@ class MockProfileRepository implements ProfileRepository {
   Future<ProfileDetails> details(AppUser user) async {
     await Future<void>.delayed(_latency);
     return _details[user.id] ??
-        ProfileDetails.fromUser(
-          user,
-        ).copyWith(deliveryPoints: const ['Kütüphane önü', 'Yemekhane']);
+        ProfileDetails.fromUser(user).copyWith(
+          deliveryPoints: MockSeed.enabled
+              ? const ['Kütüphane önü', 'Yemekhane']
+              : const [],
+        );
   }
 
   @override
@@ -96,6 +100,13 @@ class MockProfileRepository implements ProfileRepository {
   @override
   Future<ReviewSummary> mySummary() async {
     await Future<void>.delayed(_latency);
+    if (!MockSeed.enabled) {
+      return const ReviewSummary(
+        average: 0,
+        count: 0,
+        distribution: [0, 0, 0, 0, 0],
+      );
+    }
     return const ReviewSummary(
       average: 4.8,
       count: 18,
@@ -111,6 +122,7 @@ class MockProfileRepository implements ProfileRepository {
   @override
   Future<List<Review>> myReviews() async {
     await Future<void>.delayed(_latency);
+    if (!MockSeed.enabled) return <Review>[];
     final y = _now().year;
     return [
       Review(
@@ -162,7 +174,7 @@ class MockProfileRepository implements ProfileRepository {
   @override
   Future<PublicProfile> publicProfile(String name) async {
     await Future<void>.delayed(_latency);
-    final p = _people[name];
+    final p = MockSeed.enabled ? _people[name] : null;
     if (name == 'Zeynep T.' && p != null) {
       final y = _now().year;
       return PublicProfile(
@@ -411,8 +423,12 @@ class MockProfileRepository implements ProfileRepository {
 
   // ── Seed ──
 
-  static DateTime _day(DateTime now, int offset, [int hour = 12, int min = 0]) =>
-      DateTime(now.year, now.month, now.day + offset, hour, min);
+  static DateTime _day(
+    DateTime now,
+    int offset, [
+    int hour = 12,
+    int min = 0,
+  ]) => DateTime(now.year, now.month, now.day + offset, hour, min);
 
   static List<Deal> _seedDeals(DateTime now) => [
     // Aldıklarım (5.07)

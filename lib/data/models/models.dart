@@ -62,6 +62,24 @@ class AppUser {
   final int transactions;
   final int onTimeRate;
 
+  AppUser copyWith({
+    String? bio,
+    double? rating,
+    int? transactions,
+    int? onTimeRate,
+  }) => AppUser(
+    id: id,
+    displayName: displayName,
+    shortName: shortName,
+    email: email,
+    community: community,
+    department: department,
+    bio: bio ?? this.bio,
+    rating: rating ?? this.rating,
+    transactions: transactions ?? this.transactions,
+    onTimeRate: onTimeRate ?? this.onTimeRate,
+  );
+
   String get initials {
     final parts = displayName.trim().split(RegExp(r'\s+'));
     final a = parts.first.isEmpty ? '' : parts.first.substring(0, 1);

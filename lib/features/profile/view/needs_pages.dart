@@ -441,26 +441,30 @@ class HistoryPage extends StatelessWidget {
                           ],
                         ),
                       ),
-                      Row(
-                        children: [
-                          ProfileFilterChip(
-                            label: l.filterAll,
-                            selected: vm.filter == HistoryFilter.all,
-                            onTap: () => vm.setFilter(HistoryFilter.all),
-                          ),
-                          const SizedBox(width: AppSpacing.sm),
-                          ProfileFilterChip(
-                            label: l.borrowed,
-                            selected: vm.filter == HistoryFilter.borrowed,
-                            onTap: () => vm.setFilter(HistoryFilter.borrowed),
-                          ),
-                          const SizedBox(width: AppSpacing.sm),
-                          ProfileFilterChip(
-                            label: l.lent,
-                            selected: vm.filter == HistoryFilter.lent,
-                            onTap: () => vm.setFilter(HistoryFilter.lent),
-                          ),
-                        ],
+                      // Çipler sığmazsa yatay kaydırılır (büyük yazı boyutu).
+                      SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: Row(
+                          children: [
+                            ProfileFilterChip(
+                              label: l.filterAll,
+                              selected: vm.filter == HistoryFilter.all,
+                              onTap: () => vm.setFilter(HistoryFilter.all),
+                            ),
+                            const SizedBox(width: AppSpacing.sm),
+                            ProfileFilterChip(
+                              label: l.borrowed,
+                              selected: vm.filter == HistoryFilter.borrowed,
+                              onTap: () => vm.setFilter(HistoryFilter.borrowed),
+                            ),
+                            const SizedBox(width: AppSpacing.sm),
+                            ProfileFilterChip(
+                              label: l.lent,
+                              selected: vm.filter == HistoryFilter.lent,
+                              onTap: () => vm.setFilter(HistoryFilter.lent),
+                            ),
+                          ],
+                        ),
                       ),
                       if (groups.isEmpty)
                         Padding(

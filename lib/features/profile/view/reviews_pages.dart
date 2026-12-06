@@ -117,7 +117,11 @@ class _TagCount extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             if (highlight) ...[
-              Icon(LucideIcons.check, size: AppSizes.iconRow, color: c.textPrimary),
+              Icon(
+                LucideIcons.check,
+                size: AppSizes.iconRow,
+                color: c.textPrimary,
+              ),
               const SizedBox(width: AppSpacing.xs + 2),
             ],
             Text(
@@ -247,8 +251,14 @@ class PublicProfilePage extends StatelessWidget {
                       Padding(
                         padding: const EdgeInsets.all(AppSpacing.screen),
                         child: switch (vm.tab) {
-                          PublicTab.items => _ItemsGrid(profile: p, listings: vm.listingItems),
-                          PublicTab.needs => _NeedsList(profile: p, listings: vm.listingNeeds),
+                          PublicTab.items => _ItemsGrid(
+                            profile: p,
+                            listings: vm.listingItems,
+                          ),
+                          PublicTab.needs => _NeedsList(
+                            profile: p,
+                            listings: vm.listingNeeds,
+                          ),
                           PublicTab.reviews => Column(
                             children: [
                               RatingSummaryCard(summary: p.summary),
@@ -330,9 +340,7 @@ class _Tabs extends StatelessWidget {
                     decoration: BoxDecoration(
                       border: Border(
                         bottom: BorderSide(
-                          color: vm.tab == tab
-                              ? c.primary
-                              : Colors.transparent,
+                          color: vm.tab == tab ? c.primary : Colors.transparent,
                           width: AppSizes.focusRing + 1,
                         ),
                       ),
@@ -340,9 +348,7 @@ class _Tabs extends StatelessWidget {
                     child: Text(
                       label,
                       style: AppTypography.bodySmall.copyWith(
-                        color: vm.tab == tab
-                            ? c.textPrimary
-                            : c.textSecondary,
+                        color: vm.tab == tab ? c.textPrimary : c.textSecondary,
                         fontWeight: vm.tab == tab
                             ? FontWeight.w600
                             : FontWeight.w400,
@@ -528,6 +534,7 @@ class _NeedsList extends StatelessWidget {
                   category: ListingCategory.other,
                   mode: ListingMode.lend,
                   ownerName: profile.name,
+                  ownerId: 'u-${profile.name}',
                   postedAt: now,
                   urgency: n.urgency,
                   communityShort: profile.communityShort,

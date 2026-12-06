@@ -35,6 +35,7 @@ CreateListingViewModel ilanVm(MockListingRepository repo) =>
       kind: ListingKind.ilan,
       repo: repo,
       ownerName: 'Elif Y.',
+      ownerId: 'u-elif',
       schoolShort: 'YTÜ',
     );
 
@@ -71,6 +72,7 @@ void main() {
         kind: ListingKind.ihtiyac,
         repo: MockListingRepository(),
         ownerName: 'Ayşe K.',
+        ownerId: 'u-ayse',
       );
       expect(vm.goPreview(), isFalse);
       expect(vm.errorCount, 3);
@@ -160,6 +162,7 @@ void main() {
         kind: item.kind,
         repo: repo,
         ownerName: item.ownerName,
+        ownerId: item.ownerId,
         editing: item,
       );
       expect(vm.title, 'Fizik 1 soru bankası');

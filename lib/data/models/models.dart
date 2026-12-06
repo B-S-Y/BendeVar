@@ -96,6 +96,7 @@ class Listing {
     required this.category,
     required this.mode,
     required this.ownerName,
+    required this.ownerId,
     required this.postedAt,
     this.condition,
     this.price,
@@ -122,6 +123,9 @@ class Listing {
   final ListingCategory category;
   final ListingMode mode;
   final String ownerName;
+
+  /// İlan sahibinin kimliği ([AppUser.id]; Firebase'de Auth uid'si).
+  final String ownerId;
   final DateTime postedAt;
 
   /// Yalnızca ilanlarda.
@@ -208,6 +212,7 @@ class Listing {
     category: category ?? this.category,
     mode: mode ?? this.mode,
     ownerName: ownerName,
+    ownerId: ownerId,
     postedAt: postedAt,
     condition: condition ?? this.condition,
     price: clearPrice ? null : (price ?? this.price),

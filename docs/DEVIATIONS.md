@@ -412,3 +412,7 @@ Kaynak: Figma "Mockups" sayfası, Kişi 3 bölümü (3.01–3.15c). Katman metin
 - **Rakam davet kodu:** 6 haneli, `Random.secure`; başka toplulukta kullanılmayan kod bulunana kadar (en çok 10 kez) denenir.
 
 - **"Mail uygulaması bulunamadı." (`noMailApp`):** 1.06 ve 1.09'daki "Mail uygulamasını aç" düğmesi mail uygulaması yoksa bunu SnackBar'da gösterir. Bu metin Figma'da yok; en yakın örnek olarak diğer SnackBar metinleri gibi kısa tutuldu.
+## Sena · Listing.ownerId (3.xx)
+- `Listing.ownerId` (zorunlu): ilan sahibinin kimliği (`AppUser.id`; Firebase'de Auth uid'si). Mock'ta kişi başına sabit ('u-mert', 'u-elif'...), kullanıcının kendi ilanları `mockUser.id`. Oluşturmada giriş yapan kullanıcının id'si yazılır (`CreateListingViewModel.ownerId`); düzenlemede ilan kimliği korunur.
+- Başka profildeki kayıtsız ihtiyaç kartı (`reviews_pages.dart`, yer tutucu) `u-<ad>` kimliği alır; gerçek kişi değildir.
+- Sahibin görünümü hâlâ `ownerName == shortName` ile seçiliyor; `ownerId`'ye geçiş ayrı iş.

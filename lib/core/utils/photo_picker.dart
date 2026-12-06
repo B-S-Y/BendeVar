@@ -23,9 +23,10 @@ class DevicePhotoPicker implements PhotoPicker {
       source: source == PhotoSource.camera
           ? ImageSource.camera
           : ImageSource.gallery,
-      maxWidth: 1600,
-      maxHeight: 1600,
-      imageQuality: 85,
+      // Fotoğraf Firestore belgesine konur (en çok 5 adet, belge sınırı 1 MiB).
+      maxWidth: 960,
+      maxHeight: 960,
+      imageQuality: 60,
     );
     return file?.path;
   }

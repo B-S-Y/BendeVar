@@ -1,4 +1,3 @@
-import 'dart:io';
 
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,6 +6,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_radius.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
+import '../../../core/utils/photo_data.dart';
 import '../../../core/utils/photo_picker.dart';
 import '../../../core/widgets/app_buttons.dart';
 import '../../../core/widgets/sheets.dart';
@@ -166,8 +166,8 @@ class PhotoThumb extends StatelessWidget {
     if (path.isEmpty) return placeholder();
     return ClipRRect(
       borderRadius: r,
-      child: Image.file(
-        File(path),
+      child: Image(
+        image: photoProvider(path),
         width: size,
         height: size,
         fit: BoxFit.cover,

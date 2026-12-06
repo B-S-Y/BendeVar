@@ -38,8 +38,9 @@ class FavoriteMark {
 /// [Listing] → belge alanları. Yazan kişi [ownerId]; [communityIds] ilanın
 /// paylaşıldığı topluluklar (boş olmamalı, yoksa ilan kimseye görünmez).
 ///
-/// Fotoğraf: Storage kullanılmadığı için dosya yolu yazılmaz; yalnızca
-/// `photoCount` yazılır (bkz. docs/DEVIATIONS.md).
+/// Fotoğraf: Storage yok; [Listing.photos] küçültülmüş `data:image/jpeg;base64`
+/// dizileri olarak `photos` alanına yazılır (repository çevirir). `photoCount`
+/// eski belgeler ve sayı gösterimi için kalır.
 Map<String, Object?> listingToMap(
   Listing l, {
   required String ownerId,
@@ -60,6 +61,7 @@ Map<String, Object?> listingToMap(
   'urgency': l.urgency?.name,
   'maxLoanDays': l.maxLoanDays,
   'pickupPlace': l.pickupPlace,
+  'photos': l.photos,
   'photoCount': l.photos.length,
   'ownerId': ownerId,
   'ownerName': l.ownerName,
@@ -74,18 +76,17 @@ Map<String, Object?> listingToMap(
 Timestamp? _stamp(DateTime? d) => d == null ? null : Timestamp.fromDate(d);
 
 /// Belge → [Listing]. [mark] bu kullanıcının favori kaydı (yoksa favori değil).
-/// [localPhotos]: bu cihazdan yüklenen fotoğrafların yolları (yalnızca sahibin
-/// kendi cihazında bilinir); yoksa sayı kadar boş yer tutucu.
+/// Fotoğraflar belgedeki `photos` dizisinden gelir; dizi yoksa (eski belge)
+/// `photoCount` kadar boş yer tutucu.
 Listing listingFromMap(
   String id,
   Map<String, dynamic> d, {
   FavoriteMark? mark,
-  List<String>? localPhotos,
 }) {
-  final count = (d['photoCount'] as num?)?.toInt() ?? 0;
-  final photos = (localPhotos != null && localPhotos.length == count)
-      ? localPhotos
-      : List<String>.filled(count, '');
+  final raw = d['photos'];
+  final photos = raw is List
+      ? [for (final p in raw) if (p is String) p]
+      : List<String>.filled((d['photoCount'] as num?)?.toInt() ?? 0, '');
   final status = d['status'];
   return Listing(
     id: id,

@@ -1,9 +1,11 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 
+import '../../core/utils/photo_data.dart';
 import '../models/models.dart';
 import '../repositories/repositories.dart';
 import 'firebase_listing_mappers.dart';
@@ -44,10 +46,6 @@ class FirebaseListingRepository implements ListingRepository {
   Map<String, QueryDocumentSnapshot<Map<String, dynamic>>> _docs = {};
   Map<String, FavoriteMark> _favorites = {};
   final Map<String, List<ListingResponse>> _responses = {};
-
-  /// Bu cihazdan eklenen fotoğrafların yolları (Storage yok; başka cihazda
-  /// yalnızca sayı bilinir).
-  final Map<String, List<String>> _localPhotos = {};
 
   List<Listing> _items = const [];
 
@@ -132,12 +130,7 @@ class FirebaseListingRepository implements ListingRepository {
       final data = d.data();
       if (!isVisibleStatus(data['status'])) continue;
       list.add(
-        listingFromMap(
-          d.id,
-          data,
-          mark: _favorites[d.id],
-          localPhotos: _localPhotos[d.id],
-        ),
+        listingFromMap(d.id, data, mark: _favorites[d.id]),
       );
     }
     list.sort((a, b) => b.postedAt.compareTo(a.postedAt));
@@ -201,12 +194,13 @@ class FirebaseListingRepository implements ListingRepository {
       _communityIds,
     );
     if (ids.isEmpty) throw const PublishException();
+    final withPhotos = await _withEncodedPhotos(listing);
     try {
       await _listings
           .doc(listing.id)
           .set(
             listingToMap(
-              listing,
+              withPhotos,
               ownerId: uid,
               communityIds: ids,
               create: true,
@@ -218,8 +212,7 @@ class FirebaseListingRepository implements ListingRepository {
     } on TimeoutException {
       throw const PublishException();
     }
-    _rememberPhotos(listing);
-    return listing;
+    return withPhotos;
   }
 
   @override
@@ -231,24 +224,34 @@ class FirebaseListingRepository implements ListingRepository {
       listing.sharedCommunityIds,
       _communityIds,
     );
+    final withPhotos = await _withEncodedPhotos(listing);
     try {
       await _listings
           .doc(listing.id)
-          .update(listingToMap(listing, ownerId: uid, communityIds: ids))
+          .update(listingToMap(withPhotos, ownerId: uid, communityIds: ids))
           .timeout(writeTimeout);
     } on FirebaseException {
       throw const PublishException();
     } on TimeoutException {
       throw const PublishException();
     }
-    _rememberPhotos(listing);
-    return listing;
+    return withPhotos;
   }
 
-  void _rememberPhotos(Listing l) {
-    if (l.photos.isNotEmpty && l.photos.every((p) => p.isNotEmpty)) {
-      _localPhotos[l.id] = l.photos;
-      _rebuild();
+  /// Fotoğraf yollarını belgeye konacak veri dizilerine çevirir (Storage yok).
+  /// Okunamayan dosya ya da belge sınırını aşan toplam boyut → yayınlanamaz.
+  Future<Listing> _withEncodedPhotos(Listing l) async {
+    if (l.photos.isEmpty) return l;
+    try {
+      final encoded = [
+        for (final p in l.photos)
+          if (p.isNotEmpty) await PhotoData.encode(p),
+      ];
+      final total = encoded.fold<int>(0, (n, p) => n + p.length);
+      if (total > PhotoData.maxTotalChars) throw const PublishException();
+      return l.copyWith(photos: encoded);
+    } on FileSystemException {
+      throw const PublishException();
     }
   }
 

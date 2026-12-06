@@ -166,6 +166,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get favoriteRemove => 'Remove from favorites';
 
   @override
+  String get favoritesEmptyTitleNeeds => 'No favourite needs yet';
+
+  @override
+  String get favoritesEmptyBodyNeeds =>
+      'Save needs you can help with and find them here later.';
+
+  @override
+  String get favoritesExploreNeeds => 'Explore needs';
+
+  @override
   String get voiceListening => 'Listening…';
 
   @override
@@ -1954,4 +1964,116 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportUserSent => 'Your report was received. We will review it.';
+
+  @override
+  String get chatMenuTitle => 'Chat';
+
+  @override
+  String get menuReport => 'Report';
+
+  @override
+  String get menuBlock => 'Block';
+
+  @override
+  String get menuDeleteChat => 'Delete chat';
+
+  @override
+  String get chatReportTitle => 'Why are you reporting?';
+
+  @override
+  String get reportReasonItem => 'Inappropriate item';
+
+  @override
+  String get reportReasonScam => 'Scam';
+
+  @override
+  String get reportReasonOffensive => 'Offensive message';
+
+  @override
+  String get reportSentSnack => 'Your report was sent.';
+
+  @override
+  String blockTitle(String name) {
+    return 'Block $name?';
+  }
+
+  @override
+  String get blockBody => 'They won’t be able to message you.';
+
+  @override
+  String get blockedSnack => 'User blocked';
+
+  @override
+  String get deleteChatTitle => 'Delete this chat?';
+
+  @override
+  String get deleteChatBody => 'It is only removed from your list.';
+
+  @override
+  String get deleteAction => 'Delete';
+
+  @override
+  String get chatDeletedSnack => 'Chat deleted';
+
+  @override
+  String get acceptAction => 'Accept';
+
+  @override
+  String get rejectAction => 'Reject';
+
+  @override
+  String get rejected => 'Rejected';
+
+  @override
+  String get pending => 'Pending';
+
+  @override
+  String returnReportedSnack(String name) {
+    return 'Return reported, $name will confirm.';
+  }
+
+  @override
+  String get onboardingSkip => 'Skip';
+
+  @override
+  String get onboardingNext => 'Next';
+
+  @override
+  String get onboardingStart => 'Get started';
+
+  @override
+  String get onboarding1Title => 'Your community has it';
+
+  @override
+  String get onboarding1Body =>
+      'Sign up with your institution email and join your school\'s community automatically.';
+
+  @override
+  String get onboarding2Title => 'I have it';
+
+  @override
+  String get onboarding2Body =>
+      'Post a listing for something you have, then lend it or sell it.';
+
+  @override
+  String get onboarding3Title => 'I need it';
+
+  @override
+  String get onboarding3Body =>
+      'Share what you\'re looking for; whoever has it reaches you with “I have it”.';
+
+  @override
+  String get onboarding4Title => 'Agree, hand over, rate';
+
+  @override
+  String get onboarding4Body =>
+      'Chat to agree, confirm handover and return with a QR code, then rate each other.';
+
+  @override
+  String onboardingPageLabel(int current, int total) {
+    return 'Page $current of $total';
+  }
+
+  @override
+  String get helpReplayOnboarding => 'Show the intro again';
 }

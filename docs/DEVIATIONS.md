@@ -359,6 +359,11 @@ Kaynak: Figma "Mockups" sayfası, Kişi 3 bölümü (3.01–3.15c). Katman metin
 - **Kendi ilanlarım Ana Sayfa'da görünmez (kullanıcı isteği):** `HomeViewModel.setCurrentUser` ile giriş yapanın ilan/ihtiyaçları Ana Sayfa listesinden, sayaçlardan ve filtre önizlemesinden çıkarıldı (detay rotası etkilenmez). Kendi kayıtların yeri: Profil → "İhtiyaçlarım ve ilanlarım" (`/my-listings`, `MyListingsPage`): İlanlarım / İhtiyaçlarım sekmeleri, karta dokununca sahibin görünümü. Profil'deki satır artık "Yakında" değil bu sayfaya gider (`profile_page.dart` tek satır, Kişi 5'in dosyası).
 
 
+## Emine · düzeltmeler (dal: emine/duzeltmeler)
+- **Benzerlik araması (2.01):** Arama yalnız başlıkta değil; kategori/ürün durumu/veriliş şekli (TR+EN eş anlamlılarıyla), açıklama, teslim yeri, kişi ve toplulukta. Her sorgu kelimesine ilandaki en benzer kelime bulunur (kelime başı 1.0, içinde geçme 0.9, yoksa Levenshtein oranı; Türkçe ekler için kelimenin başıyla da karşılaştırılır), alan ağırlığıyla çarpılır (başlık 1.0, özellik 0.95, açıklama 0.90, diğer 0.85), ortalaması %75 ve üstüyse sonuçta görünür. `lib/core/utils/fuzzy_search.dart`, `test/fuzzy_search_test.dart`. Sonuçlar seçili sıralamayla (En yeni / Ücretsizler önce) dizilir.
+- **Filtrede "Diğer" yok** (kullanıcı isteği); `ListingCategory.other` formda (Kişi 3) duruyor.
+- **İlan detayı (2.14):** Alttaki "Favorile" düğmesi kaldırıldı; favori yalnız sağ üstteki kalpten. Altta tek eylem düğmesi (Ödünç iste / Satın al / Bende Var).
+- **Boş Favorilerim:** İhtiyaçlar sekmesinde "Henüz favori ihtiyacın yok" + "İhtiyaçları keşfet"; düğme Ana Sayfa'yı İhtiyaçlar sekmesinde açar.
 ## Kişi 5 · Profil ve işlem yönetimi (5.01–5.23)
 - **Terminoloji:** Figma'daki "Taleplerim ve teklifler" → "İhtiyaçlarım ve karşılıklar" (5.01 menü, 5.15 başlık "İhtiyaçlarım"); "teklif" → "karşılık"; başka profilin sekmeleri "Eşyaları / Talepleri / Yorumlar" → "İlanları / İhtiyaçları / Yorumlar".
 - **5.01:** "Tema ve dil" ile "Çıkış yap" satırları Figma'da yok; ikisi de Ayarlar'da (1.15) olduğu için profilden kaldırıldı. Menü tek kartta: İhtiyaçlarım ve karşılıklar, İşlem geçmişi, Favorilerim (2.19). "Puan" ve "Zamanında" kartı 5.03'ü, "İşlem" kartı 5.17'yi açar. Avatar 72 dp (Figma); ad/bölüm/biyografi rengi sabit alfa yerine `onHeroMuted`.
@@ -383,3 +388,10 @@ Kaynak: Figma "Mockups" sayfası, Kişi 3 bölümü (3.01–3.15c). Katman metin
 - **Kalanlar:** Giriş hesapları (6 test hesabı, şifre `sifre123`) ve hesabın adı/bölümü; topluluk dizini (arama/katılma denemesi için örnek topluluklar). Bunlar veri değil, deneme altyapısıdır.
 - Firebase'e geçerken mock depolar zaten yerini alır; `MockSeed` yalnızca mock içindir.
 
+
+## Emine · tanıtım / onboarding (dal: emine/onboarding)
+- **Figma'da yok.** Düzen Karşılama'dan (1.01) alındı: lacivert zemin (`AuthBackdrop`, hareketsiz), Karşılama halkalarını andıran ince halka + dolu daire, altta 28 dp köşeli panel (`sheet`). Başlık `title1` + `primary`, metin `body` + `textSecondary`, düğme `PrimaryButton`, "Atla" lacivert üstünde `onHeroMuted`.
+- **Akış:** İlk açılışta splash → tanıtım → Karşılama. "Atla" ya da son sayfadaki "Başla" ile biter; `shared_preferences` `onboarding_seen` yazılır, bir daha gösterilmez. Oturumu açık (Beni hatırla) kullanıcı tanıtımı görmez.
+- **4 sayfa:** İhtiyacın topluluğunda (logo) · Bende var (`package`) · İhtiyacım var (`search`) · Anlaş, teslim et, puanla (`qr-code`). Metinler CLAUDE.md'deki uygulama tanımından kısaltıldı.
+- **Yardım ve destek:** "Tanıtımı tekrar göster" satırı eklendi (`book-open`); tanıtım `push` ile açılır, bitince Yardım'a döner.
+- **Testler:** `pumpApp` varsayılanda tanıtımı görülmüş sayar (var olan testler Karşılama'dan başlar); tanıtım testleri `onboardingSeen: false` ile açar.

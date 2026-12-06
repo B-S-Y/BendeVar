@@ -167,6 +167,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get favoriteRemove => 'Favorilerden çıkar';
 
   @override
+  String get favoritesEmptyTitleNeeds => 'Henüz favori ihtiyacın yok';
+
+  @override
+  String get favoritesEmptyBodyNeeds =>
+      'İlgini çeken ihtiyaçları kaydet, sonra buradan kolayca ulaş.';
+
+  @override
+  String get favoritesExploreNeeds => 'İhtiyaçları keşfet';
+
+  @override
   String get voiceListening => 'Dinleniyor…';
 
   @override
@@ -1867,4 +1877,116 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get reportUserSent => 'Şikâyetin alındı, inceleyeceğiz.';
+
+  @override
+  String get chatMenuTitle => 'Sohbet';
+
+  @override
+  String get menuReport => 'Bildir';
+
+  @override
+  String get menuBlock => 'Engelle';
+
+  @override
+  String get menuDeleteChat => 'Sohbeti sil';
+
+  @override
+  String get chatReportTitle => 'Neden bildiriyorsun?';
+
+  @override
+  String get reportReasonItem => 'Uygunsuz eşya';
+
+  @override
+  String get reportReasonScam => 'Dolandırıcılık';
+
+  @override
+  String get reportReasonOffensive => 'Rahatsız edici mesaj';
+
+  @override
+  String get reportSentSnack => 'Bildirimin alındı.';
+
+  @override
+  String blockTitle(String name) {
+    return '$name engellensin mi?';
+  }
+
+  @override
+  String get blockBody => 'Sana mesaj gönderemez.';
+
+  @override
+  String get blockedSnack => 'Kişi engellendi';
+
+  @override
+  String get deleteChatTitle => 'Sohbet silinsin mi?';
+
+  @override
+  String get deleteChatBody => 'Sadece senin listenden kalkar.';
+
+  @override
+  String get deleteAction => 'Sil';
+
+  @override
+  String get chatDeletedSnack => 'Sohbet silindi';
+
+  @override
+  String get acceptAction => 'Kabul et';
+
+  @override
+  String get rejectAction => 'Reddet';
+
+  @override
+  String get rejected => 'Reddedildi';
+
+  @override
+  String get pending => 'Bekleniyor';
+
+  @override
+  String returnReportedSnack(String name) {
+    return 'İade bildirildi, $name onaylayacak.';
+  }
+
+  @override
+  String get onboardingSkip => 'Atla';
+
+  @override
+  String get onboardingNext => 'İleri';
+
+  @override
+  String get onboardingStart => 'Başla';
+
+  @override
+  String get onboarding1Title => 'İhtiyacın topluluğunda';
+
+  @override
+  String get onboarding1Body =>
+      'Kurum e-postanla kayıt ol, okulunun topluluğuna otomatik katıl.';
+
+  @override
+  String get onboarding2Title => 'Bende var';
+
+  @override
+  String get onboarding2Body =>
+      'Elindeki eşya için ilan aç; ödünç ver ya da sat.';
+
+  @override
+  String get onboarding3Title => 'İhtiyacım var';
+
+  @override
+  String get onboarding3Body =>
+      'Aradığın eşyayı paylaş; elinde olan “Bende Var” diyerek sana ulaşsın.';
+
+  @override
+  String get onboarding4Title => 'Anlaş, teslim et, puanla';
+
+  @override
+  String get onboarding4Body =>
+      'Mesajlaşıp anlaşın, teslim ve iadeyi QR ile onaylayın, sonra birbirinizi puanlayın.';
+
+  @override
+  String onboardingPageLabel(int current, int total) {
+    return '$current. sayfa, toplam $total';
+  }
+
+  @override
+  String get helpReplayOnboarding => 'Tanıtımı tekrar göster';
 }

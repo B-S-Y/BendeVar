@@ -258,6 +258,7 @@ class Message {
     required this.fromMe,
     this.kind = MessageKind.text,
     this.accepted = false,
+    this.rejected = false,
   });
 
   final String id;
@@ -268,6 +269,22 @@ class Message {
 
   /// `response` mesajlarında "Kabul edildi" durumu.
   final bool accepted;
+
+  /// `response` mesajlarında "Reddedildi" durumu.
+  final bool rejected;
+
+  /// Karşılık henüz yanıtlanmadı ("Bekleniyor").
+  bool get isPending => kind == MessageKind.response && !accepted && !rejected;
+
+  Message copyWith({bool? accepted, bool? rejected}) => Message(
+    id: id,
+    text: text,
+    sentAt: sentAt,
+    fromMe: fromMe,
+    kind: kind,
+    accepted: accepted ?? this.accepted,
+    rejected: rejected ?? this.rejected,
+  );
 }
 
 class Agreement {

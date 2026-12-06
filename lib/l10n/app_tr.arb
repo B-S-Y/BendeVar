@@ -77,6 +77,9 @@
   "showAll": "Tümünü göster",
   "favoriteAdd": "Favorilere ekle",
   "favoriteRemove": "Favorilerden çıkar",
+  "favoritesEmptyTitleNeeds": "Henüz favori ihtiyacın yok",
+  "favoritesEmptyBodyNeeds": "İlgini çeken ihtiyaçları kaydet, sonra buradan kolayca ulaş.",
+  "favoritesExploreNeeds": "İhtiyaçları keşfet",
   "voiceListening": "Dinleniyor…",
   "voiceHint": "Aradığın eşyanın adını söyle.",
   "voiceNotHeard": "Duyamadım, tekrar dene.",
@@ -1010,5 +1013,63 @@
   "reportUserInappropriate": "Uygunsuz davranış",
   "reportUserFake": "Sahte profil",
   "reportUserHarassment": "Taciz / rahatsız etme",
-  "reportUserSent": "Şikâyetin alındı, inceleyeceğiz."
+  "reportUserSent": "Şikâyetin alındı, inceleyeceğiz.",
+  "chatMenuTitle": "Sohbet",
+  "menuReport": "Bildir",
+  "menuBlock": "Engelle",
+  "menuDeleteChat": "Sohbeti sil",
+  "chatReportTitle": "Neden bildiriyorsun?",
+  "reportReasonItem": "Uygunsuz eşya",
+  "reportReasonScam": "Dolandırıcılık",
+  "reportReasonOffensive": "Rahatsız edici mesaj",
+  "reportSentSnack": "Bildirimin alındı.",
+  "blockTitle": "{name} engellensin mi?",
+  "@blockTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "blockBody": "Sana mesaj gönderemez.",
+  "blockedSnack": "Kişi engellendi",
+  "deleteChatTitle": "Sohbet silinsin mi?",
+  "deleteChatBody": "Sadece senin listenden kalkar.",
+  "deleteAction": "Sil",
+  "chatDeletedSnack": "Sohbet silindi",
+  "acceptAction": "Kabul et",
+  "rejectAction": "Reddet",
+  "rejected": "Reddedildi",
+  "pending": "Bekleniyor",
+  "returnReportedSnack": "İade bildirildi, {name} onaylayacak.",
+  "@returnReportedSnack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingSkip": "Atla",
+  "onboardingNext": "İleri",
+  "onboardingStart": "Başla",
+  "onboarding1Title": "İhtiyacın topluluğunda",
+  "onboarding1Body": "Kurum e-postanla kayıt ol, okulunun topluluğuna otomatik katıl.",
+  "onboarding2Title": "Bende var",
+  "onboarding2Body": "Elindeki eşya için ilan aç; ödünç ver ya da sat.",
+  "onboarding3Title": "İhtiyacım var",
+  "onboarding3Body": "Aradığın eşyayı paylaş; elinde olan “Bende Var” diyerek sana ulaşsın.",
+  "onboarding4Title": "Anlaş, teslim et, puanla",
+  "onboarding4Body": "Mesajlaşıp anlaşın, teslim ve iadeyi QR ile onaylayın, sonra birbirinizi puanlayın.",
+  "onboardingPageLabel": "{current}. sayfa, toplam {total}",
+  "@onboardingPageLabel": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "helpReplayOnboarding": "Tanıtımı tekrar göster"
 }

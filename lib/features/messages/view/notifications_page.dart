@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 
@@ -80,7 +81,7 @@ class NotificationsPage extends StatelessWidget {
                       AppSpacing.screen,
                       AppSpacing.md,
                     ),
-                    child: _ReturnCard(item: n),
+                    child: _ReturnCard(item: n, vm: vm),
                   ),
               ],
               if (today.isNotEmpty) ...[
@@ -125,8 +126,31 @@ class _Section extends StatelessWidget {
 }
 
 class _ReturnCard extends StatelessWidget {
-  const _ReturnCard({required this.item});
+  const _ReturnCard({required this.item, required this.vm});
   final AppNotification item;
+  final NotificationsViewModel vm;
+
+  Future<void> _onAction(BuildContext context) async {
+    final l = AppLocalizations.of(context);
+    if (item.type == NotificationType.overdue) {
+      // "İade ettim": kart kalkar, karşı taraf onaylayacak.
+      final messenger = ScaffoldMessenger.of(context);
+      await vm.markReturned(item.id);
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(content: Text(l.returnReportedSnack(item.peerName))),
+        );
+      return;
+    }
+    // "Mesaj at": kişiyle sohbet varsa oraya git (geri tuşu buraya döner).
+    final id = vm.chatIdFor(item);
+    if (id == null) {
+      showComingSoonSnack(context);
+      return;
+    }
+    context.push('/chat/$id');
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -186,7 +210,7 @@ class _ReturnCard extends StatelessWidget {
             ),
             child: InkWell(
               borderRadius: AppRadius.buttonSmallR,
-              onTap: () => showComingSoonSnack(context),
+              onTap: () => _onAction(context),
               child: Container(
                 height: AppSizes.buttonSmallHeight,
                 constraints: const BoxConstraints(minWidth: AppSizes.tapTarget),
@@ -236,7 +260,11 @@ class _Row extends StatelessWidget {
     return Material(
       color: item.isRead ? c.card : c.unreadTint,
       child: InkWell(
-        onTap: () => vm.markRead(item.id),
+        onTap: () {
+          vm.markRead(item.id);
+          final id = vm.chatIdFor(item);
+          if (id != null) context.push('/chat/$id');
+        },
         child: Container(
           decoration: BoxDecoration(
             border: Border(bottom: BorderSide(color: c.cardBorder)),

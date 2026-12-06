@@ -68,9 +68,12 @@ void main() {
         'shortName': 'Elif Y.',
         'department': 'Bilgisayar',
         'ratingAvg': 4.5,
+        'transactions': 7,
       }, school);
       expect(full.department, 'Bilgisayar');
       expect(full.rating, 4.5);
+      expect(full.transactions, 7);
+      expect(u.transactions, 0);
     });
 
     test('communityIdsOf', () {

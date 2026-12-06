@@ -113,7 +113,7 @@ AppUser appUserFromMap(
     department: (data['department'] as String?) ?? '',
     bio: (data['bio'] as String?) ?? '',
     rating: _num(data['ratingAvg']).toDouble(),
-    transactions: _num(data['transactionCount']).toInt(),
+    transactions: _num(data['transactions']).toInt(),
     onTimeRate: _num(data['onTimeRate']).toInt(),
   );
 }

@@ -138,6 +138,7 @@ CreateListingViewModel _createVm(
     kind: kind,
     repo: deps.listings,
     ownerName: user?.shortName ?? '',
+    ownerId: user?.id ?? '',
     communities: communities.mine,
     schoolShort: user?.community.shortName ?? '',
     editing: editing,

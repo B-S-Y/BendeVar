@@ -15,6 +15,7 @@ Listing listing({
   category: ListingCategory.book,
   mode: ListingMode.lend,
   ownerName: 'Mert Y.',
+  ownerId: 'u-mert',
   postedAt: DateTime.now(),
   condition: kind == ListingKind.ilan ? ListingCondition.used : null,
   photos: photos,

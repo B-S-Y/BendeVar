@@ -12,6 +12,7 @@ class CreateListingViewModel extends ChangeNotifier {
     required this.kind,
     required this.repo,
     required this.ownerName,
+    required this.ownerId,
     this.communities = const [],
     this.schoolShort = '',
     this.editing,
@@ -55,6 +56,9 @@ class CreateListingViewModel extends ChangeNotifier {
   final ListingKind kind;
   final ListingRepository repo;
   final String ownerName;
+
+  /// Giriş yapmış kullanıcının kimliği ([AppUser.id]); ilanın `ownerId`'si.
+  final String ownerId;
 
   /// "Paylaşılacak topluluklar" seçenekleri (üyesi olunanlar).
   List<CommunityInfo> communities;
@@ -246,6 +250,7 @@ class CreateListingViewModel extends ChangeNotifier {
       sharedCommunityIds: selectedCommunityIds.toList(),
       communityShort: _primaryCommunityShort,
       ownerName: ownerName,
+      ownerId: ownerId,
       postedAt: at ?? DateTime.now(),
     );
   }

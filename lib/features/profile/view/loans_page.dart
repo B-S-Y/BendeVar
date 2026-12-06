@@ -60,27 +60,30 @@ class LoansPage extends StatelessWidget {
           Divider(height: 1, color: c.cardBorder),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.screen),
-            // Büyük yazı boyutunda çipler sığmazsa alt satıra geçer.
-            child: Wrap(
-              spacing: AppSpacing.sm,
-              runSpacing: AppSpacing.sm,
-              children: [
-                ProfileFilterChip(
-                  label: l.filterAll,
-                  selected: vm.filter == LoanFilter.all,
-                  onTap: () => vm.setFilter(LoanFilter.all),
-                ),
-                ProfileFilterChip(
-                  label: l.filterActive,
-                  selected: vm.filter == LoanFilter.active,
-                  onTap: () => vm.setFilter(LoanFilter.active),
-                ),
-                ProfileFilterChip(
-                  label: l.filterPast,
-                  selected: vm.filter == LoanFilter.past,
-                  onTap: () => vm.setFilter(LoanFilter.past),
-                ),
-              ],
+            // Çipler sığmazsa yatay kaydırılır (büyük yazı boyutu).
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: [
+                  ProfileFilterChip(
+                    label: l.filterAll,
+                    selected: vm.filter == LoanFilter.all,
+                    onTap: () => vm.setFilter(LoanFilter.all),
+                  ),
+                  const SizedBox(width: AppSpacing.sm),
+                  ProfileFilterChip(
+                    label: l.filterActive,
+                    selected: vm.filter == LoanFilter.active,
+                    onTap: () => vm.setFilter(LoanFilter.active),
+                  ),
+                  const SizedBox(width: AppSpacing.sm),
+                  ProfileFilterChip(
+                    label: l.filterPast,
+                    selected: vm.filter == LoanFilter.past,
+                    onTap: () => vm.setFilter(LoanFilter.past),
+                  ),
+                ],
+              ),
             ),
           ),
           Expanded(

@@ -1,4 +1,5 @@
 import '../data/mock/mock_profile_repository.dart';
+import '../data/mock/mock_data.dart';
 import '../data/mock/mock_repositories.dart';
 import '../data/repositories/profile_repository.dart';
 import '../data/repositories/repositories.dart';
@@ -21,7 +22,8 @@ class AppDependencies {
        notifications = notifications ?? MockNotificationRepository(),
        users = users ?? MockUserRepository(),
        communities =
-           communities ?? MockCommunityRepository(seedDemoMembership: true),
+           communities ??
+           MockCommunityRepository(seedDemoMembership: MockSeed.enabled),
        settings = settings ?? MockSettingsRepository(),
        profile = profile ?? MockProfileRepository();
 

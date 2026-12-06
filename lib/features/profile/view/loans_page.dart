@@ -60,20 +60,21 @@ class LoansPage extends StatelessWidget {
           Divider(height: 1, color: c.cardBorder),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.screen),
-            child: Row(
+            // Büyük yazı boyutunda çipler sığmazsa alt satıra geçer.
+            child: Wrap(
+              spacing: AppSpacing.sm,
+              runSpacing: AppSpacing.sm,
               children: [
                 ProfileFilterChip(
                   label: l.filterAll,
                   selected: vm.filter == LoanFilter.all,
                   onTap: () => vm.setFilter(LoanFilter.all),
                 ),
-                const SizedBox(width: AppSpacing.sm),
                 ProfileFilterChip(
                   label: l.filterActive,
                   selected: vm.filter == LoanFilter.active,
                   onTap: () => vm.setFilter(LoanFilter.active),
                 ),
-                const SizedBox(width: AppSpacing.sm),
                 ProfileFilterChip(
                   label: l.filterPast,
                   selected: vm.filter == LoanFilter.past,

@@ -441,20 +441,21 @@ class HistoryPage extends StatelessWidget {
                           ],
                         ),
                       ),
-                      Row(
+                      // Büyük yazı boyutunda çipler sığmazsa alt satıra geçer.
+                      Wrap(
+                        spacing: AppSpacing.sm,
+                        runSpacing: AppSpacing.sm,
                         children: [
                           ProfileFilterChip(
                             label: l.filterAll,
                             selected: vm.filter == HistoryFilter.all,
                             onTap: () => vm.setFilter(HistoryFilter.all),
                           ),
-                          const SizedBox(width: AppSpacing.sm),
                           ProfileFilterChip(
                             label: l.borrowed,
                             selected: vm.filter == HistoryFilter.borrowed,
                             onTap: () => vm.setFilter(HistoryFilter.borrowed),
                           ),
-                          const SizedBox(width: AppSpacing.sm),
                           ProfileFilterChip(
                             label: l.lent,
                             selected: vm.filter == HistoryFilter.lent,

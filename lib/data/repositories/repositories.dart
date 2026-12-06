@@ -171,11 +171,15 @@ abstract class ChatRepository {
 
   /// İlana ("İhtiyacım var") ya da ihtiyaca ("Bende var") karşılık verince
   /// sahibiyle sohbet açar; aynı kişi ve ilan için sohbet varsa onu döndürür.
+  /// [peerId] ilan sahibinin kimliği ([Listing.ownerId]), [listingId] ilanın
+  /// kimliği; Firebase'de sohbet bu ikisiyle bulunur (mock'ta boş olabilir).
   Future<Chat> startChat({
     required String peerName,
     required String listingTitle,
     required ListingKind listingKind,
     required String firstMessage,
+    String peerId = '',
+    String listingId = '',
   });
 }
 

@@ -1,6 +1,8 @@
 import '../data/firebase/firebase_auth_repository.dart';
+import '../data/firebase/firebase_chat_repository.dart';
 import '../data/firebase/firebase_community_repository.dart';
 import '../data/firebase/firebase_listing_repository.dart';
+import '../data/firebase/firebase_notification_repository.dart';
 import '../data/firebase/firebase_settings_repository.dart';
 import '../data/mock/mock_profile_repository.dart';
 import '../data/mock/mock_data.dart';
@@ -16,6 +18,12 @@ const bool kUseFirebaseAccount = false;
 /// Firebase'de olmalı (`kUseFirebaseAccount`), çünkü ilanlar `uid` ve topluluk
 /// kimliğine bağlıdır.
 const bool kUseFirebaseListings = false;
+
+/// true: mesajlar ve bildirimler (4.xx) Firestore'a bağlanır. Hesap kısmı da
+/// Firebase'de olmalı (`kUseFirebaseAccount`), çünkü sohbetler `uid`'ye
+/// bağlıdır; "Bende var" ile sohbet açmak için ilanlar da Firebase'de olmalı
+/// (`kUseFirebaseListings`, ilan sahibinin kimliği `ownerId`).
+const bool kUseFirebaseMessages = false;
 
 /// Bağımlılık kurulumu. Mock'tan Firebase'e geçiş: aşağıdaki satırlarda
 /// `Mock*Repository` yerine `Firebase*Repository` verilir (README).
@@ -39,8 +47,16 @@ class AppDependencies {
            (kUseFirebaseListings
                ? FirebaseListingRepository()
                : MockListingRepository()),
-       chats = chats ?? MockChatRepository(),
-       notifications = notifications ?? MockNotificationRepository(),
+       chats =
+           chats ??
+           (kUseFirebaseMessages
+               ? FirebaseChatRepository()
+               : MockChatRepository()),
+       notifications =
+           notifications ??
+           (kUseFirebaseMessages
+               ? FirebaseNotificationRepository()
+               : MockNotificationRepository()),
        users = users ?? MockUserRepository(),
        communities =
            communities ??

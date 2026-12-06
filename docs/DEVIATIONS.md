@@ -416,3 +416,13 @@ Kaynak: Figma "Mockups" sayfası, Kişi 3 bölümü (3.01–3.15c). Katman metin
 - `Listing.ownerId` (zorunlu): ilan sahibinin kimliği (`AppUser.id`; Firebase'de Auth uid'si). Mock'ta kişi başına sabit ('u-mert', 'u-elif'...), kullanıcının kendi ilanları `mockUser.id`. Oluşturmada giriş yapan kullanıcının id'si yazılır (`CreateListingViewModel.ownerId`); düzenlemede ilan kimliği korunur.
 - Başka profildeki kayıtsız ihtiyaç kartı (`reviews_pages.dart`, yer tutucu) `u-<ad>` kimliği alır; gerçek kişi değildir.
 - Sahibin görünümü hâlâ `ownerName == shortName` ile seçiliyor; `ownerId`'ye geçiş ayrı iş.
+
+## Sena · İlanlar Firebase'e geçişi (3.xx)
+- `lib/data/firebase/firebase_listing_repository.dart` + `firebase_listing_mappers.dart`; `di.dart`'ta `kUseFirebaseListings` (varsayılan false; hesap kısmı da Firebase'de olmalı, `kUseFirebaseAccount`).
+- Arayüz eşzamanlı okuma ister (`current`, `byId`, `responsesFor`): belgeler canlı dinlenip bellekte tutulur. İlanlar, kullanıcının `users/{uid}.communityIds` listesine göre `communityIds` kesişimiyle sorgulanır (en çok 30). Durum süzgeci (`active`/`sold` görünür) istemcide: aynı sorguda `arrayContainsAny` + eşitlik bileşik dizin ister.
+- Sahip kimliği `Listing.ownerId` (PR #15); belgede de `ownerId` alanı yazılır ve okunur (şema taslağındaki `ownerUid` yerine, ekip kararı).
+- **Fotoğraf:** Storage yok, belgeye yalnızca `photoCount` yazılır (şemadaki `photos` dizisi yerine); başka cihazlarda yer tutucu görünür. Sahibin kendi cihazında yollar oturum boyunca bellekte tutulur, uygulama yeniden açılınca kaybolur. Küçültülmüş görseli belgeye koymak ayrı karar.
+- Favoriler (`toggleFavorite` / `setFavorite`) `ListingRepository` arayüzünde olduğu için burada: `users/{uid}/favorites/{id}` + `favoriteCount` artışı tek batch.
+- İlan topluluğu: formdan seçilenlerden kullanıcının üyesi olmayanlar atılır; hiç seçim yoksa okul (ilk) topluluğu.
+- `responsesFor` yanıtları `listings/{id}/responses` altından okur; yazan taraf Elif'in sohbet modülü (şimdilik yalnızca okuma).
+- Henüz güvenlik kuralı yok (test modu); kuralları yazmak ortak son adım.

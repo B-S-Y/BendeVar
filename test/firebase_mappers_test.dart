@@ -177,7 +177,7 @@ void main() {
 
     test('Timestamp tarihe çevrilir', () {
       final d = DateTime.utc(2026, 5, 6);
-      expect(dateOf(Timestamp.fromDate(d)), d);
+      expect(dateOf(Timestamp.fromDate(d))!.isAtSameMomentAs(d), isTrue);
       expect(dateOf(null), isNull);
     });
 

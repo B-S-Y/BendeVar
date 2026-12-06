@@ -8,6 +8,7 @@ import 'package:provider/provider.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_radius.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/utils/mail_launcher.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_buttons.dart';
 import '../../../core/widgets/envelope_animation.dart';
@@ -74,6 +75,15 @@ class _SignupSentPageState extends State<SignupSentPage>
     }
   }
 
+  Future<void> _openMail() async {
+    final l = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final opened = await const MailLauncher().openMailApp();
+    if (!opened) {
+      messenger.showSnackBar(SnackBar(content: Text(l.noMailApp)));
+    }
+  }
+
   Future<void> _resend() async {
     final vm = context.read<AuthViewModel>();
     final l = AppLocalizations.of(context);
@@ -99,10 +109,7 @@ class _SignupSentPageState extends State<SignupSentPage>
       footer: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          PrimaryButton(
-            label: l.openMailApp,
-            onPressed: () => context.push('/coming-soon'),
-          ),
+          PrimaryButton(label: l.openMailApp, onPressed: _openMail),
           const SizedBox(height: AppSpacing.compactGap),
           SecondaryButton(
             label: l.clickedLink,

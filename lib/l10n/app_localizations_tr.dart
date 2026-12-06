@@ -897,6 +897,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get backToLogin => 'Girişe dön';
 
   @override
+  String get noMailApp => 'Mail uygulaması bulunamadı.';
+
+  @override
   String get resetExpired => 'Bağlantının süresi doldu, yenisini iste.';
 
   @override

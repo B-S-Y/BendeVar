@@ -402,3 +402,5 @@ Kaynak: Figma "Mockups" sayfası, Kişi 3 bölümü (3.01–3.15c). Katman metin
 - **Topluluk silme:** Kurucu üye belgelerini ve topluluğu siler; öbür üyelerin `users.communityIds`'i istemciden temizlenemez. `myCommunities` var olmayan kimlikleri kendi listesinden düşürür.
 - **Profil alanları:** `AppUser`'ın `department`, `bio`, `ratingAvg`, `transactions`, `onTimeRate` alanları users belgesinden okunur (yoksa 0/boş); yazan taraf Kişi 5. `onTimeRate` adı şemada kesin değil, uyarlanmalı.
 - **Rakam davet kodu:** 6 haneli, `Random.secure`; başka toplulukta kullanılmayan kod bulunana kadar (en çok 10 kez) denenir.
+
+- **"Mail uygulaması bulunamadı." (`noMailApp`):** 1.06 ve 1.09'daki "Mail uygulamasını aç" düğmesi mail uygulaması yoksa bunu SnackBar'da gösterir. Bu metin Figma'da yok; en yakın örnek olarak diğer SnackBar metinleri gibi kısa tutuldu.

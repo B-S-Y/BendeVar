@@ -910,6 +910,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backToLogin => 'Back to sign in';
 
   @override
+  String get noMailApp => 'No mail app found.';
+
+  @override
   String get resetExpired => 'The link expired, request a new one.';
 
   @override

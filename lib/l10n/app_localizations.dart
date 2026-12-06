@@ -1748,6 +1748,12 @@ abstract class AppLocalizations {
   /// **'Girişe dön'**
   String get backToLogin;
 
+  /// No description provided for @noMailApp.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mail uygulaması bulunamadı.'**
+  String get noMailApp;
+
   /// No description provided for @resetExpired.
   ///
   /// In tr, this message translates to:

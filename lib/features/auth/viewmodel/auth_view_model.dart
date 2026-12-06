@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
+import '../../../app/di.dart' show kUseFirebaseAccount;
 import '../../../core/theme/app_motion.dart';
 import '../../../core/utils/validators.dart';
 import '../../../data/models/models.dart';
@@ -35,6 +36,10 @@ class AuthViewModel extends ChangeNotifier {
   /// Son giriş denemesinin hatası (1.03b/c, 1.04); girdi değişince temizlenir.
   AuthFailure? get failure => _failure;
   String get email => _email;
+
+  /// Yeni şifre uygulamada (1.07) belirlenir mi? Firebase'de şifre sıfırlama
+  /// bağlantısı kendi sayfasında biter; 1.06 bilgilendirmeye dönüşür.
+  bool get passwordResetInApp => !kUseFirebaseAccount;
 
   /// Düğme, iki alan da doluyken etkinleşir.
   bool get canSubmit => _email.trim().isNotEmpty && _password.isNotEmpty;

@@ -451,6 +451,8 @@
   "forgotSubtitle": "E-postanı yaz, sana bir bağlantı gönderelim.",
   "sendResetLink": "Bağlantı gönder",
   "resetSentInstruction": "Bağlantıya tıkla, sonra buraya dön.",
+  "resetSentInstructionFirebase": "Bağlantıya tıkla, yeni şifreni orada belirle, sonra giriş yap.",
+  "backToLogin": "Girişe dön",
   "resetExpired": "Bağlantının süresi doldu, yenisini iste.",
   "newPasswordTitle": "Yeni şifre belirle",
   "newPasswordLabel": "Yeni şifre",

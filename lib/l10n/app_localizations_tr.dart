@@ -890,6 +890,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get resetSentInstruction => 'Bağlantıya tıkla, sonra buraya dön.';
 
   @override
+  String get resetSentInstructionFirebase =>
+      'Bağlantıya tıkla, yeni şifreni orada belirle, sonra giriş yap.';
+
+  @override
+  String get backToLogin => 'Girişe dön';
+
+  @override
   String get resetExpired => 'Bağlantının süresi doldu, yenisini iste.';
 
   @override

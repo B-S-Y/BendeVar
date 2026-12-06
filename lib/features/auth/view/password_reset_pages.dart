@@ -136,7 +136,10 @@ class _ResetSentPageState extends State<ResetSentPage>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) _check(manual: false);
+    if (state == AppLifecycleState.resumed &&
+        context.read<AuthViewModel>().passwordResetInApp) {
+      _check(manual: false);
+    }
   }
 
   Future<void> _check({required bool manual}) async {
@@ -190,8 +193,10 @@ class _ResetSentPageState extends State<ResetSentPage>
           ),
           const SizedBox(height: AppSpacing.compactGap),
           SecondaryButton(
-            label: l.clickedLink,
-            onPressed: () => _check(manual: true),
+            label: vm.passwordResetInApp ? l.clickedLink : l.backToLogin,
+            onPressed: vm.passwordResetInApp
+                ? () => _check(manual: true)
+                : () => context.go('/login'),
           ),
           Wrap(
             alignment: WrapAlignment.spaceBetween,
@@ -246,7 +251,9 @@ class _ResetSentPageState extends State<ResetSentPage>
               ),
               const SizedBox(height: AppSpacing.sentGap),
               Text(
-                l.resetSentInstruction,
+                vm.passwordResetInApp
+                    ? l.resetSentInstruction
+                    : l.resetSentInstructionFirebase,
                 textAlign: TextAlign.center,
                 style: AppTypography.label.copyWith(
                   fontWeight: FontWeight.w400,

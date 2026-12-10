@@ -440,3 +440,9 @@ Kaynak: Figma "Mockups" sayfası, Kişi 3 bölümü (3.01–3.15c). Katman metin
 - **"İade ettim":** bildirim belgesi silinir; iadenin onayı Kişi 5'in QR akışında.
 - **Bildir (sohbet ⋮):** hâlâ yerel; `reports` koleksiyonuna yazmak Kişi 5'in Şikâyet et akışıyla birlikte ayrı iş.
 - Testler: `test/firebase_chat_mappers_test.dart` (dönüştürücüler, Engellenenler biçim uyumu, ilan yanıtı alanları, mock'ta peerId ile tek sohbet, bildirimdeki chatId).
+
+## Emine · Ana Sayfa ve Favoriler Firebase'e geçişi (2.xx, dal: emine/firebase-ana-sayfa)
+- 2.xx kendi koleksiyonunu açmaz; ilanlar ve favoriler Sena'nın `FirebaseListingRepository`'sinden gelir (`kUseFirebaseListings`). Ayrı bayrak eklenmedi. Şema ve kural önerisi: `docs/FIRESTORE_KISI2.md`.
+- **Kendi kaydım kimlikle:** Ana Sayfa'da gizleme, `/listing/:id`'de sahibin görünümüne geçiş ve "Bu senin paylaşımın." artık `Listing.ownerId` = `AppUser.id` (Firebase uid) ile (`isOwnListing`). Kimlik boşsa eski kısa ad karşılaştırması. `HomeViewModel.setCurrentUser(shortName, id:)`. "İlanlarım" (`MyListingsViewModel`, Kişi 3) hâlâ kısa adla; dokunulmadı.
+- **Topluluk seç (2.04):** Kayıt birincil topluluğu (`communityShort`) ya da paylaşıldığı topluluklardan biri (`sharedCommunityIds` = Firestore `communityIds`) seçiliyse görünür (`listingInCommunity`); "N aktif ilan" de böyle sayılır. Okul topluluğu seçiliyken (varsayılan) önceki gibi bütün kayıtlar görünür.
+- **Tanıtım:** `onboarding_seen` cihazda kalır (Firestore'a yazılmaz).

@@ -50,21 +50,24 @@ class HomeViewModel extends ChangeNotifier {
   int get activeFilterCount =>
       (_category == null ? 0 : 1) + (_condition == null ? 0 : 1);
 
-  /// Giriş yapan kullanıcının kısa adı: kendi ilan/ihtiyaçları Ana Sayfa'da
-  /// görünmez ("İlanlarım" ekranında listelenir).
+  /// Giriş yapan kullanıcı: kendi ilan/ihtiyaçları Ana Sayfa'da görünmez
+  /// ("İlanlarım" ekranında listelenir). Firebase'de iki kişinin kısa adı
+  /// aynı olabileceği için önce kimliğe ([id] = Auth uid) bakılır.
   String? _currentUser;
+  String? _currentUserId;
 
-  void setCurrentUser(String? shortName) {
-    if (shortName == _currentUser) return;
+  void setCurrentUser(String? shortName, {String? id}) {
+    if (shortName == _currentUser && id == _currentUserId) return;
     _currentUser = shortName;
+    _currentUserId = id;
     notifyListeners();
   }
 
   bool _isMine(Listing l) =>
-      _currentUser != null && l.ownerName == _currentUser;
+      isOwnListing(l, userId: _currentUserId, shortName: _currentUser);
 
   bool _inCommunity(Listing l) =>
-      _communityId == null || l.communityShort == _communityId;
+      _communityId == null || listingInCommunity(l, _communityId!);
 
   bool _matches(
     Listing l, {
@@ -141,9 +144,10 @@ class HomeViewModel extends ChangeNotifier {
   };
 
   /// 2.04 · Topluluk seç: toplulukta yayında olan (satılmamış) ilan + ihtiyaç.
-  int activeCountIn(String communityShort) => _all
+  /// [community]: okul için kısaltma (`YTÜ`), diğerlerinde topluluk kimliği.
+  int activeCountIn(String community) => _all
       .where(
-        (l) => !l.isSold && !_isMine(l) && l.communityShort == communityShort,
+        (l) => !l.isSold && !_isMine(l) && listingInCommunity(l, community),
       )
       .length;
 
@@ -225,3 +229,18 @@ class HomeViewModel extends ChangeNotifier {
     super.dispose();
   }
 }
+
+/// Kayıt giriş yapan kullanıcının mı? Kimlik ikisinde de varsa (Firebase uid,
+/// mock'ta `u-…`) kimlik karşılaştırılır; yoksa eski davranış: kısa ad.
+bool isOwnListing(Listing l, {String? userId, String? shortName}) {
+  if (userId != null && userId.isNotEmpty && l.ownerId.isNotEmpty) {
+    return l.ownerId == userId;
+  }
+  return shortName != null && l.ownerName == shortName;
+}
+
+/// Kayıt bu toplulukta mı? Birincil topluluk (`communityShort`: okulda
+/// kısaltma, diğerlerinde kimlik) ya da paylaşıldığı topluluklardan biri
+/// (`sharedCommunityIds`; Firestore'da `communityIds`).
+bool listingInCommunity(Listing l, String community) =>
+    l.communityShort == community || l.sharedCommunityIds.contains(community);

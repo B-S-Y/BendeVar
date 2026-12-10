@@ -313,7 +313,13 @@ GoRouter buildRouter(AppDependencies deps, AuthViewModel auth) {
           final id = state.pathParameters['id']!;
           final item = context.read<HomeViewModel>().byId(id);
           // Kendi ilanım / ihtiyacım: sahibin görünümü (3.14 / 3.15).
-          if (item != null && item.ownerName == auth.user?.shortName) {
+          if (item != null &&
+              auth.user != null &&
+              isOwnListing(
+                item,
+                userId: auth.user!.id,
+                shortName: auth.user!.shortName,
+              )) {
             return ChangeNotifierProvider(
               create: (_) => OwnerListingViewModel(deps.listings, id),
               child: const OwnerListingPage(),

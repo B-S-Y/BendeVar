@@ -65,7 +65,7 @@ class _BendeVarAppState extends State<BendeVarApp> {
     _auth.restore();
     _lastUserId = _auth.user?.id;
     _settings.setUser(_lastUserId);
-    _home.setCurrentUser(_auth.user?.shortName);
+    _home.setCurrentUser(_auth.user?.shortName, id: _auth.user?.id);
     _auth.addListener(_onAuthChanged);
   }
 
@@ -77,7 +77,7 @@ class _BendeVarAppState extends State<BendeVarApp> {
     final id = _auth.user?.id;
     if (id == _lastUserId) return;
     _lastUserId = id;
-    _home.setCurrentUser(_auth.user?.shortName);
+    _home.setCurrentUser(_auth.user?.shortName, id: _auth.user?.id);
     _settings.setUser(id);
     _communities.reset();
   }

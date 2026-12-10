@@ -41,6 +41,7 @@ Kurallar: `CLAUDE.md`. Sapmalar: `docs/DEVIATIONS.md`. Ek token'lar: `docs/DESIG
 - Dal `emine/ana-sayfa-favoriler`. Figma'daki güncel 2.01 Ana Sayfa ve 2.19 Favorilerim tasarımına göre: kategori çipleri kaldırıldı; Filtrele (kategori + ürün durumu), Sırala (4 seçenek), Topluluk seç sayfaları; ayrı Favorilerim sayfası (`lib/features/home/view/favorites_page.dart`, en son eklenen üstte, Geri al).
 - Ayrıntı ve sapmalar: `docs/DEVIATIONS.md` → "Emine · 2.xx".
 - **Bekleyen:** yerelde `flutter analyze` + `flutter test` (bu dal Flutter'sız ortamda yazıldı); sesli arama paketi (ekip kararı); 2.14 detayın güncel Figma'ya uyarlanması.
+- Firebase (dal `emine/firebase-ana-sayfa`): Ana Sayfa/Favoriler Sena'nın `FirebaseListingRepository`'siyle çalışır; kendi kaydım `ownerId` ile, Topluluk seç `communityIds` ile. Şema/kurallar `docs/FIRESTORE_KISI2.md`, ayrıntı DEVIATIONS.md → "Emine · Ana Sayfa ve Favoriler Firebase'e geçişi".
 
 ## Faz 1: Kaynak kontrolü — [x]
 Tüm dosyalar vardı (zip'ler açıldı). Ek ölçüler ve eksik koyu roller belgelendi.

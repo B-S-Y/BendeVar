@@ -8,15 +8,17 @@ import '../../../data/models/models.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/viewmodel/auth_view_model.dart';
 import '../../messages/viewmodel/messages_view_models.dart';
+import '../viewmodel/home_view_model.dart';
 
 /// İhtiyaca "Bende Var", ilana "Ödünç iste" / "Satın al": sahibiyle sohbet
 /// başlatır (ilk mesaj karşılık balonu olarak gider) ve sohbeti açar.
 Future<void> respondToListing(BuildContext context, Listing item) async {
   if (item.isSold) return;
   final l = AppLocalizations.of(context);
-  final me = context.read<AuthViewModel>().user?.shortName;
+  final me = context.read<AuthViewModel>().user;
   final messenger = ScaffoldMessenger.of(context);
-  if (me != null && me == item.ownerName) {
+  if (me != null &&
+      isOwnListing(item, userId: me.id, shortName: me.shortName)) {
     messenger
       ..hideCurrentSnackBar()
       ..showSnackBar(SnackBar(content: Text(l.ownListingNote)));

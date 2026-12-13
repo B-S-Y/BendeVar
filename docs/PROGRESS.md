@@ -20,7 +20,7 @@ Kurallar: `CLAUDE.md`. Sapmalar: `docs/DEVIATIONS.md`. Ek token'lar: `docs/DESIG
 **Bekleyenler**
 1. ~~Okul listesi JSON~~ yapıldı (dal `eda/okul-listesi`, bkz. aşağıdaki son satır).
 2. ~~Onboarding (tanıtım ekranı)~~ Emine yaptı (dal `emine/onboarding`, DEVIATIONS.md · "Emine · tanıtım").
-3. `Firebase*Repository`'ler (DI'da tek satırla takılabilir kurulu, `lib/app/di.dart`).
+3. ~~`Firebase*Repository`'ler~~ yazıldı; bayraklar ve `firestore.rules` PR'ı (`ortak/firebase-ac`) açık, telefonda deneme bekliyor.
 4. PR'ın merge'ü ve ekip entegrasyonu.
 5. README'de kendi kısmı.
 

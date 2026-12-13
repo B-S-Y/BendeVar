@@ -12,18 +12,18 @@ import '../data/repositories/repositories.dart';
 
 /// true: hesap tarafı (giriş/kayıt, topluluklar, ayarlar) Firebase'e bağlanır.
 /// Öbür repository'ler mock kalır.
-const bool kUseFirebaseAccount = false;
+const bool kUseFirebaseAccount = true;
 
 /// true: ilanlar ve ihtiyaçlar (3.xx) Firestore'a bağlanır. Hesap kısmı da
 /// Firebase'de olmalı (`kUseFirebaseAccount`), çünkü ilanlar `uid` ve topluluk
 /// kimliğine bağlıdır.
-const bool kUseFirebaseListings = false;
+const bool kUseFirebaseListings = true;
 
 /// true: mesajlar ve bildirimler (4.xx) Firestore'a bağlanır. Hesap kısmı da
 /// Firebase'de olmalı (`kUseFirebaseAccount`), çünkü sohbetler `uid`'ye
 /// bağlıdır; "Bende var" ile sohbet açmak için ilanlar da Firebase'de olmalı
 /// (`kUseFirebaseListings`, ilan sahibinin kimliği `ownerId`).
-const bool kUseFirebaseMessages = false;
+const bool kUseFirebaseMessages = true;
 
 /// Bağımlılık kurulumu. Mock'tan Firebase'e geçiş: aşağıdaki satırlarda
 /// `Mock*Repository` yerine `Firebase*Repository` verilir (README).
@@ -68,6 +68,28 @@ class AppDependencies {
            (kUseFirebaseAccount
                ? FirebaseSettingsRepository()
                : MockSettingsRepository()),
+       profile = profile ?? MockProfileRepository();
+
+  /// Testler ve çevrimdışı geliştirme: bayraklardan bağımsız hep mock
+  /// (Firebase bayrakları açıkken `AppDependencies()` Firebase'e bağlanır).
+  AppDependencies.mock({
+    AuthRepository? auth,
+    ListingRepository? listings,
+    ChatRepository? chats,
+    NotificationRepository? notifications,
+    UserRepository? users,
+    CommunityRepository? communities,
+    SettingsRepository? settings,
+    ProfileRepository? profile,
+  }) : auth = auth ?? MockAuthRepository(),
+       listings = listings ?? MockListingRepository(),
+       chats = chats ?? MockChatRepository(),
+       notifications = notifications ?? MockNotificationRepository(),
+       users = users ?? MockUserRepository(),
+       communities =
+           communities ??
+           MockCommunityRepository(seedDemoMembership: MockSeed.enabled),
+       settings = settings ?? MockSettingsRepository(),
        profile = profile ?? MockProfileRepository();
 
   final AuthRepository auth;

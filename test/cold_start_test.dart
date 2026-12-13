@@ -36,7 +36,7 @@ void main() {
     await localeCtrl.setChoice(LocaleChoice.tr);
     await tester.pumpWidget(
       BendeVarApp(
-        deps: AppDependencies(),
+        deps: AppDependencies.mock(),
         themeController: ThemeController(prefs),
         localeController: localeCtrl,
       ),

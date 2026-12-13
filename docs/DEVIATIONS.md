@@ -454,3 +454,5 @@ Kaynak: Figma "Mockups" sayfası, Kişi 3 bölümü (3.01–3.15c). Katman metin
 - **Sayaçlar:** başkası `listings.favoriteCount` ve `communities.memberCount`'u yalnızca ±1 değiştirebilir; sayacın gerçek favori/üye sayısıyla tutarlılığı sunucu kodu olmadığı için garanti değil.
 - **Bildirim:** gönderen yalnızca `fromUid` = kendi uid'i olan bildirim yazabilir (sahte gönderen engellenir); alıcının bildirimlerini okuyamaz.
 - Deneme: `tool/firestore_rules_test/` (emülatör, 55 durum: kayıt/okul transaction'ı, kulüp kur/katıl/ayrıl/sil, ilan ekle/güncelle/sorgu, favori batch'i, sohbet aç/mesaj/kabul, yanıtlar, engelle, bildirimler).
+- **Bayraklar açıldı:** `kUseFirebaseAccount`, `kUseFirebaseListings`, `kUseFirebaseMessages` = `true` (`lib/app/di.dart`); üçü birlikte açılır. Uygulama artık gerçek Firebase'e (`bendevar-54fd3`) bağlanır, mock örnek verisi gelmez.
+- **Testler:** Bayraklar açıkken `AppDependencies()` Firebase'e bağlanacağı için testler yeni `AppDependencies.mock(...)` kurucusunu kullanır (bayraklardan bağımsız hep mock). Varsayılan kurucu (uygulama) değişmedi.

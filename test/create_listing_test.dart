@@ -448,7 +448,9 @@ void main() {
     ) async {
       await pumpApp(
         tester,
-        deps: AppDependencies(listings: MockListingRepository(failPublish: 1)),
+        deps: AppDependencies.mock(
+          listings: MockListingRepository(failPublish: 1),
+        ),
       );
       await signIn(tester);
       await openForm(tester);

@@ -153,7 +153,9 @@ void main() {
       tester,
       prefsValues: _remembered,
       animations: true,
-      deps: AppDependencies(auth: _SlowRestoreAuth(const Duration(seconds: 3))),
+      deps: AppDependencies.mock(
+        auth: _SlowRestoreAuth(const Duration(seconds: 3)),
+      ),
     );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 2700));

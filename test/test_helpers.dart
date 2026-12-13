@@ -56,7 +56,7 @@ Future<void> pumpApp(
   await localeCtrl.setChoice(
     locale.languageCode == 'en' ? LocaleChoice.en : LocaleChoice.tr,
   );
-  final appDeps = deps ?? AppDependencies();
+  final appDeps = deps ?? AppDependencies.mock();
   if (animations) {
     // Gerçek cihaz gibi: animasyonlar açık.
     tester.platformDispatcher.accessibilityFeaturesTestValue =

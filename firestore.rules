@@ -1,0 +1,139 @@
+rules_version = '2';
+
+// Bende Var · Firestore güvenlik kuralları (MVP).
+// Kaynak: docs/FIRESTORE_KISI2.md, docs/FIRESTORE_KISI4.md ve
+// lib/data/firebase/ altındaki depoların yazdığı yollar.
+// Bilinçli gevşeklikler docs/DEVIATIONS.md'de.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isMe(uid) { return signedIn() && request.auth.uid == uid; }
+    function changedOnly(keys) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys);
+    }
+    // Sayaç yalnızca ±1 değişir (favori, üye sayısı).
+    function stepped(field) {
+      return changedOnly([field])
+        && request.resource.data[field] - resource.data[field] in [-1, 1];
+    }
+    function community(id) {
+      return get(/databases/$(database)/documents/communities/$(id)).data;
+    }
+    function communityAfter(id) {
+      return getAfter(/databases/$(database)/documents/communities/$(id)).data;
+    }
+
+    // ── Hesap (Kişi 1) ───────────────────────────────────────────────────
+    match /users/{uid} {
+      // Ad ve okul başkalarınca okunur (Engelle, sohbet).
+      allow read: if signedIn();
+      allow create, update: if isMe(uid);
+
+      match /private/{doc} {
+        allow read, write: if isMe(uid);
+      }
+      match /blocked/{peer} {
+        allow read, write: if isMe(uid);
+      }
+      match /favorites/{listingId} {
+        allow read, write: if isMe(uid);
+      }
+
+      // Bildirimler (Kişi 4): olayı yapan yazar, sahibi okur/siler.
+      match /notifications/{id} {
+        allow read, delete: if isMe(uid);
+        allow create: if signedIn() && request.resource.data.fromUid == request.auth.uid;
+        // Sahibi okundu işaretler; gönderen kendi bildirimini yeniler (msg_…).
+        allow update: if isMe(uid)
+          || (signedIn() && request.resource.data.fromUid == request.auth.uid);
+      }
+    }
+
+    // ── Topluluklar (Kişi 1) ─────────────────────────────────────────────
+    match /communities/{id} {
+      // Arama, davet kodu ve okul adı için giriş yapan herkes okur.
+      allow read: if signedIn();
+      // Okul topluluğu: belge kimliği okul kimliği. Diğerleri: kurucu kendisi.
+      allow create: if signedIn() && (
+        (request.resource.data.isSchool == true
+          && request.resource.data.schoolId == id
+          && request.resource.data.memberCount == 1)
+        || (request.resource.data.isSchool == false
+          && request.resource.data.founderUid == request.auth.uid
+          && request.resource.data.memberCount == 1));
+      // Kurucu ayarları değiştirir; katılan/ayrılan üye sayısını ±1 oynatır.
+      allow update: if signedIn() && (
+        (resource.data.isSchool != true
+          && resource.data.founderUid == request.auth.uid
+          && request.resource.data.founderUid == resource.data.founderUid
+          && request.resource.data.isSchool == resource.data.isSchool)
+        || stepped('memberCount'));
+      allow delete: if signedIn()
+        && resource.data.isSchool != true
+        && resource.data.founderUid == request.auth.uid;
+
+      match /members/{memberUid} {
+        allow read: if signedIn();
+        // Kişi yalnızca kendini ekler; kurucu rolü yalnızca topluluğun kurucusuna.
+        allow create: if isMe(memberUid) && (
+          request.resource.data.role != 'founder'
+          || communityAfter(id).founderUid == request.auth.uid);
+        // Üye ayrılır; kurucu topluluğu silerken üyeleri siler.
+        allow delete: if isMe(memberUid)
+          || (signedIn() && community(id).founderUid == request.auth.uid);
+      }
+    }
+
+    // ── İlanlar ve ihtiyaçlar (Kişi 3, Kişi 2) ───────────────────────────
+    match /listings/{listingId} {
+      // MVP: giriş yapan herkes okur. Topluluk üyeliğiyle sınırlamak
+      // `arrayContainsAny` sorgusunu reddediyor (DEVIATIONS.md).
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.communityIds is list
+        && request.resource.data.communityIds.size() > 0;
+      allow update: if signedIn() && (
+        (resource.data.ownerId == request.auth.uid
+          && request.resource.data.ownerId == request.auth.uid)
+        // Favori batch'i: başkası yalnızca sayacı ±1 oynatır.
+        || stepped('favoriteCount'));
+      allow delete: if signedIn() && resource.data.ownerId == request.auth.uid;
+
+      // "Bende Var" / "Ödünç iste" karşılıkları (Kişi 4 yazar, Kişi 3 okur).
+      match /responses/{responderId} {
+        allow read: if isMe(responderId)
+          || (signedIn() && get(/databases/$(database)/documents/listings/$(listingId)).data.ownerId == request.auth.uid);
+        allow create, update: if isMe(responderId)
+          && request.resource.data.responderId == request.auth.uid;
+      }
+    }
+
+    // ── Sohbetler (Kişi 4) ───────────────────────────────────────────────
+    match /chats/{chatId} {
+      // Olmayan belgeyi sormak serbest (sohbet var mı kontrolü).
+      allow read: if signedIn()
+        && (resource == null || request.auth.uid in resource.data.members);
+      allow create: if signedIn()
+        && request.auth.uid in request.resource.data.members
+        && request.resource.data.members.size() == 2;
+      allow update: if signedIn()
+        && request.auth.uid in resource.data.members
+        && request.resource.data.members == resource.data.members;
+
+      match /messages/{messageId} {
+        allow read: if signedIn()
+          && request.auth.uid in get(/databases/$(database)/documents/chats/$(chatId)).data.members;
+        // Sohbet ilk mesajla aynı batch'te açılır: getAfter.
+        allow create: if signedIn()
+          && request.auth.uid in getAfter(/databases/$(database)/documents/chats/$(chatId)).data.members
+          && request.resource.data.senderId == request.auth.uid;
+        // Karşılığı kabul/ret: yalnızca durum değişir.
+        allow update: if signedIn()
+          && request.auth.uid in get(/databases/$(database)/documents/chats/$(chatId)).data.members
+          && changedOnly(['status']);
+      }
+    }
+  }
+}

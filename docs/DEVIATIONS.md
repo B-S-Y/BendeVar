@@ -425,7 +425,7 @@ Kaynak: Figma "Mockups" sayfası, Kişi 3 bölümü (3.01–3.15c). Katman metin
 - Favoriler (`toggleFavorite` / `setFavorite`) `ListingRepository` arayüzünde olduğu için burada: `users/{uid}/favorites/{id}` + `favoriteCount` artışı tek batch.
 - İlan topluluğu: formdan seçilenlerden kullanıcının üyesi olmayanlar atılır; hiç seçim yoksa okul (ilk) topluluğu.
 - `responsesFor` yanıtları `listings/{id}/responses` altından okur; yazan taraf Elif'in sohbet modülü (şimdilik yalnızca okuma).
-- Henüz güvenlik kuralı yok (test modu); kuralları yazmak ortak son adım.
+- Güvenlik kuralları `firestore.rules`'ta (bkz. "Ortak · Firestore güvenlik kuralları").
 
 ## Elif · Mesajlar ve bildirimler Firebase'e geçişi (4.xx)
 - `lib/data/firebase/firebase_chat_repository.dart`, `firebase_notification_repository.dart`, `firebase_chat_mappers.dart`, ortak `notification_writer.dart`; `di.dart`'ta `kUseFirebaseMessages` (varsayılan false; hesap ve ilanlar da Firebase'de olmalı). Şema ve güvenlik kuralı önerisi: `docs/FIRESTORE_KISI4.md`.
@@ -446,3 +446,11 @@ Kaynak: Figma "Mockups" sayfası, Kişi 3 bölümü (3.01–3.15c). Katman metin
 - **Kendi kaydım kimlikle:** Ana Sayfa'da gizleme, `/listing/:id`'de sahibin görünümüne geçiş ve "Bu senin paylaşımın." artık `Listing.ownerId` = `AppUser.id` (Firebase uid) ile (`isOwnListing`). Kimlik boşsa eski kısa ad karşılaştırması. `HomeViewModel.setCurrentUser(shortName, id:)`. "İlanlarım" (`MyListingsViewModel`, Kişi 3) hâlâ kısa adla; dokunulmadı.
 - **Topluluk seç (2.04):** Kayıt birincil topluluğu (`communityShort`) ya da paylaşıldığı topluluklardan biri (`sharedCommunityIds` = Firestore `communityIds`) seçiliyse görünür (`listingInCommunity`); "N aktif ilan" de böyle sayılır. Okul topluluğu seçiliyken (varsayılan) önceki gibi bütün kayıtlar görünür.
 - **Tanıtım:** `onboarding_seen` cihazda kalır (Firestore'a yazılmaz).
+
+## Ortak · Firestore güvenlik kuralları (`firestore.rules`)
+- Kaynaklar: `docs/FIRESTORE_KISI2.md`, `docs/FIRESTORE_KISI4.md`; hesap, topluluk ve ilan yazma kuralları `lib/data/firebase/` depolarından çıkarıldı.
+- **İlan okuma gevşek:** `listings` giriş yapan herkesçe okunur. Önerilen "kullanıcının topluluklarından biri" kuralı (`get(users/uid).communityIds.hasAny(...)`) emülatörde `communityIds arrayContainsAny` sorgusunu reddetti (kurallar süzgeç değildir). Uygulama zaten yalnızca kendi topluluklarını sorgular; sıkılaştırma sonraya.
+- **Topluluk okuma gevşek:** `communities` ve `members` giriş yapan herkesçe okunur (arama, davet kodu sorgusu, Engelle'de okul adı). Gizli topluluğun davet kodu teknik olarak okunabilir; bir kişi kendini davetsiz de üye yazabilir. MVP için kabul.
+- **Sayaçlar:** başkası `listings.favoriteCount` ve `communities.memberCount`'u yalnızca ±1 değiştirebilir; sayacın gerçek favori/üye sayısıyla tutarlılığı sunucu kodu olmadığı için garanti değil.
+- **Bildirim:** gönderen yalnızca `fromUid` = kendi uid'i olan bildirim yazabilir (sahte gönderen engellenir); alıcının bildirimlerini okuyamaz.
+- Deneme: `tool/firestore_rules_test/` (emülatör, 55 durum: kayıt/okul transaction'ı, kulüp kur/katıl/ayrıl/sil, ilan ekle/güncelle/sorgu, favori batch'i, sohbet aç/mesaj/kabul, yanıtlar, engelle, bildirimler).

@@ -43,6 +43,10 @@ Kurallar: `CLAUDE.md`. Sapmalar: `docs/DEVIATIONS.md`. Ek token'lar: `docs/DESIG
 - **Bekleyen:** yerelde `flutter analyze` + `flutter test` (bu dal Flutter'sız ortamda yazıldı); sesli arama paketi (ekip kararı); 2.14 detayın güncel Figma'ya uyarlanması.
 - Firebase (dal `emine/firebase-ana-sayfa`): Ana Sayfa/Favoriler Sena'nın `FirebaseListingRepository`'siyle çalışır; kendi kaydım `ownerId` ile, Topluluk seç `communityIds` ile. Şema/kurallar `docs/FIRESTORE_KISI2.md`, ayrıntı DEVIATIONS.md → "Emine · Ana Sayfa ve Favoriler Firebase'e geçişi".
 
+## Devir notu (Sudem · 5.xx Firebase)
+- Dal `sudem/firebase-profil`: `FirebaseProfileRepository` (işlemler, kod, değerlendirme, şikâyet, profil bilgileri, ihtiyaçlarım), ortak kabul sınıfı `DealWriter` (Elif'in sohbet kabulü de bunu çağırır), `di.dart`'ta `kUseFirebaseProfile`. Şema `docs/FIRESTORE_KISI5.md`, sapmalar DEVIATIONS.md → "Sudem · Profil Firebase'e geçişi", kurallar `firestore.rules`.
+- **Bekleyen:** iki hesapla telefonda deneme (kabul → Ödünçlerim → QR teslim/iade → değerlendirme); kuralların konsolda yayınlanması; emülatör kural testi; `/people/:name` rotasının uid'ye geçmesi.
+
 ## Faz 1: Kaynak kontrolü — [x]
 Tüm dosyalar vardı (zip'ler açıldı). Ek ölçüler ve eksik koyu roller belgelendi.
 

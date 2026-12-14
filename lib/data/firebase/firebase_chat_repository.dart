@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 
 import '../models/models.dart';
 import '../repositories/repositories.dart';
+import 'deal_writer.dart';
 import 'firebase_chat_mappers.dart';
 import 'firebase_listing_mappers.dart' show ListingPaths;
 import 'firebase_mappers.dart' show FirePaths;
@@ -27,15 +28,18 @@ class FirebaseChatRepository implements ChatRepository {
     FirebaseAuth? auth,
     FirebaseFirestore? firestore,
     NotificationWriter? notifications,
+    DealWriter? dealWriter,
   }) : _auth = auth ?? FirebaseAuth.instance,
        _db = firestore ?? FirebaseFirestore.instance {
     _notify = notifications ?? NotificationWriter(firestore: _db);
+    _dealWriter = dealWriter ?? DealWriter(firestore: _db);
     _authSub = _auth.authStateChanges().listen(_onAuth);
   }
 
   final FirebaseAuth _auth;
   final FirebaseFirestore _db;
   late final NotificationWriter _notify;
+  late final DealWriter _dealWriter;
 
   /// Bir sohbette bellekte tutulan en çok mesaj.
   static const int messageLimit = 200;
@@ -251,11 +255,21 @@ class FirebaseChatRepository implements ChatRepository {
   }) async {
     final data = _docs[chatId];
     if (_uid.isEmpty || data == null) return;
-    _fire(
-      _chats.doc(chatId).collection(ChatPaths.messages).doc(messageId).update({
-        'status': accept ? ResponseState.accepted : ResponseState.rejected,
-      }),
-    );
+    if (accept) {
+      // Kabul anı (Kişi 5 · DealWriter): ödünç işlemi, anlaşma özeti, mesaj,
+      // ilan ve karşılık durumu tek seferde yazılır.
+      _fire(
+        _dealWriter
+            .accept(chatId: chatId, accepterUid: _uid, messageId: messageId)
+            .then((_) {}),
+      );
+    } else {
+      _fire(
+        _chats.doc(chatId).collection(ChatPaths.messages).doc(messageId).update(
+          {'status': ResponseState.rejected},
+        ),
+      );
+    }
     if (!accept) return;
     _fire(
       _notify.send(

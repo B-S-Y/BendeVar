@@ -44,6 +44,9 @@ class ProfileViewModel extends ProfileRepoViewModel {
   int borrowedCount = 0;
   int lentCount = 0;
 
+  /// Firebase'de hesaplanan sayılar; `null` ise [AppUser] değerleri.
+  ProfileStats? stats;
+
   String? get userId => _user?.id;
 
   /// Profil ekranı her çizimde çağırır; kullanıcı değiştiyse veriyi sıfırlayıp
@@ -55,6 +58,7 @@ class ProfileViewModel extends ProfileRepoViewModel {
     pending = const [];
     borrowedCount = 0;
     lentCount = 0;
+    stats = null;
     loading = true;
     unawaited(reload());
   }
@@ -67,8 +71,10 @@ class ProfileViewModel extends ProfileRepoViewModel {
     final options = await repo.deliveryPointOptions();
     final p = await repo.pending();
     final all = await repo.deals();
+    final s = await repo.stats();
     if (user.id != _user?.id) return;
     details = d;
+    stats = s;
     pointOptions = options;
     pending = p;
     borrowedCount = all.where((x) => x.isBorrowed && x.isActive).length;
@@ -249,6 +255,9 @@ class DealViewModel extends ProfileRepoViewModel {
   Future<CodeStep> confirmCode(String code) => repo.confirmCode(id, code);
 
   Future<CodeStep> peerConfirmed() => repo.peerConfirmed(id);
+
+  /// "Örnek okutma" düğmesi gösterilsin mi (yalnızca mock).
+  bool get sampleScan => repo.sampleScan;
 
   Future<void> rate(MyReview review) => repo.rate(id, review);
 }

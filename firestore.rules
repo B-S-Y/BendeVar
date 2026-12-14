@@ -1,7 +1,7 @@
 rules_version = '2';
 
 // Bende Var · Firestore güvenlik kuralları (MVP).
-// Kaynak: docs/FIRESTORE_KISI2.md, docs/FIRESTORE_KISI4.md ve
+// Kaynak: docs/FIRESTORE_KISI2.md, docs/FIRESTORE_KISI4.md, docs/FIRESTORE_KISI5.md ve
 // lib/data/firebase/ altındaki depoların yazdığı yollar.
 // Bilinçli gevşeklikler docs/DEVIATIONS.md'de.
 service cloud.firestore {
@@ -107,6 +107,12 @@ service cloud.firestore {
           || (signedIn() && get(/databases/$(database)/documents/listings/$(listingId)).data.ownerId == request.auth.uid);
         allow create, update: if isMe(responderId)
           && request.resource.data.responderId == request.auth.uid;
+        // İlan / ihtiyaç sahibi karşılığı kabul eder ya da reddeder (Kişi 5):
+        // yalnızca durum değişir.
+        allow update: if signedIn()
+          && get(/databases/$(database)/documents/listings/$(listingId)).data.ownerId == request.auth.uid
+          && changedOnly(['status'])
+          && request.resource.data.status in ['accepted', 'rejected', 'negotiating'];
       }
     }
 
@@ -134,6 +140,50 @@ service cloud.firestore {
           && request.auth.uid in get(/databases/$(database)/documents/chats/$(chatId)).data.members
           && changedOnly(['status']);
       }
+    }
+
+    // ── Ödünç işlemleri (Kişi 5) ─────────────────────────────────────────
+    match /deals/{dealId} {
+      function isMember() {
+        return signedIn() && request.auth.uid in resource.data.members;
+      }
+      // Yalnızca iki taraf okur. Olmayan belgeyi sormak serbest.
+      allow read: if signedIn()
+        && (resource == null || request.auth.uid in resource.data.members);
+      // Kabul anında (DealWriter) iki taraftan biri açar; tam iki kişi.
+      allow create: if signedIn()
+        && request.auth.uid in request.resource.data.members
+        && request.resource.data.members.size() == 2
+        && request.resource.data.ownerId in request.resource.data.members
+        && request.resource.data.borrowerId in request.resource.data.members
+        && request.resource.data.ownerId != request.resource.data.borrowerId;
+      // Teslim, iade, kod, erken iade, değerlendirme: iki taraf da günceller,
+      // taraflar ve roller değiştirilemez.
+      allow update: if isMember()
+        && request.resource.data.members == resource.data.members
+        && request.resource.data.ownerId == resource.data.ownerId
+        && request.resource.data.borrowerId == resource.data.borrowerId;
+    }
+
+    // ── Değerlendirmeler (Kişi 5) ────────────────────────────────────────
+    match /reviews/{reviewId} {
+      // Başka profilde (5.06) yorumlar görünür.
+      allow read: if signedIn();
+      // Yazan kendisi; kendini değerlendiremez; kimlik {dealId}_{authorUid}.
+      allow create, update: if signedIn()
+        && request.resource.data.authorUid == request.auth.uid
+        && request.resource.data.targetUid != request.auth.uid
+        && reviewId == request.resource.data.dealId + '_' + request.auth.uid
+        && request.resource.data.stars is int
+        && request.resource.data.stars >= 1 && request.resource.data.stars <= 5
+        && request.auth.uid in get(/databases/$(database)/documents/deals/$(request.resource.data.dealId)).data.members;
+    }
+
+    // ── Şikâyetler (Kişi 5) ──────────────────────────────────────────────
+    match /reports/{reportId} {
+      // Yalnızca yazılır; okuma konsoldan (yönetici).
+      allow create: if signedIn()
+        && request.resource.data.reporterUid == request.auth.uid;
     }
   }
 }

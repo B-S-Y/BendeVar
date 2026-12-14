@@ -24,6 +24,14 @@ abstract class ProfileRepository {
   /// 5.01 Bekleyenler.
   Future<List<ProfilePending>> pending();
 
+  /// 5.01 · Profildeki puan / işlem / zamanında iade sayıları. `null`:
+  /// kullanıcı modelindeki ([AppUser]) değerler gösterilir (mock).
+  Future<ProfileStats?> stats();
+
+  /// 5.18 · "Örnek okutma" düğmesi (karşı tarafın ekranı olmadan deneme).
+  /// Yalnızca mock'ta; gerçek veride kodu karşı taraf okutur.
+  bool get sampleScan;
+
   // 5.03
   Future<ReviewSummary> mySummary();
   Future<List<Review>> myReviews();

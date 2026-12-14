@@ -282,20 +282,20 @@ class _ResponseCard extends StatelessWidget {
                 style: AppTypography.bodySmall.copyWith(color: c.textPrimary),
               ),
             const SizedBox(height: AppSpacing.sm),
+            // Mesaj solda (karar değil); ret ve kabul sağda yan yana.
             Row(
-              mainAxisAlignment: MainAxisAlignment.end,
               children: [
+                RoundIconButton(
+                  icon: LucideIcons.messageSquareText,
+                  tooltip: l.needsNegotiate,
+                  onTap: () => openPeerChat(context, r.peerName, need.title),
+                ),
+                const Spacer(),
                 RoundIconButton(
                   key: Key('reject-${r.id}'),
                   icon: LucideIcons.x,
                   tooltip: l.needsReject,
                   onTap: () => _reject(context),
-                ),
-                const SizedBox(width: AppSpacing.sm),
-                RoundIconButton(
-                  icon: LucideIcons.messageSquareText,
-                  tooltip: l.needsNegotiate,
-                  onTap: () => openPeerChat(context, r.peerName, need.title),
                 ),
                 const SizedBox(width: AppSpacing.sm),
                 PillPrimaryButton(

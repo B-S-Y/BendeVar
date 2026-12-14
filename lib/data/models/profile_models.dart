@@ -209,6 +209,9 @@ class Deal {
     this.earlyReturn,
     this.reminderOn = true,
     this.myReview,
+    this.peerId = '',
+    this.listingId = '',
+    this.chatId = '',
   });
 
   final String id;
@@ -216,6 +219,13 @@ class Deal {
 
   /// "Can D." biçimi.
   final String peerName;
+
+  /// Karşı tarafın kimliği (Firebase'de Auth uid'si; mock'ta boş).
+  final String peerId;
+
+  /// İşlemin açıldığı ilan / ihtiyaç ve sohbet (Firebase'de dolu).
+  final String listingId;
+  final String chatId;
 
   /// "Can Demir".
   final String peerFullName;
@@ -311,6 +321,9 @@ class Deal {
     earlyReturn: clearEarlyReturn ? null : (earlyReturn ?? this.earlyReturn),
     reminderOn: reminderOn ?? this.reminderOn,
     myReview: myReview ?? this.myReview,
+    peerId: peerId,
+    listingId: listingId,
+    chatId: chatId,
   );
 }
 
@@ -410,4 +423,27 @@ class ProfilePending {
 
   /// Dokununca açılacak işlem kimliği (karşılıklarda null).
   final String? targetId;
+}
+
+// ── Profil sayaçları (5.01: puan, işlem, zamanında iade) ──
+
+/// Profilin üstündeki üç sayı. Firebase'de kişinin kendi değerlendirmelerinden
+/// ve işlemlerinden hesaplanır; mock'ta `null` döner ve [AppUser] değerleri
+/// gösterilir.
+class ProfileStats {
+  const ProfileStats({
+    required this.rating,
+    required this.ratingCount,
+    required this.transactions,
+    required this.onTimeRate,
+  });
+
+  final double rating;
+  final int ratingCount;
+
+  /// Tamamlanan işlem sayısı.
+  final int transactions;
+
+  /// Ödünç aldığı eşyaları zamanında iade etme yüzdesi (0–100).
+  final int onTimeRate;
 }

@@ -34,6 +34,7 @@ class ProfilePage extends StatelessWidget {
     final name = details?.displayName ?? user.displayName;
     final department = details?.department ?? user.department;
     final bio = details?.bio ?? user.bio;
+    final stats = vm.stats;
 
     return ListView(
       padding: EdgeInsets.zero,
@@ -186,20 +187,26 @@ class ProfilePage extends StatelessWidget {
                 children: [
                   _Stat(
                     key: const Key('profile-stat-rating'),
-                    value: Formatters.decimal(user.rating, locale),
+                    value: Formatters.decimal(
+                      stats?.rating ?? user.rating,
+                      locale,
+                    ),
                     label: l.statRating,
                     star: true,
                     onTap: () => context.push('/profile/reviews'),
                   ),
                   const SizedBox(width: AppSpacing.sm),
                   _Stat(
-                    value: '${user.transactions}',
+                    value: '${stats?.transactions ?? user.transactions}',
                     label: l.statTransactions,
                     onTap: () => context.push('/profile/history'),
                   ),
                   const SizedBox(width: AppSpacing.sm),
                   _Stat(
-                    value: Formatters.percent(user.onTimeRate, locale),
+                    value: Formatters.percent(
+                      stats?.onTimeRate ?? user.onTimeRate,
+                      locale,
+                    ),
                     label: l.statOnTime,
                     onTap: () => context.push('/profile/reviews'),
                   ),

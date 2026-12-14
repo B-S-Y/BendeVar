@@ -146,30 +146,34 @@ class _ScanCodePageState extends State<ScanCodePage> {
                     ),
                   ),
                 ),
-                const SizedBox(height: AppSpacing.xl),
-                Center(
-                  child: Material(
-                    color: c.appBarFieldFill,
-                    shape: const StadiumBorder(),
-                    child: InkWell(
-                      key: const Key('scan-sample'),
-                      customBorder: const StadiumBorder(),
-                      onTap: _busy || deal == null ? null : () => _sample(vm),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: AppSpacing.lg,
-                          vertical: AppSpacing.md,
-                        ),
-                        child: Text(
-                          handover ? l.scanSampleHandover : l.scanSampleReturn,
-                          style: AppTypography.captionStrong.copyWith(
-                            color: c.onHero,
+                // Örnek okutma yalnızca mock'ta (gerçekte kodu karşı taraf
+                // okutur).
+                if (vm.sampleScan) ...[
+                  const SizedBox(height: AppSpacing.xl),
+                  Center(
+                    child: Material(
+                      color: c.appBarFieldFill,
+                      shape: const StadiumBorder(),
+                      child: InkWell(
+                        key: const Key('scan-sample'),
+                        customBorder: const StadiumBorder(),
+                        onTap: _busy || deal == null ? null : () => _sample(vm),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: AppSpacing.lg,
+                            vertical: AppSpacing.md,
+                          ),
+                          child: Text(
+                            handover ? l.scanSampleHandover : l.scanSampleReturn,
+                            style: AppTypography.captionStrong.copyWith(
+                              color: c.onHero,
+                            ),
                           ),
                         ),
                       ),
                     ),
                   ),
-                ),
+                ],
               ],
             ),
           ),

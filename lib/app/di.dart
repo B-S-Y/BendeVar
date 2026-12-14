@@ -3,6 +3,7 @@ import '../data/firebase/firebase_chat_repository.dart';
 import '../data/firebase/firebase_community_repository.dart';
 import '../data/firebase/firebase_listing_repository.dart';
 import '../data/firebase/firebase_notification_repository.dart';
+import '../data/firebase/firebase_profile_repository.dart';
 import '../data/firebase/firebase_settings_repository.dart';
 import '../data/mock/mock_profile_repository.dart';
 import '../data/mock/mock_data.dart';
@@ -24,6 +25,12 @@ const bool kUseFirebaseListings = true;
 /// bağlıdır; "Bende var" ile sohbet açmak için ilanlar da Firebase'de olmalı
 /// (`kUseFirebaseListings`, ilan sahibinin kimliği `ownerId`).
 const bool kUseFirebaseMessages = true;
+
+/// true: profil ve işlem yönetimi (5.xx: ödünç işlemleri, teslim/iade kodu,
+/// değerlendirmeler, şikâyetler) Firestore'a bağlanır. Hesap, ilanlar ve
+/// mesajlar da Firebase'de olmalı: işlem bir sohbetteki karşılığın kabulüyle
+/// açılır (`DealWriter`). Sorun çıkarsa `false` yapılır, profil mock'a döner.
+const bool kUseFirebaseProfile = true;
 
 /// Bağımlılık kurulumu. Mock'tan Firebase'e geçiş: aşağıdaki satırlarda
 /// `Mock*Repository` yerine `Firebase*Repository` verilir (README).
@@ -68,7 +75,11 @@ class AppDependencies {
            (kUseFirebaseAccount
                ? FirebaseSettingsRepository()
                : MockSettingsRepository()),
-       profile = profile ?? MockProfileRepository();
+       profile =
+           profile ??
+           (kUseFirebaseProfile
+               ? FirebaseProfileRepository()
+               : MockProfileRepository());
 
   /// Testler ve çevrimdışı geliştirme: bayraklardan bağımsız hep mock
   /// (Firebase bayrakları açıkken `AppDependencies()` Firebase'e bağlanır).

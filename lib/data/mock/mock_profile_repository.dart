@@ -95,6 +95,13 @@ class MockProfileRepository implements ProfileRepository {
     ];
   }
 
+  /// Mock: sayılar kullanıcı modelinden ([AppUser]) gelir.
+  @override
+  Future<ProfileStats?> stats() async => null;
+
+  @override
+  bool get sampleScan => true;
+
   // ── 5.03 ──
 
   @override

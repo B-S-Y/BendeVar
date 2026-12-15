@@ -1,0 +1,59 @@
+# Android APK'yı GitHub'ın sunucusunda derler ve Release'e ekler.
+#
+# Kullanım:
+#   1) Etiket gönder:   git tag v1.0.0 && git push origin v1.0.0
+#   2) ya da GitHub → Actions → "APK release" → Run workflow (etiket adını yaz)
+# Sonuç: Releases sayfasında `bende-var.apk`.
+name: APK release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release etiketi (örn. v1.0.0)'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.ref || github.ref }}
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+      - run: flutter build apk --release
+
+      - name: APK adını ayarla
+        run: cp build/app/outputs/flutter-apk/app-release.apk bende-var.apk
+
+      - name: Release oluştur
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" bende-var.apk --clobber
+          else
+            gh release create "$TAG" bende-var.apk \
+              --target "${{ github.sha }}" \
+              --title "BenDe Var $TAG" \
+              --notes "Android test sürümü"
+          fi

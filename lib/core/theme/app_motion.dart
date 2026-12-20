@@ -77,6 +77,10 @@ abstract final class AppMotion {
   /// Segment kontrolünde seçili dolgunun kayması.
   static const Duration segment = Duration(milliseconds: 200);
 
+  /// "Yukarı çık": listenin başa kayması ve düğmenin belirip kaybolması.
+  static const Duration backToTopScroll = Duration(milliseconds: 450);
+  static const Duration backToTopFade = Duration(milliseconds: 200);
+
   static const Curve standard = Curves.easeOutCubic;
 
   static bool reduce(BuildContext context) =>

@@ -7,6 +7,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_buttons.dart';
+import '../../../core/widgets/back_to_top.dart';
 import '../../../core/widgets/bende_var_bottom_nav.dart';
 import '../../../core/widgets/listing_card.dart';
 import '../../../core/widgets/small_widgets.dart';
@@ -21,8 +22,21 @@ import 'listing_actions.dart';
 /// 2.19 · Favorilerim. Arama, filtre, kategori ve sıralama yok; en son
 /// favorilenen en üstte. Kalbe dokununca ilan yalnız bu listeden çıkar
 /// ("Geri al" bildirimiyle). Alt menüde hiçbir sekme seçili değildir.
-class FavoritesPage extends StatelessWidget {
+class FavoritesPage extends StatefulWidget {
   const FavoritesPage({super.key});
+
+  @override
+  State<FavoritesPage> createState() => _FavoritesPageState();
+}
+
+class _FavoritesPageState extends State<FavoritesPage> {
+  final ScrollController _scroll = ScrollController();
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
 
   static const _branches = ['/home', '/messages', '/notifications', '/profile'];
 
@@ -64,93 +78,97 @@ class FavoritesPage extends StatelessWidget {
         children: [
           const HomeHeader(favorites: true),
           Expanded(
-            child: CustomScrollView(
-              slivers: [
-                SliverPadding(
-                  padding: const EdgeInsets.fromLTRB(
-                    AppSpacing.screen,
-                    AppSpacing.lg,
-                    AppSpacing.screen,
-                    0,
-                  ),
-                  sliver: SliverList.list(
-                    children: [
-                      Text(
-                        l.favoritesTitle,
-                        style: AppTypography.title1.copyWith(
-                          color: c.textPrimary,
-                        ),
-                      ),
-                      const SizedBox(height: AppSpacing.md),
-                      AppSegmented<ListingKind>(
-                        value: kind,
-                        onChanged: vm.setFavoritesKind,
-                        items: [
-                          SegmentItem(
-                            value: ListingKind.ilan,
-                            label: l.tabListings(
-                              vm.favoriteCountOf(ListingKind.ilan),
-                            ),
-                          ),
-                          SegmentItem(
-                            value: ListingKind.ihtiyac,
-                            label: l.tabNeeds(
-                              vm.favoriteCountOf(ListingKind.ihtiyac),
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: AppSpacing.md),
-                      if (items.isNotEmpty)
-                        Padding(
-                          padding: const EdgeInsets.only(
-                            bottom: AppSpacing.md,
-                          ),
-                          child: Text(
-                            kind == ListingKind.ilan
-                                ? l.countListings(items.length)
-                                : l.countNeeds(items.length),
-                            style: AppTypography.bodySmall.copyWith(
-                              color: c.textSecondary,
-                            ),
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-                if (items.isEmpty)
-                  SliverFillRemaining(
-                    hasScrollBody: false,
-                    child: _EmptyFavorites(kind: kind),
-                  )
-                else
+            child: BackToTop(
+              controller: _scroll,
+              child: CustomScrollView(
+                controller: _scroll,
+                slivers: [
                   SliverPadding(
                     padding: const EdgeInsets.fromLTRB(
                       AppSpacing.screen,
-                      0,
+                      AppSpacing.lg,
                       AppSpacing.screen,
-                      AppSpacing.xxl,
+                      0,
                     ),
-                    sliver: SliverList.separated(
-                      itemCount: items.length,
-                      separatorBuilder: (_, _) =>
-                          const SizedBox(height: AppSpacing.md),
-                      itemBuilder: (_, i) {
-                        final item = items[i];
-                        return ListingCard(
-                          key: ValueKey('fav-${item.id}'),
-                          listing: item,
-                          savedAt: item.favoritedAt,
-                          onTap: () => context.push('/listing/${item.id}'),
-                          onFavorite: () => _remove(context, item),
-                          onRespond: item.kind == ListingKind.ihtiyac
-                              ? () => respondToListing(context, item)
-                              : null,
-                        );
-                      },
+                    sliver: SliverList.list(
+                      children: [
+                        Text(
+                          l.favoritesTitle,
+                          style: AppTypography.title1.copyWith(
+                            color: c.textPrimary,
+                          ),
+                        ),
+                        const SizedBox(height: AppSpacing.md),
+                        AppSegmented<ListingKind>(
+                          value: kind,
+                          onChanged: vm.setFavoritesKind,
+                          items: [
+                            SegmentItem(
+                              value: ListingKind.ilan,
+                              label: l.tabListings(
+                                vm.favoriteCountOf(ListingKind.ilan),
+                              ),
+                            ),
+                            SegmentItem(
+                              value: ListingKind.ihtiyac,
+                              label: l.tabNeeds(
+                                vm.favoriteCountOf(ListingKind.ihtiyac),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: AppSpacing.md),
+                        if (items.isNotEmpty)
+                          Padding(
+                            padding: const EdgeInsets.only(
+                              bottom: AppSpacing.md,
+                            ),
+                            child: Text(
+                              kind == ListingKind.ilan
+                                  ? l.countListings(items.length)
+                                  : l.countNeeds(items.length),
+                              style: AppTypography.bodySmall.copyWith(
+                                color: c.textSecondary,
+                              ),
+                            ),
+                          ),
+                      ],
                     ),
                   ),
-              ],
+                  if (items.isEmpty)
+                    SliverFillRemaining(
+                      hasScrollBody: false,
+                      child: _EmptyFavorites(kind: kind),
+                    )
+                  else
+                    SliverPadding(
+                      padding: const EdgeInsets.fromLTRB(
+                        AppSpacing.screen,
+                        0,
+                        AppSpacing.screen,
+                        BackToTop.bottomInset,
+                      ),
+                      sliver: SliverList.separated(
+                        itemCount: items.length,
+                        separatorBuilder: (_, _) =>
+                            const SizedBox(height: AppSpacing.sm),
+                        itemBuilder: (_, i) {
+                          final item = items[i];
+                          return ListingCard(
+                            key: ValueKey('fav-${item.id}'),
+                            listing: item,
+                            savedAt: item.favoritedAt,
+                            onTap: () => context.push('/listing/${item.id}'),
+                            onFavorite: () => _remove(context, item),
+                            onRespond: item.kind == ListingKind.ihtiyac
+                                ? () => respondToListing(context, item)
+                                : null,
+                          );
+                        },
+                      ),
+                    ),
+                ],
+              ),
             ),
           ),
         ],
@@ -185,7 +203,10 @@ class _EmptyFavorites extends StatelessWidget {
           Container(
             width: AppSizes.avatarLg,
             height: AppSizes.avatarLg,
-            decoration: BoxDecoration(color: c.disabledBg, shape: BoxShape.circle),
+            decoration: BoxDecoration(
+              color: c.disabledBg,
+              shape: BoxShape.circle,
+            ),
             child: Icon(
               LucideIcons.heart,
               size: AppSizes.navIcon,

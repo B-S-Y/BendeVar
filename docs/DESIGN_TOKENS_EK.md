@@ -63,3 +63,13 @@ STIL_STANDARTLARI.md'de olmayan, ekranlardan ölçülen değerler (PNG 2x → dp
 | Kod kutusu 44×56, tuş satırı 56 | 5.19 | `ProfileSizes.codeBox*`, `keypadRow` |
 | Kamera alanı 280, QR görseli 240 | 5.18, 5.21 | `ProfileSizes.scanFrame`, `qrImage` |
 | Başka profil eşya görseli oranı 184×120 | 5.04 | `ProfileSizes.itemAspect` |
+
+## Ana Sayfa / Favorilerim sıkı düzen (Emine, Figma'da yok)
+
+| Değer | Hangi ekrandan | Neden |
+|---|---|---|
+| Kart görseli 72 (`AppSizes.listingCardThumb`; eski `thumb` 88), içindeki simge 28 (`listingCardThumbIcon`; eski 32) | 2.01, 2.19 kartı | Ekrana daha çok kart sığsın; oran ~%82 |
+| Kart iç boşluğu yatay 12 / dikey 8 (`AppSpacing.md` / `sm`; eski her yön 12), kartlar arası 8 (`sm`; eski 12), meta → sahip satırı 4 (`xs`; eski 8) | 2.01, 2.19 kartı | Aynı oranda sıkılaştırma |
+| Kart yazıları: başlık `bodyStrong` 15 (eski `appBar` 16), meta `caption` 12 (eski `bodySmall` 14), kalp 22 (`iconAppBar`; eski 24) | 2.01, 2.19 kartı | Var olan yazı rolleri; sahip satırıyla aynı boy, okunur |
+| Üst çubuk arama/filtre ikonları 22 (`iconAppBar`), dokunma 48; arama noktası 8 (`dot`), filtre rozeti 18 (`badge`), ikisi de `onAppBar` | 2.01 üst satır | Kalp ikonuyla aynı ölçü; lacivert çubukta görünür |
+| "Yukarı çık" düğmesi görünen çap 40 (`AppSizes.backToTop`), dokunma 48, eşik 240 kaydırma (`backToTopThreshold`), kayma 450 ms / belirme 200 ms (`AppMotion.backToTopScroll` / `backToTopFade`), gölge `AppShadows.sm` | 2.01, 2.19 | Küçük, yüzen düğme; listeye alt boşluk `BackToTop.bottomInset` (48 + 12) |

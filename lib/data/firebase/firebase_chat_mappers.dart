@@ -129,6 +129,7 @@ Chat chatFromMap(
     id: id,
     peerId: peer,
     listingId: (d['listingId'] as String?) ?? '',
+    dealId: (d['dealId'] as String?) ?? '',
     peerName: peerName,
     peerInitials: initialsOf(peerName),
     peerTone: toneFor(peerName),

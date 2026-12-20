@@ -19,12 +19,16 @@ class BendeVarBottomNav extends StatelessWidget {
     required this.onSelect,
     required this.onLogoTap,
     this.notificationBadge = 0,
+    this.messageBadge = 0,
   });
 
   final int? selectedIndex;
   final ValueChanged<int> onSelect;
   final VoidCallback onLogoTap;
   final int notificationBadge;
+
+  /// Okunmamış mesajı olan sohbet sayısı (Mesajlar sekmesi rozeti).
+  final int messageBadge;
 
   @override
   Widget build(BuildContext context) {
@@ -54,6 +58,7 @@ class BendeVarBottomNav extends StatelessWidget {
             tooltip: l.navMessages,
             selected: selectedIndex == 1,
             onTap: () => onSelect(1),
+            badge: messageBadge,
           ),
           Expanded(
             child: Center(

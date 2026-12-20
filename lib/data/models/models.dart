@@ -321,9 +321,13 @@ class Chat {
     this.agreement,
     this.peerId = '',
     this.listingId = '',
+    this.dealId = '',
   });
 
   final String id;
+
+  /// Kabulden sonra açılan ödünç işlemi (Kişi 5, `/deals/:id`); yoksa boş.
+  final String dealId;
 
   /// Karşı tarafın kimliği (Firebase'de uid). Mock örneklerde boş olabilir.
   final String peerId;
@@ -353,6 +357,7 @@ class Chat {
     agreement: agreement,
     peerId: peerId,
     listingId: listingId,
+    dealId: dealId,
   );
 }
 

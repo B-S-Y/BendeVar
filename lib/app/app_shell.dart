@@ -39,11 +39,13 @@ class _AppShellState extends State<AppShell> {
   @override
   Widget build(BuildContext context) {
     final badge = context.watch<NotificationsViewModel>().unreadCount;
+    final messageBadge = context.watch<MessagesViewModel>().unreadCount;
     return Scaffold(
       body: widget.shell,
       bottomNavigationBar: BendeVarBottomNav(
         selectedIndex: _sheetOpen ? null : widget.shell.currentIndex,
         notificationBadge: badge,
+        messageBadge: messageBadge,
         onSelect: (i) => widget.shell.goBranch(
           i,
           initialLocation: i == widget.shell.currentIndex,

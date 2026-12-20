@@ -19,7 +19,7 @@ import '../../auth/viewmodel/auth_view_model.dart';
 import '../../auth/viewmodel/community_view_model.dart';
 import '../viewmodel/home_view_model.dart';
 
-/// Sıralama seçeneğinin etiketi (düğmede ve 2.12 sayfasında).
+/// Sıralama seçeneğinin etiketi (Filtrele panelinin Sırala bölümünde).
 String sortLabel(AppLocalizations l, ListingSort s) => switch (s) {
   ListingSort.newest => l.sortNewest,
   ListingSort.freeFirst => l.sortFreeFirst,
@@ -219,64 +219,62 @@ class _VoiceSheetState extends State<_VoiceSheet> {
   }
 }
 
-// ---------- 2.12 · Sırala ----------
+// ---------- 2.12 · Sırala (Filtrele panelinin içinde) ----------
 
-Future<void> showSortSheet(BuildContext context) {
-  final vm = context.read<HomeViewModel>();
-  return _showSheet(context, (ctx) {
-    final c = ctx.colors;
-    final l = AppLocalizations.of(ctx);
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        _SheetTitle(title: l.sortTitle),
-        const SizedBox(height: AppSpacing.sm),
-        for (final s in ListingSort.values)
-          Semantics(
-            selected: vm.sort == s,
-            button: true,
-            child: InkWell(
-              key: Key('sort-${s.name}'),
-              borderRadius: AppRadius.buttonSmallR,
-              onTap: () {
-                vm.setSort(s);
-                Navigator.pop(ctx);
-              },
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(
-                  minHeight: AppSizes.tapTarget,
-                ),
-                child: Row(
-                  children: [
-                    AppRadioDot(selected: vm.sort == s),
-                    const SizedBox(width: AppSpacing.md),
-                    Expanded(
-                      child: Text(
-                        sortLabel(l, s),
-                        style:
-                            (vm.sort == s
-                                    ? AppTypography.bodyStrong
-                                    : AppTypography.body)
-                                .copyWith(color: c.textPrimary),
-                      ),
-                    ),
-                  ],
+/// Filtrele panelindeki tek sıralama satırı: radyo + etiket.
+class _SortOption extends StatelessWidget {
+  const _SortOption({
+    required this.sort,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final ListingSort sort;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final l = AppLocalizations.of(context);
+    return Semantics(
+      selected: selected,
+      button: true,
+      child: InkWell(
+        key: Key('sort-${sort.name}'),
+        borderRadius: AppRadius.buttonSmallR,
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: AppSizes.tapTarget),
+          child: Row(
+            children: [
+              AppRadioDot(selected: selected),
+              const SizedBox(width: AppSpacing.md),
+              Expanded(
+                child: Text(
+                  sortLabel(l, sort),
+                  style:
+                      (selected ? AppTypography.bodyStrong : AppTypography.body)
+                          .copyWith(color: c.textPrimary),
                 ),
               ),
-            ),
+            ],
           ),
-      ],
+        ),
+      ),
     );
-  });
+  }
 }
 
-// ---------- 2.08 · Filtrele (yalnız kategori + ürün durumu) ----------
+// ---------- 2.08 · Filtrele (kategori + ürün durumu + sıralama) ----------
 
+/// Seçimler panelde tutulur, "Sonuçları göster" ile uygulanır; panel her
+/// açılışta uygulanmış seçimlerle (sıralama dahil) başlar.
 Future<void> showFilterSheet(BuildContext context) {
   final vm = context.read<HomeViewModel>();
   ListingCategory? category = vm.category;
   ListingCondition? condition = vm.condition;
+  ListingSort sort = vm.sort;
   return _showSheet(
     context,
     (ctx) => StatefulBuilder(
@@ -301,9 +299,8 @@ Future<void> showFilterSheet(BuildContext context) {
                   CategoryChip(
                     label: Labels.category(l, cat),
                     selected: category == cat,
-                    onTap: () => setState(
-                      () => category = category == cat ? null : cat,
-                    ),
+                    onTap: () =>
+                        setState(() => category = category == cat ? null : cat),
                   ),
               ],
             ),
@@ -324,6 +321,15 @@ Future<void> showFilterSheet(BuildContext context) {
                   ),
               ],
             ),
+            const SizedBox(height: AppSpacing.lg),
+            SectionLabel(l.sortTitle),
+            const SizedBox(height: AppSpacing.xs),
+            for (final s in ListingSort.values)
+              _SortOption(
+                sort: s,
+                selected: sort == s,
+                onTap: () => setState(() => sort = s),
+              ),
             const SizedBox(height: AppSpacing.xxl),
             Row(
               children: [
@@ -333,6 +339,7 @@ Future<void> showFilterSheet(BuildContext context) {
                     onPressed: () => setState(() {
                       category = null;
                       condition = null;
+                      sort = ListingSort.newest;
                     }),
                   ),
                 ),
@@ -345,6 +352,7 @@ Future<void> showFilterSheet(BuildContext context) {
                     ),
                     onPressed: () {
                       vm.setFilters(category: category, condition: condition);
+                      vm.setSort(sort);
                       Navigator.pop(ctx);
                     },
                   ),

@@ -123,6 +123,15 @@ class AppLocalizationsTr extends AppLocalizations {
   String get filters => 'Filtreler';
 
   @override
+  String get searchAction => 'Ara';
+
+  @override
+  String get searchClear => 'Aramayı temizle';
+
+  @override
+  String get backToTop => 'Yukarı çık';
+
+  @override
   String tabListings(int n) {
     return 'İlanlar · $n';
   }

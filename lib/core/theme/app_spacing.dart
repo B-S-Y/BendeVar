@@ -90,4 +90,17 @@ class AppSizes {
 
   /// Etkin sayfa noktası genişliği (pasif nokta: [dot]).
   static const double dotActive = 24;
+
+  // Ana Sayfa / Favorilerim sıkı düzen (Figma'da yok; DESIGN_TOKENS_EK.md).
+  /// İlan/ihtiyaç kartı görseli (eski [thumb] 88'in küçük hali).
+  static const double listingCardThumb = 72;
+
+  /// Görselsiz kartta ortadaki simge.
+  static const double listingCardThumbIcon = 28;
+
+  /// "Yukarı çık" düğmesinin görünen çapı (dokunma alanı [tapTarget]).
+  static const double backToTop = 40;
+
+  /// Bu kadar kaydırılınca "Yukarı çık" görünür.
+  static const double backToTopThreshold = 240;
 }

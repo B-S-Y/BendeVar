@@ -122,6 +122,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get filters => 'Filters';
 
   @override
+  String get searchAction => 'Search';
+
+  @override
+  String get searchClear => 'Clear search';
+
+  @override
+  String get backToTop => 'Back to top';
+
+  @override
   String tabListings(int n) {
     return 'Listings · $n';
   }

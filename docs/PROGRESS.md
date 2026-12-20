@@ -42,6 +42,7 @@ Kurallar: `CLAUDE.md`. Sapmalar: `docs/DEVIATIONS.md`. Ek token'lar: `docs/DESIG
 - Ayrıntı ve sapmalar: `docs/DEVIATIONS.md` → "Emine · 2.xx".
 - **Bekleyen:** yerelde `flutter analyze` + `flutter test` (bu dal Flutter'sız ortamda yazıldı); sesli arama paketi (ekip kararı); 2.14 detayın güncel Figma'ya uyarlanması.
 - Firebase (dal `emine/firebase-ana-sayfa`): Ana Sayfa/Favoriler Sena'nın `FirebaseListingRepository`'siyle çalışır; kendi kaydım `ownerId` ile, Topluluk seç `communityIds` ile. Şema/kurallar `docs/FIRESTORE_KISI2.md`, ayrıntı DEVIATIONS.md → "Emine · Ana Sayfa ve Favoriler Firebase'e geçişi".
+- Düzen değişiklikleri (2026-12-19): sıralama Filtrele panelinde, kartlar küçük, açılır arama (büyüteç → satır boyu alan) ve filtre ikonu topluluk seçicinin yanında, "Yukarı çık" düğmesi. Ayrıntı DEVIATIONS.md → "Emine · Ana Sayfa ve Favorilerim düzen değişiklikleri".
 
 ## Devir notu (Sudem · 5.xx Firebase)
 - Dal `sudem/firebase-profil`: `FirebaseProfileRepository` (işlemler, kod, değerlendirme, şikâyet, profil bilgileri, ihtiyaçlarım), ortak kabul sınıfı `DealWriter` (Elif'in sohbet kabulü de bunu çağırır), `di.dart`'ta `kUseFirebaseProfile`. Şema `docs/FIRESTORE_KISI5.md`, sapmalar DEVIATIONS.md → "Sudem · Profil Firebase'e geçişi", kurallar `firestore.rules`.

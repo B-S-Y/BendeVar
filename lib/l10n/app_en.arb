@@ -37,6 +37,9 @@
   "searchHint": "What are you looking for? Item or product...",
   "voiceSearch": "Voice search",
   "filters": "Filters",
+  "searchAction": "Search",
+  "searchClear": "Clear search",
+  "backToTop": "Back to top",
   "tabListings": "Listings · {n}",
   "@tabListings": {
     "placeholders": {

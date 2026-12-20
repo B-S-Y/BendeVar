@@ -37,6 +37,9 @@
   "searchHint": "Ne arıyorsun? Ürün veya eşya...",
   "voiceSearch": "Sesli arama",
   "filters": "Filtreler",
+  "searchAction": "Ara",
+  "searchClear": "Aramayı temizle",
+  "backToTop": "Yukarı çık",
   "tabListings": "İlanlar · {n}",
   "@tabListings": {
     "placeholders": {

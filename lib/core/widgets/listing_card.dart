@@ -46,22 +46,30 @@ class ListingCard extends StatelessWidget {
 
     final thumb = isNeed
         ? DashedBox(
-            size: AppSizes.thumb,
-            child: Icon(LucideIcons.search, size: 32, color: c.textPrimary),
+            size: AppSizes.listingCardThumb,
+            child: Icon(
+              LucideIcons.search,
+              size: AppSizes.listingCardThumbIcon,
+              color: c.textPrimary,
+            ),
           )
         : PhotoImage(
             path: listing.coverPhoto,
-            width: AppSizes.thumb,
-            height: AppSizes.thumb,
+            width: AppSizes.listingCardThumb,
+            height: AppSizes.listingCardThumb,
             radius: AppRadius.thumbR,
             fallback: Container(
-              width: AppSizes.thumb,
-              height: AppSizes.thumb,
+              width: AppSizes.listingCardThumb,
+              height: AppSizes.listingCardThumb,
               decoration: BoxDecoration(
                 color: c.disabledBg,
                 borderRadius: AppRadius.thumbR,
               ),
-              child: Icon(listingIcon(listing), size: 32, color: c.silver),
+              child: Icon(
+                listingIcon(listing),
+                size: AppSizes.listingCardThumbIcon,
+                color: c.silver,
+              ),
             ),
           );
 
@@ -99,7 +107,10 @@ class ListingCard extends StatelessWidget {
           borderRadius: AppRadius.cardR,
           onTap: listing.isSold ? null : onTap,
           child: Padding(
-            padding: const EdgeInsets.all(AppSpacing.md),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.md,
+              vertical: AppSpacing.sm,
+            ),
             child: Stack(
               clipBehavior: Clip.none,
               children: [
@@ -137,7 +148,7 @@ class ListingCard extends StatelessWidget {
                             ),
                             child: Text(
                               listing.title,
-                              style: AppTypography.appBar.copyWith(
+                              style: AppTypography.bodyStrong.copyWith(
                                 color: c.textPrimary,
                               ),
                             ),
@@ -152,11 +163,11 @@ class ListingCard extends StatelessWidget {
                                     ),
                                   )
                                 : Labels.meta(l, listing, locale),
-                            style: AppTypography.bodySmall.copyWith(
+                            style: AppTypography.caption.copyWith(
                               color: c.textSecondary,
                             ),
                           ),
-                          const SizedBox(height: AppSpacing.sm),
+                          const SizedBox(height: AppSpacing.xs),
                           if (isNeed && onRespond != null && !listing.isSold)
                             Row(
                               children: [
@@ -192,7 +203,7 @@ class ListingCard extends StatelessWidget {
                     icon: FavoriteIcon(
                       filled: listing.isFavorite,
                       color: c.textPrimary,
-                      size: 24,
+                      size: AppSizes.iconAppBar,
                     ),
                   ),
                 ),

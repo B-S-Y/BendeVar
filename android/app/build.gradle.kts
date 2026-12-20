@@ -9,7 +9,7 @@ plugins {
 
 android {
     namespace = "com.bendevar.bende_var"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = maxOf(flutter.compileSdkVersion, 37)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

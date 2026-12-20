@@ -851,5 +851,7 @@
   "onboarding4Title": "Agree, hand over, rate",
   "onboarding4Body": "Chat to agree, confirm handover and return with a QR code, then rate each other.",
   "onboardingPageLabel": "Page {current} of {total}",
-  "helpReplayOnboarding": "Show the intro again"
+  "helpReplayOnboarding": "Show the intro again",
+  "chatOpenFailed": "Could not open the chat. Check your connection and try again.",
+  "profileBlockFailed": "Could not block. Check your connection and try again."
 }

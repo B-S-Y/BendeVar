@@ -9,11 +9,11 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../core/widgets/app_buttons.dart';
-import '../../../core/widgets/coming_soon_page.dart';
 import '../../../core/widgets/sheets.dart';
 import '../../../core/widgets/small_widgets.dart';
 import '../../../data/models/models.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../profile/viewmodel/profile_view_models.dart';
 import '../viewmodel/messages_view_models.dart';
 
 /// 4.03–4.05 · Sohbet (karşılık kartı, kabul/ret, anlaşma özeti, ⋮ menüsü)
@@ -160,7 +160,10 @@ class _ChatPageState extends State<ChatPage> {
                     onReject: () => vm.respond(m, accept: false),
                   ),
                 if (chat.agreement != null)
-                  _AgreementCard(agreement: chat.agreement!),
+                  _AgreementCard(
+                    agreement: chat.agreement!,
+                    chatId: chat.id,
+                  ),
               ],
             ),
           ),
@@ -378,8 +381,17 @@ class _Bubble extends StatelessWidget {
 
 /// "Anlaşma özeti" kartı: teslim yeri, süre, ücret.
 class _AgreementCard extends StatelessWidget {
-  const _AgreementCard({required this.agreement});
+  const _AgreementCard({required this.agreement, required this.chatId});
   final Agreement agreement;
+  final String chatId;
+
+  /// "Anlaşma detayı": bu sohbetin ödünç işlemini (5.10–5.13) açar; işlem
+  /// henüz yüklenmediyse Ödünçlerim'e gider.
+  Future<void> _openDeal(BuildContext context) async {
+    final router = GoRouter.of(context);
+    final id = await context.read<ProfileViewModel>().dealIdForChat(chatId);
+    router.push(id == null ? '/loans' : '/deals/$id');
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -429,9 +441,10 @@ class _AgreementCard extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.xs),
             SecondaryButton(
+              key: const Key('agreement-detail'),
               label: l.agreementDetail,
               small: true,
-              onPressed: () => showComingSoonSnack(context),
+              onPressed: () => _openDeal(context),
             ),
           ],
         ),

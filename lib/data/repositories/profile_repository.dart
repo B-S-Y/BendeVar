@@ -61,6 +61,10 @@ abstract class ProfileRepository {
     List<String> photos = const [],
   });
 
+  /// 5.04 ⋯ · Kişiyi engeller: Ayarlar → Engellenenler (Kişi 1) listesine
+  /// eklenir; sohbet deposu engellenenlerin sohbetlerini göstermez.
+  Future<void> blockUser(String name);
+
   /// 5.04 ⋯ · Kullanıcıyı şikâyet eder.
   Future<void> reportUser(
     String name,

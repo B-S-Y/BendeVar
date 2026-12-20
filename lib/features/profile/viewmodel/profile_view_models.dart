@@ -91,6 +91,17 @@ class ProfileViewModel extends ProfileRepoViewModel {
     notify();
     await repo.saveDetails(id, next);
   }
+
+  /// Sohbetteki anlaşma kartı (4.07 "Anlaşma detayı"): o sohbetten açılan
+  /// ödünç işleminin kimliği; bulunamazsa null.
+  Future<String?> dealIdForChat(String chatId) async {
+    if (chatId.isEmpty) return null;
+    final all = await repo.deals();
+    for (final d in all) {
+      if (d.chatId == chatId) return d.id;
+    }
+    return null;
+  }
 }
 
 enum LoanFilter { all, active, past }
@@ -200,6 +211,9 @@ class PublicProfileViewModel extends ProfileRepoViewModel {
   /// Şikâyet et (5.04 ⋯).
   Future<void> report(UserReportReason reason, String description) =>
       repo.reportUser(name, reason, description);
+
+  /// ⋯ → Engelle: kişi Ayarlar → Engellenenler'e eklenir, sohbetleri gizlenir.
+  Future<void> block() => repo.blockUser(name);
 
   @override
   void dispose() {

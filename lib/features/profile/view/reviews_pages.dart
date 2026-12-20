@@ -12,7 +12,6 @@ import '../../../core/utils/labels.dart';
 import '../../../core/widgets/app_buttons.dart';
 import '../../../core/widgets/app_radio.dart';
 import '../../../core/widgets/app_text_field.dart';
-import '../../../core/widgets/coming_soon_page.dart';
 import '../../../core/widgets/photo_image.dart';
 import '../../../core/widgets/sheets.dart';
 import '../../../data/models/models.dart';
@@ -242,7 +241,8 @@ class PublicProfilePage extends StatelessWidget {
                           icon: LucideIcons.messageSquareText,
                           expand: true,
                           small: true,
-                          onTap: () => openPeerChat(context, p.name, ''),
+                          onTap: () =>
+                              openPeerChat(context, peerName: p.name, peerId: p.uid),
                         ),
                       ),
                       const SizedBox(height: AppSpacing.md),
@@ -275,6 +275,35 @@ class PublicProfilePage extends StatelessWidget {
     );
   }
 
+  /// ⋯ → Engelle: sohbetteki Engelle ile aynı onay; kişi Ayarlar →
+  /// Engellenenler'e eklenir ve sohbetleri gizlenir.
+  Future<void> _block(BuildContext context, String name) async {
+    final l = AppLocalizations.of(context);
+    final vm = context.read<PublicProfileViewModel>();
+    final ok = await showConfirmSheet(
+      context,
+      title: l.blockTitle(name),
+      messages: [l.blockBody],
+      cancelLabel: l.cancel,
+      confirmLabel: l.menuBlock,
+      destructive: true,
+    );
+    if (!ok || !context.mounted) return;
+    final messenger = ScaffoldMessenger.of(context);
+    final router = GoRouter.of(context);
+    try {
+      await vm.block();
+      router.pop();
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(l.blockedSnack)));
+    } on StateError {
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(l.profileBlockFailed)));
+    }
+  }
+
   Future<void> _moreSheet(BuildContext context, String name) async {
     final l = AppLocalizations.of(context);
     await showModalBottomSheet<void>(
@@ -295,11 +324,12 @@ class PublicProfilePage extends StatelessWidget {
               },
             ),
             ListTile(
+              key: const Key('public-block'),
               leading: const Icon(LucideIcons.userX),
               title: Text(l.profileBlockUser),
               onTap: () {
                 Navigator.pop(ctx);
-                showComingSoonSnack(context);
+                _block(context, name);
               },
             ),
           ],

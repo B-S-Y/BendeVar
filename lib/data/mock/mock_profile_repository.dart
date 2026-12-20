@@ -314,6 +314,15 @@ class MockProfileRepository implements ProfileRepository {
     await Future<void>.delayed(_latency);
   }
 
+  /// Mock: engellenen adlar (Ayarlar'daki mock liste ayrı tutulur).
+  final Set<String> blocked = {};
+
+  @override
+  Future<void> blockUser(String name) async {
+    await Future<void>.delayed(_latency);
+    blocked.add(name);
+  }
+
   @override
   Future<void> reportUser(
     String name,

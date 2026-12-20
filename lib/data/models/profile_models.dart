@@ -133,10 +133,15 @@ class PublicProfile {
     required this.needs,
     required this.summary,
     required this.reviews,
+    this.uid = '',
   });
 
   /// "Zeynep T." biçimi (rota anahtarı).
   final String name;
+
+  /// Kişinin kimliği (Firebase'de uid; "Mesaj" yeni sohbet açarken). Mock'ta
+  /// boş.
+  final String uid;
   final String fullName;
   final String department;
   final String communityShort;
@@ -358,9 +363,17 @@ class NeedResponse {
     required this.note,
     this.price,
     this.place,
+    this.peerId = '',
+    this.chatId = '',
   });
 
   final String id;
+
+  /// Karşılık verenin kimliği (Firebase'de uid; mock'ta boş).
+  final String peerId;
+
+  /// Karşılığın geldiği sohbet ("Mesaj", "Aç"); bilinmiyorsa boş.
+  final String chatId;
   final String peerName;
   final String peerFullName;
   final double peerRating;

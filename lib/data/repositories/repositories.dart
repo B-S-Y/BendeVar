@@ -181,6 +181,18 @@ abstract class ChatRepository {
     String peerId = '',
     String listingId = '',
   });
+
+  /// Profil ve bildirimlerdeki "Mesaj" düğmeleri: kişiyle (ve [listingId]
+  /// ilanıyla) sohbet varsa onu döndürür; yoksa karşılık balonu olmadan, ilk
+  /// mesajsız yeni bir sohbet açar. Sohbet ilk mesaj yazılınca listede
+  /// görünür. Firebase'de [peerId] boşsa [StateError] fırlatır.
+  Future<Chat> openDirectChat({
+    required String peerName,
+    String peerId = '',
+    String listingTitle = '',
+    ListingKind listingKind = ListingKind.ilan,
+    String listingId = '',
+  });
 }
 
 abstract class NotificationRepository {

@@ -772,7 +772,7 @@ class CodeDonePage extends StatelessWidget {
           label: l.profileMessage,
           icon: LucideIcons.messageSquareText,
           expand: true,
-          onTap: () => openPeerChat(context, deal.peerName, deal.title),
+          onTap: () => openDealChat(context, deal),
         ),
       ],
     );

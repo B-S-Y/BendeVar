@@ -232,7 +232,8 @@ class _EmptyFavorites extends StatelessWidget {
             expand: false,
             onPressed: () {
               context.read<HomeViewModel>().setKind(kind);
-              context.canPop() ? context.pop() : context.go('/home');
+              // Profilden de açılabildiği için geri dönmek yerine Ana Sayfa'ya geç.
+              context.go('/home');
             },
           ),
         ],

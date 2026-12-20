@@ -1077,5 +1077,7 @@
       }
     }
   },
-  "helpReplayOnboarding": "Tanıtımı tekrar göster"
+  "helpReplayOnboarding": "Tanıtımı tekrar göster",
+  "chatOpenFailed": "Sohbet açılamadı. Bağlantını kontrol edip tekrar dene.",
+  "profileBlockFailed": "Engellenemedi. Bağlantını kontrol edip tekrar dene."
 }

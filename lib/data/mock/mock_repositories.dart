@@ -678,13 +678,22 @@ class MockChatRepository implements ChatRepository {
     for (final c in _chats) {
       if (c.id == id) return c;
     }
+    for (final c in _drafts) {
+      if (c.id == id) return c;
+    }
     return null;
   }
+
+  /// [openDirectChat] ile açılıp henüz mesaj yazılmamış sohbetler: listede
+  /// görünmez (`Chat.last` boş listede çalışmaz), ilk mesajla listeye geçer.
+  final List<Chat> _drafts = [];
 
   void _emit() => _ctrl.add(List.unmodifiable(_chats));
 
   @override
   Future<void> sendMessage(String chatId, String text) async {
+    final d = _drafts.indexWhere((c) => c.id == chatId);
+    if (d >= 0) _chats.insert(0, _drafts.removeAt(d));
     final i = _chats.indexWhere((c) => c.id == chatId);
     if (i < 0) return;
     final msg = Message(
@@ -788,6 +797,46 @@ class MockChatRepository implements ChatRepository {
       ],
     );
     _chats.insert(0, chat);
+    _emit();
+    return chat;
+  }
+
+  @override
+  Future<Chat> openDirectChat({
+    required String peerName,
+    String peerId = '',
+    String listingTitle = '',
+    ListingKind listingKind = ListingKind.ilan,
+    String listingId = '',
+  }) async {
+    bool samePeer(Chat c) => peerId.isNotEmpty && c.peerId.isNotEmpty
+        ? c.peerId == peerId
+        : c.peerName == peerName;
+    bool sameItem(Chat c) => listingId.isNotEmpty && c.listingId.isNotEmpty
+        ? c.listingId == listingId
+        : c.listingTitle == listingTitle;
+    final all = [..._chats, ..._drafts];
+    for (final c in all) {
+      if (samePeer(c) && sameItem(c)) return c;
+    }
+    // Eşya verilmediyse (başka profil → Mesaj) kişiyle herhangi bir sohbet.
+    if (listingTitle.isEmpty && listingId.isEmpty) {
+      for (final c in all) {
+        if (samePeer(c)) return c;
+      }
+    }
+    final chat = Chat(
+      id: 'chat-${_seq++}',
+      peerId: peerId,
+      listingId: listingId,
+      peerName: peerName,
+      peerInitials: initialsOf(peerName),
+      peerTone: toneFor(peerName),
+      listingTitle: listingTitle,
+      listingKind: listingKind,
+      messages: const [],
+    );
+    _drafts.add(chat);
     _emit();
     return chat;
   }

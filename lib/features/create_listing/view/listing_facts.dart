@@ -110,7 +110,7 @@ class ListingHeader extends StatelessWidget {
 
 /// 3.06 / 3.12 / 3.14 / 3.15 · Bilgi satırları.
 /// İlan: Kategori, Ürün durumu, Ücret, Müsait, Topluluk.
-/// İhtiyaç: Kategori, Lazım, Aciliyet, Bütçe, Topluluk.
+/// İhtiyaç: Kategori, Lazım, Aciliyet, Bütçe, Topluluk. Altında açıklama (varsa).
 class ListingFacts extends StatelessWidget {
   const ListingFacts({super.key, required this.listing});
 
@@ -172,6 +172,16 @@ class ListingFacts extends StatelessWidget {
               ],
             ),
           ),
+        if (listing.description.isNotEmpty) ...[
+          const SizedBox(height: AppSpacing.lg),
+          SizedBox(
+            width: double.infinity,
+            child: Text(
+              listing.description,
+              style: AppTypography.body.copyWith(color: c.textPrimary),
+            ),
+          ),
+        ],
       ],
     );
   }

@@ -178,13 +178,12 @@ class _FormView extends StatelessWidget {
                     TwoColumnGrid(
                       children: [
                         for (final cat in ListingCategory.values)
-                          if (cat != ListingCategory.other)
-                            CategoryChip(
-                              label: Labels.category(l, cat),
-                              selected: vm.category == cat,
-                              expand: true,
-                              onTap: () => vm.setCategory(cat),
-                            ),
+                          CategoryChip(
+                            label: Labels.category(l, cat),
+                            selected: vm.category == cat,
+                            expand: true,
+                            onTap: () => vm.setCategory(cat),
+                          ),
                       ],
                     ),
                     if (vm.categoryError) FormError(l.errorCategoryRequired),

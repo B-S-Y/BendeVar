@@ -224,20 +224,9 @@ class FirebaseChatRepository implements ChatRepository {
         // Yeni mesajla silinmiş sohbet iki tarafta da geri gelir.
         'hiddenFor': <String>[],
       });
+    // Sıradan mesaj Bildirimler listesine yazılmaz: telefon bildirimi
+    // (MessageAlerts) ve Mesajlar sekmesindeki okunmamış sayısı yeter.
     _fire(batch.commit());
-    // Sohbet başına tek "yeni mesaj" bildirimi; her mesajda güncellenir.
-    _fire(
-      _notify.send(
-        id: 'msg_$chatId',
-        toUid: peer,
-        type: NotificationType.message,
-        fromUid: _uid,
-        fromName: _myName,
-        itemTitle: (data['listingTitle'] as String?) ?? '',
-        messageText: text,
-        chatId: chatId,
-      ),
-    );
   }
 
   @override

@@ -3,10 +3,12 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../core/theme/app_theme.dart';
+import '../core/utils/local_notifier.dart';
 import '../features/auth/viewmodel/auth_view_model.dart';
 import '../features/auth/viewmodel/community_view_model.dart';
 import '../features/auth/viewmodel/settings_view_model.dart';
 import '../features/home/viewmodel/home_view_model.dart';
+import '../features/messages/viewmodel/message_alerts.dart';
 import '../features/messages/viewmodel/messages_view_models.dart';
 import '../features/onboarding/viewmodel/onboarding_view_model.dart';
 import '../features/profile/viewmodel/profile_view_models.dart';
@@ -23,6 +25,7 @@ class BendeVarApp extends StatefulWidget {
     required this.themeController,
     required this.localeController,
     this.onboarding,
+    this.notifier,
   });
 
   final AppDependencies deps;
@@ -31,6 +34,9 @@ class BendeVarApp extends StatefulWidget {
 
   /// İlk açılış tanıtımı. Verilmezse görülmüş sayılır (testler).
   final OnboardingViewModel? onboarding;
+
+  /// Telefona yeni mesaj bildirimi. Verilmezse bildirim yok (testler).
+  final LocalNotifier? notifier;
 
   @override
   State<BendeVarApp> createState() => _BendeVarAppState();
@@ -67,6 +73,49 @@ class _BendeVarAppState extends State<BendeVarApp> {
     _settings.setUser(_lastUserId);
     _home.setCurrentUser(_auth.user?.shortName, id: _auth.user?.id);
     _auth.addListener(_onAuthChanged);
+    _startAlerts();
+  }
+
+  MessageAlerts? _alerts;
+
+  /// Yeni mesajda telefon bildirimi; bildirime dokununca sohbet açılır.
+  Future<void> _startAlerts() async {
+    final notifier = widget.notifier;
+    if (notifier == null) return;
+    await notifier.init(onTap: (chatId) => _router.push('/chat/$chatId'));
+    _alerts = MessageAlerts(
+      widget.deps.chats,
+      enabled: _messagesAllowed,
+      show: (chat, message) => notifier.showMessage(
+        id: MessageAlerts.idFor(chat.id),
+        title: chat.peerName,
+        body: message.text,
+        payload: chat.id,
+        channelName: _l10n().navMessages,
+      ),
+    )..start();
+    await notifier.requestPermission();
+  }
+
+  /// Uygulamanın seçili dili (bildirim kanalı adı için); BuildContext yok.
+  AppLocalizations _l10n() {
+    final l =
+        widget.localeController.locale ??
+        WidgetsBinding.instance.platformDispatcher.locale;
+    return lookupAppLocalizations(
+      l.languageCode == 'en' ? const Locale('en') : const Locale('tr'),
+    );
+  }
+
+  /// Ayarlar → Bildirimler → Mesajlar kapalıysa telefon bildirimi çıkmaz.
+  Future<bool> _messagesAllowed() async {
+    final id = _auth.user?.id;
+    if (id == null) return false;
+    try {
+      return (await widget.deps.settings.notificationPrefs(id)).messages;
+    } catch (_) {
+      return true;
+    }
   }
 
   String? _lastUserId;
@@ -85,6 +134,7 @@ class _BendeVarAppState extends State<BendeVarApp> {
   @override
   void dispose() {
     _auth.removeListener(_onAuthChanged);
+    _alerts?.dispose();
     _router.dispose();
     _auth.dispose();
     _home.dispose();

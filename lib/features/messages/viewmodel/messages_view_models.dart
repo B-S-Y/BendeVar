@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 
 import '../../../data/models/models.dart';
 import '../../../data/repositories/repositories.dart';
+import 'message_alerts.dart';
 
 enum MessageFilter { all, unread }
 
@@ -56,10 +57,13 @@ class MessagesViewModel extends ChangeNotifier {
 
 class ChatViewModel extends ChangeNotifier {
   ChatViewModel(this._repo, this.chatId) {
+    MessageAlerts.openChatId = chatId;
     _chat = _repo.byId(chatId);
     _repo.markRead(chatId);
     _sub = _repo.watchChats().listen((_) {
       _chat = _repo.byId(chatId);
+      // Sohbet açıkken gelen mesaj hemen okunmuş sayılır.
+      if ((_chat?.unread ?? 0) > 0) _repo.markRead(chatId);
       notifyListeners();
     });
   }
@@ -95,6 +99,7 @@ class ChatViewModel extends ChangeNotifier {
   @override
   void dispose() {
     _sub?.cancel();
+    if (MessageAlerts.openChatId == chatId) MessageAlerts.openChatId = null;
     super.dispose();
   }
 }

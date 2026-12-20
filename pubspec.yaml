@@ -26,6 +26,8 @@ dependencies:
   firebase_core: ^5.2.0
   firebase_auth: ^7.1.0
   cloud_firestore: ^7.2.0
+  # Yeni mesajda telefon bildirimi (4.xx). Ücretsiz (BSD-3); sunucu gerekmez.
+  flutter_local_notifications: ^23.2.0
 
 dev_dependencies:
   flutter_test:

@@ -109,7 +109,14 @@ class _ChatPageState extends State<ChatPage> {
               AppSpacing.screen,
               AppSpacing.md,
             ),
-            child: Container(
+            child: InkWell(
+              key: const Key('chat-listing'),
+              borderRadius: AppRadius.buttonR,
+              // İlana/ihtiyaca git (ilan bilinmiyorsa "yakında").
+              onTap: () => chat.listingId.isEmpty
+                  ? showComingSoonSnack(context)
+                  : context.push('/listing/${chat.listingId}'),
+              child: Container(
               padding: const EdgeInsets.all(AppSpacing.sm),
               decoration: BoxDecoration(
                 color: c.disabledBg,
@@ -145,6 +152,7 @@ class _ChatPageState extends State<ChatPage> {
                   ),
                 ],
               ),
+              ),
             ),
           ),
           Expanded(
@@ -160,7 +168,10 @@ class _ChatPageState extends State<ChatPage> {
                     onReject: () => vm.respond(m, accept: false),
                   ),
                 if (chat.agreement != null)
-                  _AgreementCard(agreement: chat.agreement!),
+                  _AgreementCard(
+                    agreement: chat.agreement!,
+                    dealId: chat.dealId,
+                  ),
               ],
             ),
           ),
@@ -378,8 +389,11 @@ class _Bubble extends StatelessWidget {
 
 /// "Anlaşma özeti" kartı: teslim yeri, süre, ücret.
 class _AgreementCard extends StatelessWidget {
-  const _AgreementCard({required this.agreement});
+  const _AgreementCard({required this.agreement, this.dealId = ''});
   final Agreement agreement;
+
+  /// Ödünç işlemi (Kişi 5); boşsa "Anlaşma detayı" yakında der.
+  final String dealId;
 
   @override
   Widget build(BuildContext context) {
@@ -429,9 +443,12 @@ class _AgreementCard extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.xs),
             SecondaryButton(
+              key: const Key('agreement-detail'),
               label: l.agreementDetail,
               small: true,
-              onPressed: () => showComingSoonSnack(context),
+              onPressed: () => dealId.isEmpty
+                  ? showComingSoonSnack(context)
+                  : context.push('/deals/$dealId'),
             ),
           ],
         ),

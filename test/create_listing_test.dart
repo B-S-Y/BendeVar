@@ -486,8 +486,15 @@ void main() {
           'Calculus ders kitabı',
         );
         await tester.tap(find.text('Ders kitabı').last);
+        await tester.drag(find.byType(Scrollable).first, const Offset(0, -300));
+        await tester.pumpAndSettle();
         await tester.tap(find.byKey(const Key('price-paid')));
         await tester.pumpAndSettle();
+        await tester.scrollUntilVisible(
+          find.byKey(const Key('price-field')),
+          200,
+          scrollable: find.byType(Scrollable).first,
+        );
         await tester.enterText(find.byKey(const Key('price-field')), '30');
         await pickToday(tester);
         await tester.tap(find.byKey(const Key('form-submit')));
@@ -596,6 +603,8 @@ void main() {
         expect(find.text('YAYINDA'), findsOneWidget);
         expect(find.text('İhtiyacım Var diyenler (2)'), findsOneWidget);
         expect(find.text('Mert Y.'), findsOneWidget);
+        await tester.drag(find.byType(Scrollable).first, const Offset(0, -400));
+        await tester.pumpAndSettle();
         expect(find.text('Beklemede'), findsNWidgets(2));
         expect(find.byKey(const Key('saved-banner')), findsNothing);
 

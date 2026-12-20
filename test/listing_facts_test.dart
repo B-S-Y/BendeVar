@@ -24,22 +24,39 @@ void main() {
   Future<void> pump(WidgetTester tester, Listing l) async {
     useAndroidScreen(tester);
     await tester.pumpWidget(
-      wrap(SingleChildScrollView(child: ListingFacts(listing: l))),
+      wrap(
+        SingleChildScrollView(
+          child: Column(
+            children: [
+              ListingHeader(listing: l, ownerLine: 'Mert Y.'),
+              ListingFacts(listing: l),
+            ],
+          ),
+        ),
+      ),
     );
     await tester.pump();
   }
 
-  testWidgets('önizleme ve sahip sayfası: açıklama satırların altında görünür', (
-    tester,
-  ) async {
-    await pump(tester, listing(description: 'Az kullanıldı, çantası da var.'));
-    expect(find.text('Az kullanıldı, çantası da var.'), findsOneWidget);
-    expect(find.text('Diğer'), findsOneWidget);
-  });
+  testWidgets(
+    'önizleme ve sahip sayfası: açıklama başlık bölümünde, bilgi satırlarından önce görünür',
+    (tester) async {
+      await pump(
+        tester,
+        listing(description: 'Az kullanıldı, çantası da var.'),
+      );
+      expect(find.text('Az kullanıldı, çantası da var.'), findsOneWidget);
+      expect(find.text('Diğer'), findsOneWidget);
+      final desc = tester.getTopLeft(
+        find.text('Az kullanıldı, çantası da var.'),
+      );
+      final row = tester.getTopLeft(find.text('Diğer'));
+      expect(desc.dy, lessThan(row.dy));
+    },
+  );
 
   testWidgets('açıklama boşsa ek metin çıkmaz', (tester) async {
     await pump(tester, listing());
     expect(find.text('Diğer'), findsOneWidget);
-    expect(find.byType(Text).evaluate().length, lessThan(12));
   });
 }

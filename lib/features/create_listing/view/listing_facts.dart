@@ -1,4 +1,3 @@
-
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -15,7 +14,7 @@ import '../../../data/models/models.dart';
 import '../../../l10n/app_localizations.dart';
 
 /// 3.06 / 3.12 / 3.14 / 3.15 · Detay üst bölümü: görsel yer tutucu, etiketler,
-/// başlık ve sahip satırı.
+/// başlık, sahip satırı ve açıklama (varsa).
 class ListingHeader extends StatelessWidget {
   const ListingHeader({
     super.key,
@@ -103,6 +102,16 @@ class ListingHeader extends StatelessWidget {
             ),
           ],
         ),
+        if (listing.description.isNotEmpty) ...[
+          const SizedBox(height: AppSpacing.md),
+          SizedBox(
+            width: double.infinity,
+            child: Text(
+              listing.description,
+              style: AppTypography.body.copyWith(color: c.textPrimary),
+            ),
+          ),
+        ],
       ],
     );
   }
@@ -110,7 +119,7 @@ class ListingHeader extends StatelessWidget {
 
 /// 3.06 / 3.12 / 3.14 / 3.15 · Bilgi satırları.
 /// İlan: Kategori, Ürün durumu, Ücret, Müsait, Topluluk.
-/// İhtiyaç: Kategori, Lazım, Aciliyet, Bütçe, Topluluk. Altında açıklama (varsa).
+/// İhtiyaç: Kategori, Lazım, Aciliyet, Bütçe, Topluluk.
 class ListingFacts extends StatelessWidget {
   const ListingFacts({super.key, required this.listing});
 
@@ -172,16 +181,6 @@ class ListingFacts extends StatelessWidget {
               ],
             ),
           ),
-        if (listing.description.isNotEmpty) ...[
-          const SizedBox(height: AppSpacing.lg),
-          SizedBox(
-            width: double.infinity,
-            child: Text(
-              listing.description,
-              style: AppTypography.body.copyWith(color: c.textPrimary),
-            ),
-          ),
-        ],
       ],
     );
   }

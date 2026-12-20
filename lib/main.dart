@@ -7,6 +7,7 @@ import 'app/app.dart';
 import 'app/di.dart';
 import 'app/locale_controller.dart';
 import 'app/theme_controller.dart';
+import 'core/utils/local_notifier.dart';
 import 'features/onboarding/viewmodel/onboarding_view_model.dart';
 
 Future<void> main() async {
@@ -29,6 +30,7 @@ Future<void> main() async {
       themeController: theme,
       localeController: locale,
       onboarding: onboarding,
+      notifier: LocalNotifier(),
     ),
   );
 }

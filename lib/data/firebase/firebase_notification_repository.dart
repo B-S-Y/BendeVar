@@ -57,7 +57,11 @@ class FirebaseNotificationRepository implements NotificationRepository {
         .snapshots()
         .listen((snap) {
           final list = [
-            for (final d in snap.docs) notificationFromMap(d.id, d.data()),
+            for (final d in snap.docs)
+              // Sıradan mesajlar listede tutulmaz (telefon bildirimi + Mesajlar
+              // sekmesi rozeti); eski `msg_…` belgeleri de gizlenir.
+              if (d.data()['type'] != NotificationType.message.name)
+                notificationFromMap(d.id, d.data()),
           ]..sort((a, b) => b.createdAt.compareTo(a.createdAt));
           _emit(list);
         }, onError: _logError);

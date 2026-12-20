@@ -171,4 +171,5 @@ flutter create (minSdk 23), Inter TTF, logo, açık+koyu tema token'ları, Theme
 - [x] Repository arayüzüne eklenenler: `ChatRepository.respond / removeChat / blockPeer / chatIdForPeer`, `NotificationRepository.markReturned` (mock'ta uygulandı; Firebase'e geçince aynı imzalarla yazılır).
 - [x] Yeni metinler ARB'de (TR/EN), 3 yeni ViewModel testi.
 - [x] Firebase (dal `elif/firebase-mesajlar`): `FirebaseChatRepository`, `FirebaseNotificationRepository`, ortak `NotificationWriter`; `di.dart`'ta `kUseFirebaseMessages` (varsayılan false). Ayrıntı: DEVIATIONS.md → "Elif · Mesajlar ve bildirimler Firebase'e geçişi", şema ve kurallar `docs/FIRESTORE_KISI4.md`.
+- [x] Ekip geri bildirimi: yeni mesajda telefon bildirimi, Mesajlar sekmesinde okunmamış rozeti, Bildirimler'de sıradan mesaj yok, sohbetteki ilan kartı ve "Anlaşma detayı" çalışıyor. Ayrıntı: DEVIATIONS.md → "Elif · Mesaj bildirimleri ve sohbet düğmeleri".
 - Kontrol: `flutter pub get`, `flutter analyze`, `flutter test`, `flutter run`.

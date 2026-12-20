@@ -109,7 +109,14 @@ class _ChatPageState extends State<ChatPage> {
               AppSpacing.screen,
               AppSpacing.md,
             ),
-            child: Container(
+            child: InkWell(
+              key: const Key('chat-listing'),
+              borderRadius: AppRadius.buttonR,
+              // İlana/ihtiyaca git; ilansız (doğrudan) sohbette dokunulmaz.
+              onTap: chat.listingId.isEmpty
+                  ? null
+                  : () => context.push('/listing/${chat.listingId}'),
+              child: Container(
               padding: const EdgeInsets.all(AppSpacing.sm),
               decoration: BoxDecoration(
                 color: c.disabledBg,
@@ -145,6 +152,7 @@ class _ChatPageState extends State<ChatPage> {
                   ),
                 ],
               ),
+              ),
             ),
           ),
           Expanded(
@@ -163,6 +171,7 @@ class _ChatPageState extends State<ChatPage> {
                   _AgreementCard(
                     agreement: chat.agreement!,
                     chatId: chat.id,
+                    dealId: chat.dealId,
                   ),
               ],
             ),
@@ -381,13 +390,24 @@ class _Bubble extends StatelessWidget {
 
 /// "Anlaşma özeti" kartı: teslim yeri, süre, ücret.
 class _AgreementCard extends StatelessWidget {
-  const _AgreementCard({required this.agreement, required this.chatId});
+  const _AgreementCard({
+    required this.agreement,
+    required this.chatId,
+    this.dealId = '',
+  });
   final Agreement agreement;
   final String chatId;
 
-  /// "Anlaşma detayı": bu sohbetin ödünç işlemini (5.10–5.13) açar; işlem
-  /// henüz yüklenmediyse Ödünçlerim'e gider.
+  /// Ödünç işlemi (Kişi 5); sohbette yazılıysa doğrudan açılır.
+  final String dealId;
+
+  /// "Anlaşma detayı": bu sohbetin ödünç işlemini (5.10–5.13) açar. Sohbette
+  /// [dealId] yoksa işlemler arasında aranır; bulunamazsa Ödünçlerim'e gider.
   Future<void> _openDeal(BuildContext context) async {
+    if (dealId.isNotEmpty) {
+      context.push('/deals/$dealId');
+      return;
+    }
     final router = GoRouter.of(context);
     final id = await context.read<ProfileViewModel>().dealIdForChat(chatId);
     router.push(id == null ? '/loans' : '/deals/$id');

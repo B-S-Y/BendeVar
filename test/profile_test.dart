@@ -4,6 +4,7 @@ import 'package:bende_var/data/mock/mock_repositories.dart';
 import 'package:bende_var/data/models/models.dart';
 import 'package:bende_var/data/models/profile_models.dart';
 import 'package:bende_var/data/repositories/profile_repository.dart';
+import 'package:bende_var/features/messages/viewmodel/messages_view_models.dart';
 import 'package:bende_var/features/profile/view/profile_page.dart';
 import 'package:bende_var/features/profile/viewmodel/profile_view_models.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -246,6 +247,96 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Valiz'), findsOneWidget);
       expect(find.text('İptal'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  });
+  // "Yakında" kalktı: mesaj, engelle, düzenle, anlaşma detayı gerçekten çalışır.
+  group('Tam sürüm', () {
+    test('Sohbet yoksa ilk mesajsız yeni sohbet açılır, ilk mesajla listeye '
+        'girer', () async {
+      final chats = MockChatRepository();
+      final before = chats.current.length;
+      final chat = await chats.openDirectChat(
+        peerName: 'Deniz K.',
+        listingTitle: 'Kamp sandalyesi',
+        listingKind: ListingKind.ihtiyac,
+      );
+      expect(chat.messages, isEmpty);
+      expect(chats.current.length, before);
+      expect(chats.byId(chat.id), isNotNull);
+      final again = await chats.openDirectChat(
+        peerName: 'Deniz K.',
+        listingTitle: 'Kamp sandalyesi',
+      );
+      expect(again.id, chat.id);
+      await chats.sendMessage(chat.id, 'Merhaba!');
+      expect(chats.current.length, before + 1);
+      expect(chats.byId(chat.id)!.last.text, 'Merhaba!');
+    });
+
+    test('Bildirimden "Mesaj at": sohbet yoksa yenisi açılır', () async {
+      final chats = MockChatRepository();
+      final vm = NotificationsViewModel(MockNotificationRepository(), chats);
+      addTearDown(vm.dispose);
+      final n = AppNotification(
+        id: 'n-test',
+        type: NotificationType.dueSoon,
+        createdAt: DateTime(2026, 12, 20),
+        peerName: 'Yeni Kişi',
+        peerInitials: 'YK',
+        peerTone: AvatarTone.info,
+        itemTitle: 'Matkap',
+      );
+      final id = await vm.openChatFor(n);
+      expect(id, isNotNull);
+      expect(chats.byId(id!)!.peerName, 'Yeni Kişi');
+    });
+
+    test('Engelle: kişi engellenenlere eklenir', () async {
+      final repo = MockProfileRepository();
+      final vm = PublicProfileViewModel(repo, 'Can D.');
+      addTearDown(vm.dispose);
+      await vm.block();
+      expect(repo.blocked, contains('Can D.'));
+    });
+
+    test('Anlaşma detayı: sohbetin işlemi bulunur', () async {
+      final vm = ProfileViewModel(MockProfileRepository());
+      addTearDown(vm.dispose);
+      expect(await vm.dealIdForChat(''), isNull);
+      expect(await vm.dealIdForChat('olmayan-sohbet'), isNull);
+    });
+
+    testWidgets('5.15 "Mesajla pazarlık": sohbet yoksa yeni sohbet açılır', (
+      tester,
+    ) async {
+      await pumpApp(tester);
+      await signIn(tester);
+      await tester.tap(find.byIcon(LucideIcons.user));
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pumpAndSettle();
+      final needs = find.byKey(const Key('profile-menu-needs'));
+      await tester.scrollUntilVisible(
+        needs,
+        200,
+        scrollable: find
+            .descendant(
+              of: find.byType(ProfilePage),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+      await tester.ensureVisible(needs);
+      await tester.pumpAndSettle();
+      await tester.tap(needs);
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Mesajla pazarlık').first);
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pumpAndSettle();
+      expect(find.text('Bu özellik yakında geliyor.'), findsNothing);
+      expect(find.text('Deniz K.'), findsWidgets);
       expect(tester.takeException(), isNull);
     });
   });

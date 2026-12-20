@@ -159,6 +159,25 @@ class NotificationsViewModel extends ChangeNotifier {
     return chats.chatIdForPeer(n.peerName);
   }
 
+  /// "Mesaj at": kişiyle sohbet varsa onu, yoksa ilk mesajsız yeni bir sohbet
+  /// açar (`openDirectChat`). Açılamazsa (kişi bilinmiyor) null.
+  Future<String?> openChatFor(AppNotification n) async {
+    final existing = chatIdFor(n);
+    if (existing != null) return existing;
+    final chats = _chats;
+    if (chats == null) return null;
+    try {
+      final chat = await chats.openDirectChat(
+        peerName: n.peerName,
+        peerId: n.peerId,
+        listingTitle: n.itemTitle,
+      );
+      return chat.id;
+    } on StateError {
+      return null;
+    }
+  }
+
   @override
   void dispose() {
     _sub?.cancel();

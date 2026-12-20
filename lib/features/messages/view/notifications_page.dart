@@ -8,7 +8,6 @@ import '../../../core/theme/app_radius.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/utils/formatters.dart';
-import '../../../core/widgets/coming_soon_page.dart';
 import '../../../core/widgets/small_widgets.dart';
 import '../../../data/models/models.dart';
 import '../../../l10n/app_localizations.dart';
@@ -143,13 +142,18 @@ class _ReturnCard extends StatelessWidget {
         );
       return;
     }
-    // "Mesaj at": kişiyle sohbet varsa oraya git (geri tuşu buraya döner).
-    final id = vm.chatIdFor(item);
+    // "Mesaj at": kişiyle sohbet varsa oraya, yoksa yeni sohbete git (geri
+    // tuşu buraya döner).
+    final messenger = ScaffoldMessenger.of(context);
+    final router = GoRouter.of(context);
+    final id = await vm.openChatFor(item);
     if (id == null) {
-      showComingSoonSnack(context);
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(l.chatOpenFailed)));
       return;
     }
-    context.push('/chat/$id');
+    router.push('/chat/$id');
   }
 
   @override

@@ -187,7 +187,20 @@ class FirebaseChatRepository implements ChatRepository {
     for (final c in _items) {
       if (c.id == id) return c;
     }
-    return null;
+    // `openDirectChat` ile açılıp henüz mesajı olmayan sohbet listede yok
+    // (`Chat.last`), ama sohbet ekranı açılabilsin.
+    final data = _docs[id];
+    if (data == null ||
+        isHiddenFor(data, _uid) ||
+        _blocked.contains(peerOf(data, _uid))) {
+      return null;
+    }
+    return chatFromMap(
+      id,
+      data,
+      _uid,
+      List.unmodifiable(_messages[id] ?? const <Message>[]),
+    );
   }
 
   @override
@@ -335,6 +348,70 @@ class FirebaseChatRepository implements ChatRepository {
       _logError(e);
       return null;
     }
+  }
+
+  @override
+  Future<Chat> openDirectChat({
+    required String peerName,
+    String peerId = '',
+    String listingTitle = '',
+    ListingKind listingKind = ListingKind.ilan,
+    String listingId = '',
+  }) async {
+    if (_uid.isEmpty || peerId.isEmpty || peerId == _uid) {
+      throw StateError('openDirectChat: oturum ya da kişi yok');
+    }
+    // Eşya verilmediyse (başka profil → Mesaj) kişiyle var olan bir sohbet.
+    if (listingId.isEmpty) {
+      for (final e in _docs.entries) {
+        if (peerOf(e.value, _uid) != peerId) continue;
+        if (isHiddenFor(e.value, _uid)) continue;
+        return chatFromMap(
+          e.key,
+          e.value,
+          _uid,
+          List.unmodifiable(_messages[e.key] ?? const <Message>[]),
+        );
+      }
+    }
+    final id = chatDocId(listingId, _uid, peerId);
+    final ref = _chats.doc(id);
+    final old = await _existing(id);
+    if (old != null) {
+      if (isHiddenFor(old, _uid)) {
+        _fire(
+          ref.update({
+            'hiddenFor': FieldValue.arrayRemove([_uid]),
+          }),
+        );
+      }
+      return chatFromMap(id, old, _uid, _messages[id] ?? const []);
+    }
+    // İlk mesajsız sohbet: karşılık balonu, "Yanıt verenler" kaydı ve
+    // bildirim yok; okunmamış sayısı iki tarafta 0. İlk mesaj
+    // [sendMessage] ile gider.
+    final map = newChatToMap(
+      myUid: _uid,
+      myName: _myName,
+      peerUid: peerId,
+      peerName: peerName,
+      listingId: listingId,
+      listingTitle: listingTitle,
+      listingKind: listingKind,
+      firstText: '',
+    )..['unread'] = {_uid: 0, peerId: 0};
+    _fire(ref.set(map));
+    return Chat(
+      id: id,
+      peerId: peerId,
+      listingId: listingId,
+      peerName: peerName,
+      peerInitials: initialsOf(peerName),
+      peerTone: toneFor(peerName),
+      listingTitle: listingTitle,
+      listingKind: listingKind,
+      messages: const [],
+    );
   }
 
   @override

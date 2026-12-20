@@ -9,11 +9,11 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../core/widgets/app_buttons.dart';
-import '../../../core/widgets/coming_soon_page.dart';
 import '../../../core/widgets/sheets.dart';
 import '../../../core/widgets/small_widgets.dart';
 import '../../../data/models/models.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../profile/viewmodel/profile_view_models.dart';
 import '../viewmodel/messages_view_models.dart';
 
 /// 4.03–4.05 · Sohbet (karşılık kartı, kabul/ret, anlaşma özeti, ⋮ menüsü)
@@ -112,10 +112,10 @@ class _ChatPageState extends State<ChatPage> {
             child: InkWell(
               key: const Key('chat-listing'),
               borderRadius: AppRadius.buttonR,
-              // İlana/ihtiyaca git (ilan bilinmiyorsa "yakında").
-              onTap: () => chat.listingId.isEmpty
-                  ? showComingSoonSnack(context)
-                  : context.push('/listing/${chat.listingId}'),
+              // İlana/ihtiyaca git; ilansız (doğrudan) sohbette dokunulmaz.
+              onTap: chat.listingId.isEmpty
+                  ? null
+                  : () => context.push('/listing/${chat.listingId}'),
               child: Container(
               padding: const EdgeInsets.all(AppSpacing.sm),
               decoration: BoxDecoration(
@@ -170,6 +170,7 @@ class _ChatPageState extends State<ChatPage> {
                 if (chat.agreement != null)
                   _AgreementCard(
                     agreement: chat.agreement!,
+                    chatId: chat.id,
                     dealId: chat.dealId,
                   ),
               ],
@@ -389,11 +390,28 @@ class _Bubble extends StatelessWidget {
 
 /// "Anlaşma özeti" kartı: teslim yeri, süre, ücret.
 class _AgreementCard extends StatelessWidget {
-  const _AgreementCard({required this.agreement, this.dealId = ''});
+  const _AgreementCard({
+    required this.agreement,
+    required this.chatId,
+    this.dealId = '',
+  });
   final Agreement agreement;
+  final String chatId;
 
-  /// Ödünç işlemi (Kişi 5); boşsa "Anlaşma detayı" yakında der.
+  /// Ödünç işlemi (Kişi 5); sohbette yazılıysa doğrudan açılır.
   final String dealId;
+
+  /// "Anlaşma detayı": bu sohbetin ödünç işlemini (5.10–5.13) açar. Sohbette
+  /// [dealId] yoksa işlemler arasında aranır; bulunamazsa Ödünçlerim'e gider.
+  Future<void> _openDeal(BuildContext context) async {
+    if (dealId.isNotEmpty) {
+      context.push('/deals/$dealId');
+      return;
+    }
+    final router = GoRouter.of(context);
+    final id = await context.read<ProfileViewModel>().dealIdForChat(chatId);
+    router.push(id == null ? '/loans' : '/deals/$id');
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -446,9 +464,7 @@ class _AgreementCard extends StatelessWidget {
               key: const Key('agreement-detail'),
               label: l.agreementDetail,
               small: true,
-              onPressed: () => dealId.isEmpty
-                  ? showComingSoonSnack(context)
-                  : context.push('/deals/$dealId'),
+              onPressed: () => _openDeal(context),
             ),
           ],
         ),

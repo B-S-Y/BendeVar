@@ -2095,4 +2095,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get helpReplayOnboarding => 'Show the intro again';
+
+  @override
+  String get chatOpenFailed =>
+      'Could not open the chat. Check your connection and try again.';
+
+  @override
+  String get profileBlockFailed =>
+      'Could not block. Check your connection and try again.';
 }

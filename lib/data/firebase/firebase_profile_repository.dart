@@ -10,7 +10,8 @@ import '../models/models.dart';
 import '../models/profile_models.dart';
 import '../repositories/profile_repository.dart';
 import 'deal_writer.dart';
-import 'firebase_chat_mappers.dart' show ChatPaths, ResponseState;
+import 'firebase_chat_mappers.dart'
+    show ChatPaths, ResponseState, blockedEntryToMap;
 import 'firebase_listing_mappers.dart' show ListingPaths, ListingStatus;
 import 'firebase_mappers.dart' show FirePaths, shortNameOf;
 import 'firebase_profile_mappers.dart';
@@ -556,6 +557,7 @@ class FirebaseProfileRepository implements ProfileRepository {
       user: user,
       reviews: reviews,
       communityShort: communityShort,
+      uid: uid,
     );
   }
 
@@ -669,6 +671,36 @@ class FirebaseProfileRepository implements ProfileRepository {
             photos: await _encodePhotos(photos),
           ),
         )
+        .timeout(writeTimeout);
+  }
+
+  /// Sohbetteki "Engelle" ile aynı yol ve biçim (`users/{uid}/blocked/{peer}`):
+  /// Kişi 1'in Engellenenler ekranı ve sohbet deposu buradan okur.
+  @override
+  Future<void> blockUser(String name) async {
+    final target = await _uidByName(name);
+    if (_uid.isEmpty || target.isEmpty || target == _uid) {
+      throw StateError('blockUser: kişi bulunamadı');
+    }
+    var communityName = '';
+    try {
+      final user = await _userRef(target).get().timeout(readTimeout);
+      final school = user.data()?['schoolId'];
+      if (school is String && school.isNotEmpty) {
+        final c = await _db
+            .collection(FirePaths.communities)
+            .doc(school)
+            .get()
+            .timeout(readTimeout);
+        communityName = (c.data()?['name'] as String?) ?? '';
+      }
+    } catch (e) {
+      _logError(e);
+    }
+    await _userRef(_uid)
+        .collection(FirePaths.blocked)
+        .doc(target)
+        .set(blockedEntryToMap(name: name, communityName: communityName))
         .timeout(writeTimeout);
   }
 

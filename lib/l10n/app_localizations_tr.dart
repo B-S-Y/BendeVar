@@ -2008,4 +2008,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get helpReplayOnboarding => 'Tanıtımı tekrar göster';
+
+  @override
+  String get chatOpenFailed =>
+      'Sohbet açılamadı. Bağlantını kontrol edip tekrar dene.';
+
+  @override
+  String get profileBlockFailed =>
+      'Engellenemedi. Bağlantını kontrol edip tekrar dene.';
 }

@@ -64,8 +64,7 @@ class DealPage extends StatelessWidget {
                   icon: LucideIcons.messageSquareText,
                   tooltip: l.sendMessage,
                   color: c.onAppBar,
-                  onPressed: () =>
-                      openPeerChat(context, deal.peerName, deal.title),
+                  onPressed: () => openDealChat(context, deal),
                 ),
             ],
           ),

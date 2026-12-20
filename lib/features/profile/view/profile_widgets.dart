@@ -11,7 +11,6 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../core/widgets/app_buttons.dart';
-import '../../../core/widgets/coming_soon_page.dart';
 import '../../../core/widgets/small_widgets.dart';
 import '../../../data/models/models.dart';
 import '../../../data/models/profile_models.dart';
@@ -206,30 +205,51 @@ class ProfileFormat {
   }
 }
 
-/// Karşı tarafla mevcut sohbeti açar; yoksa "yakında" bildirir.
-void openPeerChat(BuildContext context, String peerName, String title) {
-  final chats = context.read<ChatRepository>().current;
-  Chat? found;
-  for (final ch in chats) {
-    if (ch.peerName == peerName && ch.listingTitle == title) {
-      found = ch;
-      break;
-    }
-  }
-  if (found == null) {
-    for (final ch in chats) {
-      if (ch.peerName == peerName) {
-        found = ch;
-        break;
-      }
-    }
-  }
-  if (found == null) {
-    showComingSoonSnack(context);
+/// Karşı tarafla sohbeti açar: [chatId] biliniyorsa doğrudan; değilse kişiyle
+/// (ve eşyayla) var olan sohbet; o da yoksa ilk mesajsız yeni bir sohbet
+/// (`ChatRepository.openDirectChat`). Kişi bilinmiyorsa kısa bir uyarı.
+Future<void> openPeerChat(
+  BuildContext context, {
+  required String peerName,
+  String peerId = '',
+  String title = '',
+  String chatId = '',
+  String listingId = '',
+  ListingKind kind = ListingKind.ilan,
+}) async {
+  final repo = context.read<ChatRepository>();
+  final router = GoRouter.of(context);
+  final messenger = ScaffoldMessenger.of(context);
+  final l = AppLocalizations.of(context);
+  if (chatId.isNotEmpty && repo.byId(chatId) != null) {
+    router.push('/chat/$chatId');
     return;
   }
-  context.push('/chat/${found.id}');
+  try {
+    final chat = await repo.openDirectChat(
+      peerName: peerName,
+      peerId: peerId,
+      listingTitle: title,
+      listingKind: kind,
+      listingId: listingId,
+    );
+    router.push('/chat/${chat.id}');
+  } on StateError {
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(l.chatOpenFailed)));
+  }
 }
+
+/// İşlemin sohbetini açar (Ödünçlerim, İşlem detayı, başarı ekranları).
+Future<void> openDealChat(BuildContext context, Deal deal) => openPeerChat(
+  context,
+  peerName: deal.peerName,
+  peerId: deal.peerId,
+  title: deal.title,
+  chatId: deal.chatId,
+  listingId: deal.listingId,
+);
 
 /// Başka kullanıcının profilini açar (5.04).
 void openPeerProfile(BuildContext context, String peerName) =>

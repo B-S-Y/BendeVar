@@ -8,8 +8,8 @@ import '../../../core/theme/app_radius.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/utils/formatters.dart';
-import '../../../core/widgets/coming_soon_page.dart';
 import '../../../core/widgets/small_widgets.dart';
+import '../../../data/models/models.dart';
 import '../../../data/models/profile_models.dart';
 import '../../../l10n/app_localizations.dart';
 import '../viewmodel/profile_view_models.dart';
@@ -112,8 +112,11 @@ class _NeedSection extends StatelessWidget {
               ),
             ),
             if (!need.closed)
+              // 3.15a · Düzenle (Kişi 3'ün formu): ihtiyaç Ana Sayfa'daki
+              // kaydın kendisi (Firebase'de MyNeed.id = ilan kimliği).
               TextButton.icon(
-                onPressed: () => showComingSoonSnack(context),
+                key: Key('needs-edit-${need.id}'),
+                onPressed: () => context.push('/listing/${need.id}/edit'),
                 style: TextButton.styleFrom(
                   foregroundColor: c.accent,
                   minimumSize: const Size(
@@ -202,6 +205,17 @@ class _ResponseCard extends StatelessWidget {
     router.push('/profile/agreed/$dealId');
   }
 
+  /// Karşılığın geldiği sohbet; yoksa kişiyle yeni sohbet.
+  Future<void> _chat(BuildContext context) => openPeerChat(
+    context,
+    peerName: response.peerName,
+    peerId: response.peerId,
+    title: need.title,
+    chatId: response.chatId,
+    listingId: need.id,
+    kind: ListingKind.ihtiyac,
+  );
+
   Future<void> _reject(BuildContext context) async {
     final vm = context.read<NeedsViewModel>();
     final l = AppLocalizations.of(context);
@@ -288,7 +302,7 @@ class _ResponseCard extends StatelessWidget {
                 RoundIconButton(
                   icon: LucideIcons.messageSquareText,
                   tooltip: l.needsNegotiate,
-                  onTap: () => openPeerChat(context, r.peerName, need.title),
+                  onTap: () => _chat(context),
                 ),
                 const Spacer(),
                 RoundIconButton(
@@ -312,7 +326,7 @@ class _ResponseCard extends StatelessWidget {
               borderRadius: AppRadius.cardR,
               child: InkWell(
                 borderRadius: AppRadius.cardR,
-                onTap: () => openPeerChat(context, r.peerName, need.title),
+                onTap: () => _chat(context),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(
                     horizontal: AppSpacing.md,
@@ -396,7 +410,7 @@ class AgreementDonePage extends StatelessWidget {
           label: l.profileMessage,
           icon: LucideIcons.messageSquareText,
           expand: true,
-          onTap: () => openPeerChat(context, deal.peerName, deal.title),
+          onTap: () => openDealChat(context, deal),
         ),
       ],
     );

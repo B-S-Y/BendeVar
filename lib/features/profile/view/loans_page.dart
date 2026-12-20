@@ -315,7 +315,7 @@ class _LoanCard extends StatelessWidget {
                 RoundIconButton(
                   icon: LucideIcons.messageSquareText,
                   tooltip: l.sendMessage,
-                  onTap: () => openPeerChat(context, deal.peerName, deal.title),
+                  onTap: () => openDealChat(context, deal),
                 ),
                 if (request != null && !borrowed) ...[
                   const SizedBox(width: AppSpacing.sm),

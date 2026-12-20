@@ -534,6 +534,9 @@ NeedResponse needResponseFromMap(
         ? place
         : (needPlace is String && needPlace.isNotEmpty ? needPlace : null),
     note: note is String ? note : ((r['text'] as String?) ?? ''),
+    // Karşılık belgesinin kimliği karşılık verenin uid'si.
+    peerId: (r['responderId'] as String?) ?? id,
+    chatId: (r['chatId'] as String?) ?? '',
   );
 }
 
@@ -572,6 +575,7 @@ PublicProfile publicProfileFromMap({
   required Map<String, dynamic> user,
   required Iterable<Map<String, dynamic>> reviews,
   String communityShort = '',
+  String uid = '',
 }) {
   final list = [for (final r in reviews) reviewFromMap(r)]
     ..sort((a, b) => b.date.compareTo(a.date));
@@ -591,5 +595,6 @@ PublicProfile publicProfileFromMap({
     needs: const [],
     summary: summary,
     reviews: list,
+    uid: uid,
   );
 }

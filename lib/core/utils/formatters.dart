@@ -98,4 +98,45 @@ class Formatters {
     if (days < 7) return weekdayShort(d, locale);
     return dayMonth(d, locale);
   }
+
+  /// Bildirim zamanı, gün + saat: "14:20", "Dün 14:20", "Sal 14:20",
+  /// "10 Ara 14:20".
+  static String dayTime(
+    AppLocalizations l,
+    DateTime d,
+    DateTime now,
+    String locale,
+  ) {
+    final days = _daysBetween(d, now);
+    final hm = time(d, locale);
+    if (days <= 0) return hm;
+    if (days == 1) return '${l.timeYesterday} $hm';
+    if (days < 7) return '${weekdayShort(d, locale)} $hm';
+    return '${dayMonth(d, locale)} $hm';
+  }
+
+  /// Sohbette gün ayracı: "Bugün", "Dün", "Cuma", "10 Ara".
+  static String dayLabel(
+    AppLocalizations l,
+    DateTime d,
+    DateTime now,
+    String locale,
+  ) {
+    final days = _daysBetween(d, now);
+    if (days <= 0) return l.sectionToday;
+    if (days == 1) return l.timeYesterday;
+    if (days < 7) return weekdayLong(d, locale);
+    return dayMonth(d, locale);
+  }
+
+  /// İki tarih arasındaki takvim günü farkı (saat önemsiz).
+  static int _daysBetween(DateTime d, DateTime now) => DateTime(
+    now.year,
+    now.month,
+    now.day,
+  ).difference(DateTime(d.year, d.month, d.day)).inDays;
+
+  /// Aynı takvim günü mü?
+  static bool sameDay(DateTime a, DateTime b) =>
+      a.year == b.year && a.month == b.month && a.day == b.day;
 }

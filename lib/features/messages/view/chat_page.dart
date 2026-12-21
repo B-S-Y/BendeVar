@@ -160,13 +160,21 @@ class _ChatPageState extends State<ChatPage> {
               controller: _scroll,
               padding: const EdgeInsets.all(AppSpacing.screen),
               children: [
-                for (final m in chat.messages)
+                for (final (i, m) in chat.messages.indexed) ...[
+                  // Gün değişince ayraç: "Bugün", "Dün", "Cuma", "10 Ara".
+                  if (i == 0 ||
+                      !Formatters.sameDay(
+                        chat.messages[i - 1].sentAt,
+                        m.sentAt,
+                      ))
+                    _DayDivider(date: m.sentAt),
                   _Bubble(
                     chat: chat,
                     message: m,
                     onAccept: () => vm.respond(m, accept: true),
                     onReject: () => vm.respond(m, accept: false),
                   ),
+                ],
                 if (chat.agreement != null)
                   _AgreementCard(
                     agreement: chat.agreement!,
@@ -369,18 +377,64 @@ class _Bubble extends StatelessWidget {
             border: mine ? null : Border.all(color: c.cardBorder),
           );
 
+    final locale = Localizations.localeOf(context).languageCode;
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.md),
-      child: Align(
-        alignment: mine ? Alignment.centerRight : Alignment.centerLeft,
-        child: ConstrainedBox(
-          constraints: BoxConstraints(
-            maxWidth: MediaQuery.sizeOf(context).width * 0.78,
+      child: Column(
+        crossAxisAlignment: mine
+            ? CrossAxisAlignment.end
+            : CrossAxisAlignment.start,
+        children: [
+          ConstrainedBox(
+            constraints: BoxConstraints(
+              maxWidth: MediaQuery.sizeOf(context).width * 0.78,
+            ),
+            child: Container(
+              padding: const EdgeInsets.all(AppSpacing.lg),
+              decoration: decoration,
+              child: content,
+            ),
           ),
-          child: Container(
-            padding: const EdgeInsets.all(AppSpacing.lg),
-            decoration: decoration,
-            child: content,
+          const SizedBox(height: AppSpacing.xs),
+          // Mesaj saati (14:20).
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+            child: Text(
+              Formatters.time(message.sentAt, locale),
+              style: AppTypography.caption.copyWith(color: c.textSecondary),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Sohbette gün ayracı (ortada küçük etiket).
+class _DayDivider extends StatelessWidget {
+  const _DayDivider({required this.date});
+  final DateTime date;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final l = AppLocalizations.of(context);
+    final locale = Localizations.localeOf(context).languageCode;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppSpacing.md),
+      child: Center(
+        child: Container(
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.md,
+            vertical: AppSpacing.xs,
+          ),
+          decoration: BoxDecoration(
+            color: c.disabledBg,
+            borderRadius: AppRadius.fullR,
+          ),
+          child: Text(
+            Formatters.dayLabel(l, date, DateTime.now(), locale),
+            style: AppTypography.caption.copyWith(color: c.textSecondary),
           ),
         ),
       ),

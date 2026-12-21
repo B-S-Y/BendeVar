@@ -332,7 +332,7 @@ class _Row extends StatelessWidget {
                     ),
                     const SizedBox(height: AppSpacing.xs),
                     Text(
-                      Formatters.chatTime(
+                      Formatters.dayTime(
                         l,
                         item.createdAt,
                         DateTime.now(),

@@ -6,13 +6,6 @@
 </p>
 
 <p align="center">
-  <img src="docs/screens/01-welcome.png" width="180" alt="Welcome screen">
-  <img src="docs/screens/13-my-profile.png" width="180" alt="My profile">
-  <img src="docs/screens/14-offers.png" width="180" alt="My requests and offers">
-  <img src="docs/screens/15-qr-code.png" width="180" alt="QR handover code">
-</p>
-
-<p align="center">
   MTM4681 Mobile Programming · Yıldız Technical University · Team 2 · Final submission
 </p>
 
@@ -25,7 +18,6 @@
 ## Contents
 - [About the app](#about-the-app)
 - [How it works](#how-it-works)
-- [Key screens](#key-screens)
 - [Figma: wireframes, mockups and prototype](#figma-wireframes-mockups-and-prototype)
 - [Milestone 1 deliverables](#milestone-1-deliverables)
 - [Team](#team)
@@ -49,37 +41,11 @@ On campus you suddenly need a calculator; in the dorm, an extension cord; for a 
 | --- | --- | --- | --- |
 | Sign up with your institutional email; you automatically join your school's community. | Post a request, or list an item you can lend; reply "Bende var" to someone else's request. | Compare the responses you receive, talk by message, accept one. | Confirm the handover by scanning a QR code when you meet; get a reminder on the return day, complete the return with a QR code and rate the other person. |
 
-## Key screens
-
-> The designs use the "E · Midnight" palette (navy #0B1D45, silver #A9B2C2, surface #EEF1F6, accent blue #2F5FC4). See the [Figma prototype](#figma-wireframes-mockups-and-prototype) for every screen and the transitions between them. The images below are the Figma designs; some details changed in the final app, for example "Teklif / Talep" became "İlan / İhtiyaç". The app itself is available in Turkish and English.
-
-<table>
-  <tr>
-    <th>Sign in<br><sub>Member 1</sub></th>
-    <th>Discover<br><sub>Member 2</sub></th>
-    <th>Post a listing<br><sub>Member 3</sub></th>
-    <th>Messages<br><sub>Member 4</sub></th>
-    <th>Profile &amp; QR<br><sub>Member 5</sub></th>
-  </tr>
-  <tr>
-    <td align="center"><img src="docs/screens/01-welcome.png" width="140"><br><sub>1.01 · Welcome</sub></td>
-    <td align="center"><img src="docs/screens/04-home.png" width="140"><br><sub>2.01 · Home</sub></td>
-    <td align="center"><img src="docs/screens/07-create-listing.png" width="140"><br><sub>3.01 · Create a listing</sub></td>
-    <td align="center"><img src="docs/screens/11-chat.png" width="140"><br><sub>4.05 · Chat</sub></td>
-    <td align="center"><img src="docs/screens/13-my-profile.png" width="140"><br><sub>5.01 · My profile</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="docs/screens/03-sign-up.png" width="140"><br><sub>1.08 · Sign up</sub></td>
-    <td align="center"><img src="docs/screens/06-bende-var-offer.png" width="140"><br><sub>2.07 · "Bende var" offer</sub></td>
-    <td align="center"><img src="docs/screens/09-listing-preview.png" width="140"><br><sub>3.06 · Listing preview</sub></td>
-    <td align="center"><img src="docs/screens/12-notifications.png" width="140"><br><sub>4.07 · Notifications</sub></td>
-    <td align="center"><img src="docs/screens/15-qr-code.png" width="140"><br><sub>5.21 · QR handover code</sub></td>
-  </tr>
-</table>
-
 ## Figma: wireframes, mockups and prototype
 
 All design work is in one shared Figma file. Both pages have one section per team member, and screens are numbered by module (1.xx to 5.xx) so the same number points to the same screen in the wireframes, the mockups, the prototype and the [user flow](docs/User_%20Diagram.pdf).
+
+The designs use the "E · Midnight" palette (navy #0B1D45, silver #A9B2C2, surface #EEF1F6, accent blue #2F5FC4). Some details changed in the final app, for example "Teklif / Talep" became "İlan / İhtiyaç". The app itself is available in Turkish and English.
 
 | Content | Link |
 | --- | --- |
@@ -193,6 +159,5 @@ BendeVar/
 └── docs/
     ├── Design_Justification.pdf
     ├── User_ Diagram.pdf
-    ├── Architecture_and_Protocols.pdf
-    └── screens/           # screen images used in this README
+    └── Architecture_and_Protocols.pdf
 ```

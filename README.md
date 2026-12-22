@@ -10,7 +10,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/B-S-Y/BendeVar">GitHub repository</a>
+  <a href="https://github.com/B-S-Y/BendeVar">GitHub Repository</a>
+  &nbsp;&nbsp;•&nbsp;&nbsp;
+  <a href="https://drive.google.com/file/d/1SavlAqw1dRqyyl-r2LQ-Hy6a6E93OfRE/view?usp=drive_link">Video Link</a>
 </p>
 
 ---

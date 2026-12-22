@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/B-S-Y/BendeVar">
+  <a href="https://github.com/B-S-Y/BendeVar">GitHub repository</a>
 </p>
 
 ---
